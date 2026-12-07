@@ -42,6 +42,8 @@ physical_events = "data/gold/latest/physical-events/*.parquet"
 silver_physical_events = "data/silver/physical-events/**/*.parquet"
 match_candidates = "data/gold/latest/event-match-candidates/*.parquet"
 transformations = "data/gold/latest/transformations/*.parquet"
+match_reviews = "data/gold/latest/match-reviews/*.parquet"
+source_record_changes = "data/gold/latest/source-record-changes/*.parquet"
 
 [plugins.settings.validation-pandera]
 strict = true

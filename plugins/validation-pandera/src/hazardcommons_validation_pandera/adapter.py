@@ -13,7 +13,9 @@ from hazardcommons_core.domain import MatchDecision, ValueStatus
 from hazardcommons_core.domain.contracts import (
     DATASET_CONTRACTS,
     MATCH_CANDIDATES,
+    MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    SOURCE_RECORD_CHANGES,
     TRANSFORMATIONS,
 )
 from hazardcommons_core.ports import ValidationIssue, ValidationReport
@@ -26,11 +28,14 @@ DOMAIN_CHECKS: dict[str, list[pa.Check]] = {
     "decision": [pa.Check.isin([decision.value for decision in MatchDecision])],
     "distance_km": [pa.Check.ge(0)],
     "time_delta_seconds": [pa.Check.ge(0)],
+    "attributed_to": [pa.Check.isin(["source"])],
 }
 UNIQUE_COLUMNS_BY_DATASET: dict[str, frozenset[str]] = {
     PHYSICAL_EVENTS: frozenset({"event_id"}),
     MATCH_CANDIDATES: frozenset({"candidate_id"}),
     TRANSFORMATIONS: frozenset({"transformation_id"}),
+    SOURCE_RECORD_CHANGES: frozenset({"change_id"}),
+    MATCH_REVIEWS: frozenset({"review_id"}),
 }
 
 

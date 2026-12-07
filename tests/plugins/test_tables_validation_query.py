@@ -56,3 +56,12 @@ def test_duckdb_exposes_only_existing_parquet_views(tmp_path: Path) -> None:
     )
     assert engine.available_views() == ["events"]
     assert engine.query("SELECT count(*) AS total FROM events") == [{"total": 2}]
+
+
+def test_duckdb_reports_timestamps_in_utc_regardless_of_machine(tmp_path: Path) -> None:
+    PolarsParquetTableStore(root=tmp_path, compression="zstd").write("gold/events", [_row("a")])
+    engine = DuckDBQueryEngine(
+        database=":memory:", read_only=True, views={"events": f"{tmp_path}/gold/events/*.parquet"}
+    )
+    (row,) = engine.query("SELECT event_start_utc FROM events")
+    assert row["event_start_utc"].utcoffset().total_seconds() == 0

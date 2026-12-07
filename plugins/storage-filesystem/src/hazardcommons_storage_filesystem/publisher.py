@@ -1,5 +1,7 @@
 """Publicador en disco: staging -> rename atómico a releases/<versión> -> symlink `latest` reemplazado atómicamente.
 
+Las rutas de `release_tables` son relativas a la misma raíz que usa el `TableStore` (por defecto `data`).
+
 Estructura::
 
     <root>/gold/.staging/<release>/      en construcción (se borra si falla)
@@ -19,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from hazardcommons_core.domain import DatasetEntry, ReleaseManifest
-from hazardcommons_core.ports import ReleaseExistsError, StagedRelease
+from hazardcommons_core.ports import ReleaseExistsError, ReleaseNotFoundError, StagedRelease, TableRef
 
 MANIFEST_FILE = "manifest.json"
 STAGING_DIR = "gold/.staging"
@@ -79,6 +81,29 @@ class FilesystemPublisher:
         if not manifest_path.exists():
             return None
         return manifest_from_json(manifest_path.read_text(encoding="utf-8"))
+
+    def releases(self) -> list[str]:
+        releases_dir = self._root / RELEASES_DIR
+        return sorted(path.name for path in releases_dir.iterdir() if path.is_dir()) if releases_dir.exists() else []
+
+    def manifest(self, release: str) -> ReleaseManifest:
+        manifest_path = self._root / RELEASES_DIR / release / MANIFEST_FILE
+        if not manifest_path.exists():
+            raise ReleaseNotFoundError(
+                f"No existe la release '{release}'. Publicadas: {', '.join(self.releases()) or 'ninguna'}."
+            )
+        return manifest_from_json(manifest_path.read_text(encoding="utf-8"))
+
+    def release_tables(self, release: str) -> dict[str, TableRef]:
+        return {
+            entry.dataset_id: TableRef(
+                dataset_id=entry.dataset_id,
+                location=f"{RELEASES_DIR}/{release}/{entry.path}",
+                sha256=entry.sha256,
+                row_count=entry.row_count or 0,
+            )
+            for entry in self.manifest(release).datasets
+        }
 
     def _point_latest_to(self, release_path: Path) -> None:
         latest_link = self._root / LATEST_LINK
