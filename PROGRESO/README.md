@@ -1,14 +1,15 @@
-# Hasta dónde llegué (2026-12-06, fases 1 y 2)
+# Hasta dónde llegué (2026-12-07, fases 1, 2 y 3)
 
 ## Estado verificado
 
 | Verificación | Resultado |
 |---|---|
-| `uv run pytest` | 116 tests pasan, sin red |
+| `uv run pytest` | 132 tests pasan, sin red |
 | `uv run lint-imports` | 3/3 contratos (core agnóstico, plugins independientes, capas del core) |
 | `uv run ruff check .` / `ruff format` | Limpio |
 | `docker compose run --rm demo` | Fase 1: USGS → bronze → silver → gold → DuckDB |
-| `docker compose run --rm ecuador` | Fase 2: USGS + EMSC en Ecuador (30 días) → 22 eventos, 4 pares `probable` (9.5 km y 0.5 s de media) |
+| `docker compose run --rm ecuador` | Fase 2: USGS + EMSC en Ecuador (30 días) → 4 pares `probable` (entre 5 y 16 km, menos de 2 s) |
+| `docker compose run --rm research` | Fase 3: 5 consultas versionadas + citas; la de correcciones se omite con aviso si la fuente no corrigió nada |
 
 ## Cómo ejecutarlo
 
@@ -16,6 +17,7 @@
 docker compose build
 docker compose run --rm demo       # fase 1
 docker compose run --rm ecuador    # fase 2: piloto Ecuador con emparejamiento
+docker compose run --rm research   # fase 3: consultas reproducibles y citas
 docker compose run --rm hazardcommons query "SELECT * FROM match_candidates"
 ```
 
@@ -47,17 +49,31 @@ consultas DuckDB, CLI, Docker. Detalle en `docs/arquitectura/plugins.md`.
 `ingest --pilot ecuador`, `scripts/ecuador-pilot.sh`, servicio `ecuador` en Docker.
 EMSC redistribuye soluciones del **IG-EPN** (`Author = QUI`), que se preservan en `source_specific_attributes`.
 
+## Fase 3 (esta sesión)
+
+| Comando | Qué hace |
+|---|---|
+| `changes <fuente>` | Historial de correcciones publicadas por la fuente entre recuperaciones (atribuidas a la fuente) |
+| `diff r1 r2` | Registros añadidos, eliminados y campos modificados entre releases |
+| `cite [--format bibtex]` | Citas solo con metadatos verificados; marca como pendiente lo que falta |
+| `review <candidato>` | Confirmación o rechazo humano, con quién y por qué (solo agregado) |
+| `query --file x.sql` | Consultas versionadas; errores de SQL con mensaje claro (`QueryError`) |
+
+Además: módulo compartido `application/artifacts.py`, comparación genérica en `application/diffing.py`,
+`Publisher` lee cualquier release, DuckDB en UTC, CLI separada en `session.py` y `research.py`,
+consultas en `research/consultas/` y servicio `research` en Docker. Guía: `docs/investigacion/flujo.md`.
+
 ## Pendiente (en orden recomendado)
 
 1. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
 2. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.
-3. **Revisión humana**: comando para marcar un candidato como `confirmed`/`rejected` (con quién y por qué) y tabla `event_source_links`.
+3. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
 4. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
-5. **Historial de correcciones** entre recuperaciones del mismo `source_record_id`.
-6. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
-7. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
-8. Streaming de artefactos grandes, test en vivo opt-in, `LICENSE` completo y acciones de CI fijadas a un SHA.
-9. Fase 3: notebooks y consultas de ejemplo, citas exportables y comparación entre releases.
+5. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
+6. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
+7. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
+8. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
+9. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
 
 ## Decisiones a revisar
 - `raw_retention = "allowed"` en USGS y EMSC cubre solo la copia local de trabajo.

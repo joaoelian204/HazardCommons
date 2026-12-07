@@ -37,7 +37,8 @@ Una fase se completa cuando cumple sus **criterios de salida**, no cuando se ter
 - [ ] Documentar cambios de límites y códigos.
 - [x] Segundo conector, solo cuando el primero sea estable.
 - [x] Plugin `matching-spatiotemporal`: candidatos entre fuentes con evidencia y umbrales visibles.
-- [ ] Revisión humana y vínculos fuente→evento canónico (`event_source_links`).
+- [x] Revisión humana de candidatos (`hazardcommons review`).
+- [ ] Vínculos fuente→evento canónico (`event_source_links`) a partir de las revisiones confirmadas.
 - [ ] Dataset piloto e informe de limitaciones.
 
 **Salida:** descubrimiento útil entre fuentes sin ocultar definiciones incompatibles ni emparejamientos inciertos.
@@ -45,9 +46,9 @@ Una fase se completa cuando cumple sus **criterios de salida**, no cuando se ter
 ## Fase 3 — Acceso listo para investigación
 
 - [x] Ejemplos de consultas con DuckDB (`query-duckdb`).
-- [ ] Notebooks o scripts reproducibles.
-- [ ] Citas exportables desde metadatos verificados.
-- [ ] Comparación entre releases e informes de cambios en las fuentes.
+- [x] Notebooks o scripts reproducibles.
+- [x] Citas exportables desde metadatos verificados.
+- [x] Comparación entre releases e informes de cambios en las fuentes.
 
 **Salida:** un estudiante o investigador responde una pregunta definida y reproduce la selección y los cálculos.
 

@@ -11,8 +11,8 @@ enlazando una fábrica con `ctx.bind(Puerto, fabrica)`.
 | `TableStore` | Tablas silver/gold (Parquet) con escritura atómica | `tables-polars` | pendiente |
 | `Validator` | Reglas tabulares → `ValidationReport` | `validation-pandera` | pendiente |
 | `EventMatcher` | Propone candidatos de emparejamiento, nunca fusiona | `matching-spatiotemporal` | pendiente |
-| `Publisher` | `stage` → `commit` / `abort` de releases inmutables | `storage-filesystem` | pendiente |
-| `QueryEngine` | SQL local sobre datasets publicados | `query-duckdb` | pendiente |
+| `Publisher` | `stage` → `commit` / `abort` de releases inmutables, y lectura de releases publicadas | `storage-filesystem` | pendiente |
+| `QueryEngine` | SQL local sobre datasets publicados (errores como `QueryError`) | `query-duckdb` | pendiente |
 | `SourceCatalog` | Acceso al registro de fuentes | core (`sources.toml`) | — |
 | `Clock` | Instante UTC inyectable | core (`SystemClock`) | — |
 

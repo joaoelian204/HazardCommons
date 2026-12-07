@@ -57,6 +57,7 @@ nav:
       - Publicación: pipeline/publicacion.md
   - Investigación:
       - Salvaguardas analíticas: investigacion/salvaguardas.md
+      - Flujo reproducible: investigacion/flujo.md
   - Operación:
       - Desarrollo local: operacion/desarrollo-local.md
       - Seguridad y privacidad: operacion/seguridad.md

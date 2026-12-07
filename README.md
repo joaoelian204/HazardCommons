@@ -7,7 +7,7 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Datos: atribución por fuente](https://img.shields.io/badge/datos-licencia%20por%20fuente-informational.svg)](docs/comunidad/licencias.md)
 
-**Estado:** fases 1 y 2 funcionales (ver [PROGRESO](PROGRESO/README.md)) · **Código:** Apache-2.0 · **Datos:** licencia por fuente
+**Estado:** fases 1, 2 y 3 funcionales (ver [PROGRESO](PROGRESO/README.md)) · **Código:** Apache-2.0 · **Datos:** licencia por fuente
 
 HazardCommons es una capa de integración independiente. **No** produce observaciones oficiales,
 **no** emite alertas y **no** predice desastres. Recoge material público donde está permitido,
@@ -48,6 +48,7 @@ Con Docker (pipeline completo contra USGS):
 docker compose build
 docker compose run --rm demo      # fase 1
 docker compose run --rm ecuador   # fase 2: piloto Ecuador + emparejamiento
+docker compose run --rm research  # fase 3: consultas reproducibles y citas
 ```
 
 Estado actual y pendientes: [PROGRESO/README.md](PROGRESO/README.md).
