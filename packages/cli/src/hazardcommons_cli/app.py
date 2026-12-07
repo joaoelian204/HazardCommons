@@ -11,6 +11,7 @@ import typer
 
 from hazardcommons_cli.research import register_research_commands
 from hazardcommons_cli.session import DEFAULT_CONFIG, EXPECTED_ERRORS, ConfigPath, boot, fail, pipeline_section
+from hazardcommons_cli.territory import locations_app
 from hazardcommons_core.application import BuildRelease, IngestSource, MatchEvents, ProcessSource
 from hazardcommons_core.config import KernelConfig, load_sources
 from hazardcommons_core.domain import SourceStatus
@@ -23,6 +24,7 @@ catalog_app = typer.Typer(help="Catálogo de releases publicadas.", no_args_is_h
 app.add_typer(plugins_app, name="plugins")
 app.add_typer(sources_app, name="sources")
 app.add_typer(catalog_app, name="catalog")
+app.add_typer(locations_app, name="locations")
 
 
 def _parse_params(raw_params: list[str]) -> dict[str, str]:

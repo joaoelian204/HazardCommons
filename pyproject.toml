@@ -21,6 +21,8 @@ dependencies = [
     "hazardcommons-connector-noaa-cpc",
     "hazardcommons-connector-open-meteo",
     "hazardcommons-connector-gdacs",
+    "hazardcommons-connector-sngr",
+    "hazardcommons-connector-ec-dpa",
 ]
 
 [dependency-groups]
@@ -47,6 +49,8 @@ hazardcommons-matching-spatiotemporal = { workspace = true }
 hazardcommons-connector-noaa-cpc = { workspace = true }
 hazardcommons-connector-open-meteo = { workspace = true }
 hazardcommons-connector-gdacs = { workspace = true }
+hazardcommons-connector-sngr = { workspace = true }
+hazardcommons-connector-ec-dpa = { workspace = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -84,6 +88,8 @@ root_packages = [
     "hazardcommons_connector_noaa_cpc",
     "hazardcommons_connector_open_meteo",
     "hazardcommons_connector_gdacs",
+    "hazardcommons_connector_sngr",
+    "hazardcommons_connector_ec_dpa",
 ]
 include_external_packages = true
 
@@ -104,6 +110,8 @@ forbidden_modules = [
     "hazardcommons_connector_noaa_cpc",
     "hazardcommons_connector_open_meteo",
     "hazardcommons_connector_gdacs",
+    "hazardcommons_connector_sngr",
+    "hazardcommons_connector_ec_dpa",
     "httpx",
     "polars",
     "pyarrow",
@@ -127,6 +135,8 @@ modules = [
     "hazardcommons_connector_noaa_cpc",
     "hazardcommons_connector_open_meteo",
     "hazardcommons_connector_gdacs",
+    "hazardcommons_connector_sngr",
+    "hazardcommons_connector_ec_dpa",
 ]
 
 [[tool.importlinter.contracts]]

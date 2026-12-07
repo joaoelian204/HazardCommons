@@ -131,6 +131,26 @@ official_landing_url = "https://www.desinventar.net/"
 access_method = "portal_download"
 
 [[sources]]
+source_id = "ec-mdg-cantons"
+institution_name = "Ministerio de Gobierno del Ecuador"
+dataset_name = "Organización Territorial Cantonal (shapefile, límites DPA 2024)"
+official_landing_url = "https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-cantonal"
+access_method = "bulk_file"
+status = "under_review"
+access_url = "https://www.datosabiertos.gob.ec/dataset/f3ed6f26-a85c-449a-9246-2bdc9a612b4b/resource/11b85d91-9139-4709-97dd-4bc0b92d4f02/download/organizacion-territorial-cantonal.zip"
+format = "shapefile-zip"
+license_id = "CC-BY-4.0"
+terms_url = "https://www.datosabiertos.gob.ec/dataset/organizacion-territorial-cantonal"
+attribution_text = "Ministerio de Gobierno del Ecuador, Organización Territorial Cantonal"
+raw_retention = "allowed"
+redistribution = "unknown"
+known_limitations = [
+    "Licencia declarada en el portal: Creative Commons Attribution; confirmar versión exacta y condiciones de redistribución.",
+    "Datos de referencia: cambian solo cuando se modifican límites oficiales (no son diarios).",
+    "El punto representativo y el área son valores derivados por HazardCommons.",
+]
+
+[[sources]]
 source_id = "ec-inec"
 institution_name = "Instituto Nacional de Estadística y Censos (Ecuador)"
 dataset_name = "Divisiones administrativas y población (publicación por definir)"
@@ -145,12 +165,21 @@ official_landing_url = "https://www.igepn.edu.ec/"
 access_method = "portal_download"
 
 [[sources]]
-source_id = "ec-sngr"
+source_id = "sngr-situation-reports"
 institution_name = "Secretaría Nacional de Gestión de Riesgos (Ecuador)"
-dataset_name = "Informes de situación e impactos"
-official_landing_url = "https://www.gestionderiesgos.gob.ec/"
-access_method = "report"
-known_limitations = ["Mayormente informes; verificar estructura y condiciones de reutilización."]
+dataset_name = "Informes de situación (SITREP) e infografías por eventos adversos"
+official_landing_url = "https://www.gestionderiesgos.gob.ec/informes-de-situacion/"
+access_method = "api"
+status = "under_review"
+access_url = "https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/posts"
+format = "json"
+raw_retention = "allowed"
+known_limitations = [
+    "Términos de reutilización y atribución pendientes de confirmar con la SNGR.",
+    "raw_retention=allowed cubre solo la copia local de las respuestas JSON (no de los PDF).",
+    "Las cifras de impacto están dentro de los PDF; el índice no las interpreta.",
+    "La fuente presenta inconsistencias (enlaces repetidos, números o territorios distintos al archivo): se marcan.",
+]
 
 [[sources]]
 source_id = "ec-inamhi"

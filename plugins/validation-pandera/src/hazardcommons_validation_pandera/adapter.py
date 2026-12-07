@@ -17,7 +17,9 @@ from hazardcommons_core.domain.contracts import (
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
     SERIES_OBSERVATIONS,
+    SITUATION_REPORTS,
     SOURCE_RECORD_CHANGES,
+    TERRITORIAL_UNITS,
     TRANSFORMATIONS,
 )
 from hazardcommons_core.ports import ValidationIssue, ValidationReport
@@ -25,6 +27,9 @@ from hazardcommons_core.ports import ValidationIssue, ValidationReport
 DOMAIN_CHECKS: dict[str, list[pa.Check]] = {
     "latitude": [pa.Check.in_range(-90, 90)],
     "longitude": [pa.Check.in_range(-180, 180)],
+    "reference_latitude": [pa.Check.in_range(-90, 90)],
+    "reference_longitude": [pa.Check.in_range(-180, 180)],
+    "area_km2": [pa.Check.gt(0)],
     "primary_metric_status": [pa.Check.isin([status.value for status in ValueStatus])],
     "score": [pa.Check.in_range(0, 1)],
     "decision": [pa.Check.isin([decision.value for decision in MatchDecision])],
@@ -42,6 +47,8 @@ UNIQUE_COLUMNS_BY_DATASET: dict[str, frozenset[str]] = {
     MATCH_REVIEWS: frozenset({"review_id"}),
     SERIES_OBSERVATIONS: frozenset({"observation_id"}),
     ENSO_PHASES: frozenset({"season_id"}),
+    SITUATION_REPORTS: frozenset({"document_id"}),
+    TERRITORIAL_UNITS: frozenset({"unit_id"}),
 }
 
 

@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "canton-0101",
+  "name": "Cuenca (Azuay)",
+  "latitude": -2.86771,
+  "longitude": -79.22056
+ },
+ {
+  "id": "canton-0102",
+  "name": "Girón (Azuay)",
+  "latitude": -3.17946,
+  "longitude": -79.15837
+ },
+ {
+  "id": "canton-0103",
+  "name": "Gualaceo (Azuay)",
+  "latitude": -2.91765,
+  "longitude": -78.78766
+ },
+ {
+  "id": "canton-0104",
+  "name": "Nabón (Azuay)",
+  "latitude": -3.32961,
+  "longitude": -79.11794
+ },
+ {
+  "id": "canton-0105",
+  "name": "Paute (Azuay)",
+  "latitude": -2.75222,
+  "longitude": -78.74246
+ },
+ {
+  "id": "canton-0106",
+  "name": "Pucará (Azuay)",
+  "latitude": -3.18084,
+  "longitude": -79.53199
+ },
+ {
+  "id": "canton-0107",
+  "name": "San Fernando (Azuay)",
+  "latitude": -3.13363,
+  "longitude": -79.2686
+ },
+ {
+  "id": "canton-0108",
+  "name": "Santa Isabel (Azuay)",
+  "latitude": -3.14436,
+  "longitude": -79.40745
+ },
+ {
+  "id": "canton-0109",
+  "name": "Sígsig (Azuay)",
+  "latitude": -3.12994,
+  "longitude": -78.85373
+ },
+ {
+  "id": "canton-0110",
+  "name": "Oña (Azuay)",
+  "latitude": -3.48836,
+  "longitude": -79.13137
+ },
+ {
+  "id": "canton-0111",
+  "name": "Chordeleg (Azuay)",
+  "latitude": -2.98695,
+  "longitude": -78.73407
+ },
+ {
+  "id": "canton-0112",
+  "name": "El Pan (Azuay)",
+  "latitude": -2.86188,
+  "longitude": -78.65409
+ },
+ {
+  "id": "canton-0113",
+  "name": "Sevilla De Oro (Azuay)",
+  "latitude": -2.67806,
+  "longitude": -78.56255
+ },
+ {
+  "id": "canton-0114",
+  "name": "Guachapala (Azuay)",
+  "latitude": -2.77334,
+  "longitude": -78.70212
+ },
+ {
+  "id": "canton-0115",
+  "name": "Camilo Ponce Enríquez (Azuay)",
+  "latitude": -3.05086,
+  "longitude": -79.67221
+ },
+ {
+  "id": "canton-0201",
+  "name": "Guaranda (Bolívar)",
+  "latitude": -1.41467,
+  "longitude": -79.05096
+ },
+ {
+  "id": "canton-0202",
+  "name": "Chillanes (Bolívar)",
+  "latitude": -2.01684,
+  "longitude": -79.1249
+ },
+ {
+  "id": "canton-0203",
+  "name": "Chimbo (Bolívar)",
+  "latitude": -1.67431,
+  "longitude": -79.14759
+ },
+ {
+  "id": "canton-0204",
+  "name": "Echeandía (Bolívar)",
+  "latitude": -1.45318,
+  "longitude": -79.2638
+ },
+ {
+  "id": "canton-0205",
+  "name": "San Miguel (Bolívar)",
+  "latitude": -1.79853,
+  "longitude": -79.10787
+ },
+ {
+  "id": "canton-0206",
+  "name": "Caluma (Bolívar)",
+  "latitude": -1.6084,
+  "longitude": -79.21829
+ },
+ {
+  "id": "canton-0207",
+  "name": "Las Naves (Bolívar)",
+  "latitude": -1.28595,
+  "longitude": -79.29214
+ },
+ {
+  "id": "canton-0301",
+  "name": "Azogues (Cañar)",
+  "latitude": -2.62647,
+  "longitude": -78.74876
+ },
+ {
+  "id": "canton-0302",
+  "name": "Biblián (Cañar)",
+  "latitude": -2.6723,
+  "longitude": -78.94865
+ },
+ {
+  "id": "canton-0303",
+  "name": "Cañar (Cañar)",
+  "latitude": -2.50694,
+  "longitude": -79.05889
+ },
+ {
+  "id": "canton-0304",
+  "name": "La Troncal (Cañar)",
+  "latitude": -2.43776,
+  "longitude": -79.35792
+ },
+ {
+  "id": "canton-0305",
+  "name": "El Tambo (Cañar)",
+  "latitude": -2.49184,
+  "longitude": -78.91894
+ },
+ {
+  "id": "canton-0306",
+  "name": "Déleg (Cañar)",
+  "latitude": -2.76396,
+  "longitude": -78.9412
+ },
+ {
+  "id": "canton-0307",
+  "name": "Suscal (Cañar)",
+  "latitude": -2.46473,
+  "longitude": -79.0652
+ },
+ {
+  "id": "canton-0401",
+  "name": "Tulcán (Carchi)",
+  "latitude": 0.90726,
+  "longitude": -78.14504
+ },
+ {
+  "id": "canton-0402",
+  "name": "Bolívar (Carchi)",
+  "latitude": 0.47441,
+  "longitude": -77.92171
+ },
+ {
+  "id": "canton-0403",
+  "name": "Espejo (Carchi)",
+  "latitude": 0.71298,
+  "longitude": -78.03883
+ },
+ {
+  "id": "canton-0404",
+  "name": "Mira (Carchi)",
+  "latitude": 0.7214,
+  "longitude": -78.19848
+ },
+ {
+  "id": "canton-0405",
+  "name": "Montúfar (Carchi)",
+  "latitude": 0.5659,
+  "longitude": -77.81439
+ },
+ {
+  "id": "canton-0406",
+  "name": "San Pedro De Huaca (Carchi)",
+  "latitude": 0.61752,
+  "longitude": -77.71689
+ },
+ {
+  "id": "canton-0501",
+  "name": "Latacunga (Cotopaxi)",
+  "latitude": -0.78714,
+  "longitude": -78.57917
+ },
+ {
+  "id": "canton-0502",
+  "name": "La Maná (Cotopaxi)",
+  "latitude": -0.8031,
+  "longitude": -79.14158
+ },
+ {
+  "id": "canton-0503",
+  "name": "Pangua (Cotopaxi)",
+  "latitude": -1.1002,
+  "longitude": -79.15334
+ },
+ {
+  "id": "canton-0504",
+  "name": "Pujilí (Cotopaxi)",
+  "latitude": -0.99581,
+  "longitude": -78.89797
+ },
+ {
+  "id": "canton-0505",
+  "name": "Salcedo (Cotopaxi)",
+  "latitude": -1.05837,
+  "longitude": -78.6029
+ },
+ {
+  "id": "canton-0506",
+  "name": "Saquisilí (Cotopaxi)",
+  "latitude": -0.82657,
+  "longitude": -78.73767
+ },
+ {
+  "id": "canton-0507",
+  "name": "Sigchos (Cotopaxi)",
+  "latitude": -0.63675,
+  "longitude": -78.92652
+ },
+ {
+  "id": "canton-0601",
+  "name": "Riobamba (Chimborazo)",
+  "latitude": -1.72121,
+  "longitude": -78.63834
+ },
+ {
+  "id": "canton-0602",
+  "name": "Alausí (Chimborazo)",
+  "latitude": -2.22318,
+  "longitude": -78.80697
+ },
+ {
+  "id": "canton-0603",
+  "name": "Colta (Chimborazo)",
+  "latitude": -1.81251,
+  "longitude": -78.84699
+ },
+ {
+  "id": "canton-0604",
+  "name": "Chambo (Chimborazo)",
+  "latitude": -1.75107,
+  "longitude": -78.53828
+ },
+ {
+  "id": "canton-0605",
+  "name": "Chunchi (Chimborazo)",
+  "latitude": -2.33429,
+  "longitude": -78.90546
+ },
+ {
+  "id": "canton-0606",
+  "name": "Guamote (Chimborazo)",
+  "latitude": -2.03351,
+  "longitude": -78.6419
+ },
+ {
+  "id": "canton-0607",
+  "name": "Guano (Chimborazo)",
+  "latitude": -1.54409,
+  "longitude": -78.66116
+ },
+ {
+  "id": "canton-0608",
+  "name": "Pallatanga (Chimborazo)",
+  "latitude": -2.01721,
+  "longitude": -78.93045
+ },
+ {
+  "id": "canton-0609",
+  "name": "Penipe (Chimborazo)",
+  "latitude": -1.56741,
+  "longitude": -78.44965
+ },
+ {
+  "id": "canton-0610",
+  "name": "Cumandá (Chimborazo)",
+  "latitude": -2.21428,
+  "longitude": -79.08098
+ },
+ {
+  "id": "canton-0701",
+  "name": "Machala (El Oro)",
+  "latitude": -3.31035,
+  "longitude": -79.94551
+ },
+ {
+  "id": "canton-0702",
+  "name": "Arenillas (El Oro)",
+  "latitude": -3.60231,
+  "longitude": -80.08684
+ },
+ {
+  "id": "canton-0703",
+  "name": "Atahualpa (El Oro)",
+  "latitude": -3.55353,
+  "longitude": -79.7181
+ },
+ {
+  "id": "canton-0704",
+  "name": "Balsas (El Oro)",
+  "latitude": -3.76902,
+  "longitude": -79.83758
+ },
+ {
+  "id": "canton-0705",
+  "name": "Chilla (El Oro)",
+  "latitude": -3.44179,
+  "longitude": -79.62742
+ },
+ {
+  "id": "canton-0706",
+  "name": "El Guabo (El Oro)",
+  "latitude": -3.16703,
+  "longitude": -79.7824
+ },
+ {
+  "id": "canton-0707",
+  "name": "Huaquillas (El Oro)",
+  "latitude": -3.46383,
+  "longitude": -80.17936
+ },
+ {
+  "id": "canton-0708",
+  "name": "Marcabelí (El Oro)",
+  "latitude": -3.78009,
+  "longitude": -79.93195
+ },
+ {
+  "id": "canton-0709",
+  "name": "Pasaje (El Oro)",
+  "latitude": -3.32864,
+  "longitude": -79.73436
+ },
+ {
+  "id": "canton-0710",
+  "name": "Piñas (El Oro)",
+  "latitude": -3.70349,
+  "longitude": -79.78024
+ },
+ {
+  "id": "canton-0711",
+  "name": "Portovelo (El Oro)",
+  "latitude": -3.74111,
+  "longitude": -79.50164
+ },
+ {
+  "id": "canton-0712",
+  "name": "Santa Rosa (El Oro)",
+  "latitude": -3.445,
+  "longitude": -79.99169
+ },
+ {
+  "id": "canton-0713",
+  "name": "Zaruma (El Oro)",
+  "latitude": -3.54602,
+  "longitude": -79.5206
+ },
+ {
+  "id": "canton-0714",
+  "name": "Las Lajas (El Oro)",
+  "latitude": -3.80359,
+  "longitude": -80.06842
+ },
+ {
+  "id": "canton-0801",
+  "name": "Esmeraldas (Esmeraldas)",
+  "latitude": 0.79745,
+  "longitude": -79.62619
+ },
+ {
+  "id": "canton-0802",
+  "name": "Eloy Alfaro (Esmeraldas)",
+  "latitude": 0.7464,
+  "longitude": -78.95653
+ },
+ {
+  "id": "canton-0803",
+  "name": "Muisne (Esmeraldas)",
+  "latitude": 0.52982,
+  "longitude": -79.93495
+ },
+ {
+  "id": "canton-0804",
+  "name": "Quinindé (Esmeraldas)",
+  "latitude": 0.35779,
+  "longitude": -79.46402
+ },
+ {
+  "id": "canton-0805",
+  "name": "San Lorenzo (Esmeraldas)",
+  "latitude": 1.00315,
+  "longitude": -78.68492
+ },
+ {
+  "id": "canton-0806",
+  "name": "Atacames (Esmeraldas)",
+  "latitude": 0.78797,
+  "longitude": -79.86071
+ },
+ {
+  "id": "canton-0807",
+  "name": "Rioverde (Esmeraldas)",
+  "latitude": 0.85234,
+  "longitude": -79.34073
+ },
+ {
+  "id": "canton-0901",
+  "name": "Guayaquil (Guayas)",
+  "latitude": -2.36859,
+  "longitude": -80.08917
+ },
+ {
+  "id": "canton-0902",
+  "name": "Alfredo Baquerizo Moreno (Juján) (Guayas)",
+  "latitude": -1.94628,
+  "longitude": -79.55061
+ },
+ {
+  "id": "canton-0903",
+  "name": "Balao (Guayas)",
+  "latitude": -2.89321,
+  "longitude": -79.72565
+ },
+ {
+  "id": "canton-0904",
+  "name": "Balzar (Guayas)",
+  "latitude": -1.29155,
+  "longitude": -79.90673
+ },
+ {
+  "id": "canton-0905",
+  "name": "Colimes (Guayas)",
+  "latitude": -1.53083,
+  "longitude": -80.08763
+ },
+ {
+  "id": "canton-0906",
+  "name": "Daule (Guayas)",
+  "latitude": -1.90558,
+  "longitude": -79.93584
+ },
+ {
+  "id": "canton-0907",
+  "name": "Durán (Guayas)",
+  "latitude": -2.22918,
+  "longitude": -79.78936
+ },
+ {
+  "id": "canton-0908",
+  "name": "El Empalme (Guayas)",
+  "latitude": -0.9877,
+  "longitude": -79.67219
+ },
+ {
+  "id": "canton-0909",
+  "name": "El Triunfo (Guayas)",
+  "latitude": -2.31654,
+  "longitude": -79.36614
+ },
+ {
+  "id": "canton-0910",
+  "name": "Milagro (Guayas)",
+  "latitude": -2.11793,
+  "longitude": -79.56118
+ },
+ {
+  "id": "canton-0911",
+  "name": "Naranjal (Guayas)",
+  "latitude": -2.56902,
+  "longitude": -79.62305
+ },
+ {
+  "id": "canton-0912",
+  "name": "Naranjito (Guayas)",
+  "latitude": -2.15386,
+  "longitude": -79.3996
+ },
+ {
+  "id": "canton-0913",
+  "name": "Palestina (Guayas)",
+  "latitude": -1.63454,
+  "longitude": -79.91746
+ },
+ {
+  "id": "canton-0914",
+  "name": "Pedro Carbo (Guayas)",
+  "latitude": -1.85073,
+  "longitude": -80.28924
+ },
+ {
+  "id": "canton-0916",
+  "name": "Samborondón (Guayas)",
+  "latitude": -1.99604,
+  "longitude": -79.77907
+ },
+ {
+  "id": "canton-0918",
+  "name": "Santa Lucía (Guayas)",
+  "latitude": -1.71363,
+  "longitude": -80.03414
+ },
+ {
+  "id": "canton-0919",
+  "name": "Salitre (Guayas)",
+  "latitude": -1.80671,
+  "longitude": -79.80239
+ },
+ {
+  "id": "canton-0920",
+  "name": "San Jacinto De Yaguachi (Guayas)",
+  "latitude": -2.14997,
+  "longitude": -79.67799
+ },
+ {
+  "id": "canton-0921",
+  "name": "Playas (Guayas)",
+  "latitude": -2.5577,
+  "longitude": -80.43796
+ },
+ {
+  "id": "canton-0922",
+  "name": "Simón Bolívar (Guayas)",
+  "latitude": -2.03781,
+  "longitude": -79.40766
+ },
+ {
+  "id": "canton-0923",
+  "name": "Coronel Marcelino Maridueña (Guayas)",
+  "latitude": -2.23931,
+  "longitude": -79.38203
+ },
+ {
+  "id": "canton-0924",
+  "name": "Lomas De Sargentillo (Guayas)",
+  "latitude": -1.85299,
+  "longitude": -80.08321
+ },
+ {
+  "id": "canton-0925",
+  "name": "Nobol (Guayas)",
+  "latitude": -1.96388,
+  "longitude": -80.04897
+ },
+ {
+  "id": "canton-0927",
+  "name": "General  Antonio Elizalde (Guayas)",
+  "latitude": -2.16009,
+  "longitude": -79.19961
+ },
+ {
+  "id": "canton-0928",
+  "name": "Isidro Ayora (Guayas)",
+  "latitude": -1.96595,
+  "longitude": -80.1634
+ },
+ {
+  "id": "canton-1001",
+  "name": "Ibarra (Imbabura)",
+  "latitude": 0.54317,
+  "longitude": -78.17112
+ },
+ {
+  "id": "canton-1002",
+  "name": "Antonio Ante (Imbabura)",
+  "latitude": 0.33547,
+  "longitude": -78.20003
+ },
+ {
+  "id": "canton-1003",
+  "name": "Cotacachi (Imbabura)",
+  "latitude": 0.35655,
+  "longitude": -78.62844
+ },
+ {
+  "id": "canton-1004",
+  "name": "Otavalo (Imbabura)",
+  "latitude": 0.23012,
+  "longitude": -78.33084
+ },
+ {
+  "id": "canton-1005",
+  "name": "Pimampiro (Imbabura)",
+  "latitude": 0.28791,
+  "longitude": -77.93565
+ },
+ {
+  "id": "canton-1006",
+  "name": "San Miguel De Urcuquí (Imbabura)",
+  "latitude": 0.55838,
+  "longitude": -78.31161
+ },
+ {
+  "id": "canton-1101",
+  "name": "Loja (Loja)",
+  "latitude": -4.05699,
+  "longitude": -79.21666
+ },
+ {
+  "id": "canton-1102",
+  "name": "Calvas (Loja)",
+  "latitude": -4.33682,
+  "longitude": -79.60069
+ },
+ {
+  "id": "canton-1103",
+  "name": "Catamayo (Loja)",
+  "latitude": -3.98533,
+  "longitude": -79.39473
+ },
+ {
+  "id": "canton-1104",
+  "name": "Celica (Loja)",
+  "latitude": -4.16782,
+  "longitude": -80.02969
+ },
+ {
+  "id": "canton-1105",
+  "name": "Chaguarpamba (Loja)",
+  "latitude": -3.85331,
+  "longitude": -79.67067
+ },
+ {
+  "id": "canton-1106",
+  "name": "Espíndola (Loja)",
+  "latitude": -4.54725,
+  "longitude": -79.41129
+ },
+ {
+  "id": "canton-1107",
+  "name": "Gonzanamá (Loja)",
+  "latitude": -4.15592,
+  "longitude": -79.45532
+ },
+ {
+  "id": "canton-1108",
+  "name": "Macará (Loja)",
+  "latitude": -4.33015,
+  "longitude": -79.92258
+ },
+ {
+  "id": "canton-1109",
+  "name": "Paltas (Loja)",
+  "latitude": -4.0132,
+  "longitude": -79.75926
+ },
+ {
+  "id": "canton-1110",
+  "name": "Puyango (Loja)",
+  "latitude": -3.97472,
+  "longitude": -80.07259
+ },
+ {
+  "id": "canton-1111",
+  "name": "Saraguro (Loja)",
+  "latitude": -3.53759,
+  "longitude": -79.30863
+ },
+ {
+  "id": "canton-1112",
+  "name": "Sozoranga (Loja)",
+  "latitude": -4.28194,
+  "longitude": -79.78231
+ },
+ {
+  "id": "canton-1113",
+  "name": "Zapotillo (Loja)",
+  "latitude": -4.2235,
+  "longitude": -80.32431
+ },
+ {
+  "id": "canton-1114",
+  "name": "Pindal (Loja)",
+  "latitude": -4.0932,
+  "longitude": -80.13192
+ },
+ {
+  "id": "canton-1115",
+  "name": "Quilanga (Loja)",
+  "latitude": -4.34326,
+  "longitude": -79.38321
+ },
+ {
+  "id": "canton-1116",
+  "name": "Olmedo (Loja)",
+  "latitude": -3.93667,
+  "longitude": -79.59755
+ },
+ {
+  "id": "canton-1201",
+  "name": "Babahoyo (Los Ríos)",
+  "latitude": -1.83925,
+  "longitude": -79.44927
+ },
+ {
+  "id": "canton-1202",
+  "name": "Baba (Los Ríos)",
+  "latitude": -1.68208,
+  "longitude": -79.66145
+ },
+ {
+  "id": "canton-1203",
+  "name": "Montalvo (Los Ríos)",
+  "latitude": -1.80738,
+  "longitude": -79.31915
+ },
+ {
+  "id": "canton-1204",
+  "name": "Puebloviejo (Los Ríos)",
+  "latitude": -1.54506,
+  "longitude": -79.54516
+ },
+ {
+  "id": "canton-1205",
+  "name": "Quevedo (Los Ríos)",
+  "latitude": -1.0356,
+  "longitude": -79.46986
+ },
+ {
+  "id": "canton-1206",
+  "name": "Urdaneta (Los Ríos)",
+  "latitude": -1.56745,
+  "longitude": -79.38888
+ },
+ {
+  "id": "canton-1207",
+  "name": "Ventanas (Los Ríos)",
+  "latitude": -1.37036,
+  "longitude": -79.41484
+ },
+ {
+  "id": "canton-1208",
+  "name": "Vinces (Los Ríos)",
+  "latitude": -1.52264,
+  "longitude": -79.7319
+ },
+ {
+  "id": "canton-1209",
+  "name": "Palenque (Los Ríos)",
+  "latitude": -1.33345,
+  "longitude": -79.71669
+ },
+ {
+  "id": "canton-1210",
+  "name": "Buena Fe (Los Ríos)",
+  "latitude": -0.72195,
+  "longitude": -79.48216
+ },
+ {
+  "id": "canton-1211",
+  "name": "Valencia (Los Ríos)",
+  "latitude": -0.77549,
+  "longitude": -79.30641
+ },
+ {
+  "id": "canton-1212",
+  "name": "Mocache (Los Ríos)",
+  "latitude": -1.18958,
+  "longitude": -79.54986
+ },
+ {
+  "id": "canton-1213",
+  "name": "Quinsaloma (Los Ríos)",
+  "latitude": -1.14124,
+  "longitude": -79.35581
+ },
+ {
+  "id": "canton-1301",
+  "name": "Portoviejo (Manabí)",
+  "latitude": -1.04397,
+  "longitude": -80.36559
+ },
+ {
+  "id": "canton-1302",
+  "name": "Bolívar (Manabí)",
+  "latitude": -0.90874,
+  "longitude": -80.03272
+ },
+ {
+  "id": "canton-1303",
+  "name": "Chone (Manabí)",
+  "latitude": -0.50335,
+  "longitude": -79.96679
+ },
+ {
+  "id": "canton-1304",
+  "name": "El Carmen (Manabí)",
+  "latitude": -0.43622,
+  "longitude": -79.57203
+ },
+ {
+  "id": "canton-1305",
+  "name": "Flavio Alfaro (Manabí)",
+  "latitude": -0.32419,
+  "longitude": -79.81769
+ },
+ {
+  "id": "canton-1306",
+  "name": "Jipijapa (Manabí)",
+  "latitude": -1.43519,
+  "longitude": -80.59704
+ },
+ {
+  "id": "canton-1307",
+  "name": "Junín (Manabí)",
+  "latitude": -0.94372,
+  "longitude": -80.19572
+ },
+ {
+  "id": "canton-1308",
+  "name": "Manta (Manabí)",
+  "latitude": -1.02698,
+  "longitude": -80.80384
+ },
+ {
+  "id": "canton-1309",
+  "name": "Montecristi (Manabí)",
+  "latitude": -1.11956,
+  "longitude": -80.69313
+ },
+ {
+  "id": "canton-1310",
+  "name": "Paján (Manabí)",
+  "latitude": -1.66777,
+  "longitude": -80.40102
+ },
+ {
+  "id": "canton-1311",
+  "name": "Pichincha (Manabí)",
+  "latitude": -0.88746,
+  "longitude": -79.84296
+ },
+ {
+  "id": "canton-1312",
+  "name": "Rocafuerte (Manabí)",
+  "latitude": -0.90784,
+  "longitude": -80.41057
+ },
+ {
+  "id": "canton-1313",
+  "name": "Santa Ana (Manabí)",
+  "latitude": -1.19555,
+  "longitude": -80.20602
+ },
+ {
+  "id": "canton-1314",
+  "name": "Sucre (Manabí)",
+  "latitude": -0.73755,
+  "longitude": -80.42533
+ },
+ {
+  "id": "canton-1315",
+  "name": "Tosagua (Manabí)",
+  "latitude": -0.77988,
+  "longitude": -80.27232
+ },
+ {
+  "id": "canton-1316",
+  "name": "24 De Mayo (Manabí)",
+  "latitude": -1.37744,
+  "longitude": -80.37918
+ },
+ {
+  "id": "canton-1317",
+  "name": "Pedernales (Manabí)",
+  "latitude": 0.10218,
+  "longitude": -79.89355
+ },
+ {
+  "id": "canton-1318",
+  "name": "Olmedo (Manabí)",
+  "latitude": -1.36252,
+  "longitude": -80.2134
+ },
+ {
+  "id": "canton-1319",
+  "name": "Puerto López (Manabí)",
+  "latitude": -1.56363,
+  "longitude": -80.75065
+ },
+ {
+  "id": "canton-1320",
+  "name": "Jama (Manabí)",
+  "latitude": -0.22085,
+  "longitude": -80.22825
+ },
+ {
+  "id": "canton-1321",
+  "name": "Jaramijó (Manabí)",
+  "latitude": -0.97538,
+  "longitude": -80.6047
+ },
+ {
+  "id": "canton-1322",
+  "name": "San Vicente (Manabí)",
+  "latitude": -0.47749,
+  "longitude": -80.35917
+ },
+ {
+  "id": "canton-1401",
+  "name": "Morona (Morona Santiago)",
+  "latitude": -2.18781,
+  "longitude": -78.21298
+ },
+ {
+  "id": "canton-1402",
+  "name": "Gualaquiza (Morona Santiago)",
+  "latitude": -3.36964,
+  "longitude": -78.65276
+ },
+ {
+  "id": "canton-1403",
+  "name": "Limón Indanza (Morona Santiago)",
+  "latitude": -3.03585,
+  "longitude": -78.35176
+ },
+ {
+  "id": "canton-1404",
+  "name": "Palora (Morona Santiago)",
+  "latitude": -1.672,
+  "longitude": -78.11323
+ },
+ {
+  "id": "canton-1405",
+  "name": "Santiago (Morona Santiago)",
+  "latitude": -2.73456,
+  "longitude": -78.36076
+ },
+ {
+  "id": "canton-1406",
+  "name": "Sucúa (Morona Santiago)",
+  "latitude": -2.47483,
+  "longitude": -78.23999
+ },
+ {
+  "id": "canton-1407",
+  "name": "Huamboya (Morona Santiago)",
+  "latitude": -1.98424,
+  "longitude": -77.95515
+ },
+ {
+  "id": "canton-1408",
+  "name": "San Juan Bosco (Morona Santiago)",
+  "latitude": -3.25093,
+  "longitude": -78.38498
+ },
+ {
+  "id": "canton-1409",
+  "name": "Taisha (Morona Santiago)",
+  "latitude": -2.4759,
+  "longitude": -77.39064
+ },
+ {
+  "id": "canton-1410",
+  "name": "Logroño (Morona Santiago)",
+  "latitude": -2.76842,
+  "longitude": -78.04256
+ },
+ {
+  "id": "canton-1411",
+  "name": "Pablo Sexto (Morona Santiago)",
+  "latitude": -1.85808,
+  "longitude": -78.27565
+ },
+ {
+  "id": "canton-1412",
+  "name": "Tiwintza (Morona Santiago)",
+  "latitude": -2.96856,
+  "longitude": -77.90734
+ },
+ {
+  "id": "canton-1413",
+  "name": "Sevilla Don Bosco (Morona Santiago)",
+  "latitude": -2.47697,
+  "longitude": -77.88118
+ },
+ {
+  "id": "canton-1501",
+  "name": "Tena (Napo)",
+  "latitude": -0.98117,
+  "longitude": -77.79028
+ },
+ {
+  "id": "canton-1503",
+  "name": "Archidona (Napo)",
+  "latitude": -0.7202,
+  "longitude": -77.93425
+ },
+ {
+  "id": "canton-1504",
+  "name": "El Chaco (Napo)",
+  "latitude": -0.25132,
+  "longitude": -77.67177
+ },
+ {
+  "id": "canton-1507",
+  "name": "Quijos (Napo)",
+  "latitude": -0.46847,
+  "longitude": -77.97383
+ },
+ {
+  "id": "canton-1509",
+  "name": "Carlos Julio Arosemena Tola (Napo)",
+  "latitude": -1.16409,
+  "longitude": -77.93961
+ },
+ {
+  "id": "canton-1601",
+  "name": "Pastaza (Pastaza)",
+  "latitude": -1.89779,
+  "longitude": -76.8828
+ },
+ {
+  "id": "canton-1602",
+  "name": "Mera (Pastaza)",
+  "latitude": -1.41596,
+  "longitude": -78.04797
+ },
+ {
+  "id": "canton-1603",
+  "name": "Santa Clara (Pastaza)",
+  "latitude": -1.27361,
+  "longitude": -77.86392
+ },
+ {
+  "id": "canton-1604",
+  "name": "Arajuno (Pastaza)",
+  "latitude": -1.34686,
+  "longitude": -76.76287
+ },
+ {
+  "id": "canton-1701",
+  "name": "Distrito Metropolitano De Quito (Pichincha)",
+  "latitude": -0.10453,
+  "longitude": -78.51921
+ },
+ {
+  "id": "canton-1702",
+  "name": "Cayambe (Pichincha)",
+  "latitude": -0.00338,
+  "longitude": -78.07452
+ },
+ {
+  "id": "canton-1703",
+  "name": "Mejía (Pichincha)",
+  "latitude": -0.48312,
+  "longitude": -78.64128
+ },
+ {
+  "id": "canton-1704",
+  "name": "Pedro Moncayo (Pichincha)",
+  "latitude": 0.05262,
+  "longitude": -78.2769
+ },
+ {
+  "id": "canton-1705",
+  "name": "Rumiñahui (Pichincha)",
+  "latitude": -0.40123,
+  "longitude": -78.4431
+ },
+ {
+  "id": "canton-1707",
+  "name": "San Miguel De Los Bancos (Pichincha)",
+  "latitude": -0.03856,
+  "longitude": -78.8959
+ },
+ {
+  "id": "canton-1708",
+  "name": "Pedro Vicente Maldonado (Pichincha)",
+  "latitude": 0.15045,
+  "longitude": -79.05655
+ },
+ {
+  "id": "canton-1709",
+  "name": "Puerto Quito (Pichincha)",
+  "latitude": 0.15606,
+  "longitude": -79.23952
+ },
+ {
+  "id": "canton-1801",
+  "name": "Ambato (Tungurahua)",
+  "latitude": -1.27853,
+  "longitude": -78.75012
+ },
+ {
+  "id": "canton-1802",
+  "name": "Baños De Agua Santa (Tungurahua)",
+  "latitude": -1.33641,
+  "longitude": -78.27285
+ },
+ {
+  "id": "canton-1803",
+  "name": "Cevallos (Tungurahua)",
+  "latitude": -1.35075,
+  "longitude": -78.61253
+ },
+ {
+  "id": "canton-1804",
+  "name": "Mocha (Tungurahua)",
+  "latitude": -1.41746,
+  "longitude": -78.69376
+ },
+ {
+  "id": "canton-1805",
+  "name": "Patate (Tungurahua)",
+  "latitude": -1.27904,
+  "longitude": -78.42954
+ },
+ {
+  "id": "canton-1806",
+  "name": "Quero (Tungurahua)",
+  "latitude": -1.44504,
+  "longitude": -78.61729
+ },
+ {
+  "id": "canton-1807",
+  "name": "San Pedro De Pelileo (Tungurahua)",
+  "latitude": -1.36012,
+  "longitude": -78.53199
+ },
+ {
+  "id": "canton-1808",
+  "name": "Santiago De Píllaro (Tungurahua)",
+  "latitude": -1.12678,
+  "longitude": -78.44876
+ },
+ {
+  "id": "canton-1809",
+  "name": "Tisaleo (Tungurahua)",
+  "latitude": -1.36687,
+  "longitude": -78.68065
+ },
+ {
+  "id": "canton-1901",
+  "name": "Zamora (Zamora Chinchipe)",
+  "latitude": -4.01215,
+  "longitude": -78.98279
+ },
+ {
+  "id": "canton-1902",
+  "name": "Chinchipe (Zamora Chinchipe)",
+  "latitude": -4.85122,
+  "longitude": -79.16991
+ },
+ {
+  "id": "canton-1903",
+  "name": "Nangaritza (Zamora Chinchipe)",
+  "latitude": -4.34264,
+  "longitude": -78.76259
+ },
+ {
+  "id": "canton-1904",
+  "name": "Yacuambi (Zamora Chinchipe)",
+  "latitude": -3.60738,
+  "longitude": -78.96752
+ },
+ {
+  "id": "canton-1905",
+  "name": "Yantzaza (Zamora Chinchipe)",
+  "latitude": -3.74793,
+  "longitude": -78.66443
+ },
+ {
+  "id": "canton-1906",
+  "name": "El Pangui (Zamora Chinchipe)",
+  "latitude": -3.62327,
+  "longitude": -78.53605
+ },
+ {
+  "id": "canton-1907",
+  "name": "Centinela Del Cóndor (Zamora Chinchipe)",
+  "latitude": -3.9357,
+  "longitude": -78.74922
+ },
+ {
+  "id": "canton-1908",
+  "name": "Palanda (Zamora Chinchipe)",
+  "latitude": -4.57424,
+  "longitude": -79.09154
+ },
+ {
+  "id": "canton-1909",
+  "name": "Paquisha (Zamora Chinchipe)",
+  "latitude": -3.94456,
+  "longitude": -78.59562
+ },
+ {
+  "id": "canton-2001",
+  "name": "San Cristóbal (Galápagos)",
+  "latitude": -0.82663,
+  "longitude": -89.43048
+ },
+ {
+  "id": "canton-2002",
+  "name": "Isabela (Galápagos)",
+  "latitude": -0.54063,
+  "longitude": -91.12274
+ },
+ {
+  "id": "canton-2003",
+  "name": "Santa Cruz (Galápagos)",
+  "latitude": -0.62724,
+  "longitude": -90.35854
+ },
+ {
+  "id": "canton-2101",
+  "name": "Lago Agrio (Sucumbíos)",
+  "latitude": 0.10973,
+  "longitude": -76.77619
+ },
+ {
+  "id": "canton-2102",
+  "name": "Gonzalo Pizarro (Sucumbíos)",
+  "latitude": 0.08136,
+  "longitude": -77.5879
+ },
+ {
+  "id": "canton-2103",
+  "name": "Putumayo (Sucumbíos)",
+  "latitude": 0.07909,
+  "longitude": -76.0118
+ },
+ {
+  "id": "canton-2104",
+  "name": "Shushufindi (Sucumbíos)",
+  "latitude": -0.31437,
+  "longitude": -76.41813
+ },
+ {
+  "id": "canton-2105",
+  "name": "Sucumbíos (Sucumbíos)",
+  "latitude": 0.40229,
+  "longitude": -77.62322
+ },
+ {
+  "id": "canton-2106",
+  "name": "Cascales (Sucumbíos)",
+  "latitude": 0.14501,
+  "longitude": -77.23246
+ },
+ {
+  "id": "canton-2107",
+  "name": "Cuyabeno (Sucumbíos)",
+  "latitude": -0.27926,
+  "longitude": -75.87823
+ },
+ {
+  "id": "canton-2201",
+  "name": "Francisco De Orellana (Orellana)",
+  "latitude": -0.65508,
+  "longitude": -76.77146
+ },
+ {
+  "id": "canton-2202",
+  "name": "Aguarico (Orellana)",
+  "latitude": -0.94675,
+  "longitude": -75.88163
+ },
+ {
+  "id": "canton-2203",
+  "name": "La Joya De Los Sachas (Orellana)",
+  "latitude": -0.2801,
+  "longitude": -76.89136
+ },
+ {
+  "id": "canton-2204",
+  "name": "Loreto (Orellana)",
+  "latitude": -0.64335,
+  "longitude": -77.35223
+ },
+ {
+  "id": "canton-2301",
+  "name": "Santo Domingo (Santo Domingo De Los Tsáchilas)",
+  "latitude": -0.3064,
+  "longitude": -79.17739
+ },
+ {
+  "id": "canton-2302",
+  "name": "La Concordia (Santo Domingo De Los Tsáchilas)",
+  "latitude": -0.04845,
+  "longitude": -79.44064
+ },
+ {
+  "id": "canton-2401",
+  "name": "Santa Elena (Santa Elena)",
+  "latitude": -2.13652,
+  "longitude": -80.56918
+ },
+ {
+  "id": "canton-2402",
+  "name": "La Libertad (Santa Elena)",
+  "latitude": -2.2395,
+  "longitude": -80.8946
+ },
+ {
+  "id": "canton-2403",
+  "name": "Salinas (Santa Elena)",
+  "latitude": -2.26085,
+  "longitude": -80.91887
+ }
+]

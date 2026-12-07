@@ -33,8 +33,15 @@ sources = ["emsc-earthquakes"]
 window_days = 7
 max_results = 20000
 
+[plugins.settings.connector-sngr]
+search_terms = ["SITREP"]
+
 [plugins.settings.connector-gdacs]
 country = "Ecuador"
+
+[plugins.settings.connector-open-meteo]
+# 222 cantones de Ecuador (punto representativo oficial), generado con `hazardcommons locations export`.
+locations_file = "config/locations/ec-cantones.json"
 
 [plugins.settings.connector-open-meteo.variables]
 open-meteo-precipitation = "precipitation_sum"
@@ -133,6 +140,9 @@ match_reviews = "data/gold/latest/match-reviews/*.parquet"
 source_record_changes = "data/gold/latest/source-record-changes/*.parquet"
 series_observations = "data/gold/latest/series-observations/*.parquet"
 enso_phases = "data/gold/latest/enso-phases/*.parquet"
+situation_reports = "data/gold/latest/situation-reports/*.parquet"
+silver_situation_reports = "data/silver/situation-reports/**/*.parquet"
+territorial_units = "data/silver/territorial-units/**/*.parquet"
 
 [plugins.settings.validation-pandera]
 strict = true
