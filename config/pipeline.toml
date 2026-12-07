@@ -8,6 +8,12 @@ max_time_delta_seconds = 60
 max_distance_km = 100
 probable_min_score = 0.7
 
+[enso]
+# Regla operativa de NOAA CPC para episodios ENSO sobre el ONI. La intensidad usa una convención común, no oficial.
+series_id = "noaa-cpc-oni"
+threshold = 0.5
+minimum_consecutive_seasons = 5
+
 [pilots.ecuador]
 # Rectángulo que contiene Ecuador continental y Galápagos. NO es una asignación
 # administrativa: incluye zonas de Colombia, Perú y océano.

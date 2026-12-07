@@ -39,11 +39,19 @@ known_limitations = [
 
 [[sources]]
 source_id = "gdacs-events"
-institution_name = "Global Disaster Alert and Coordination System"
-dataset_name = "Global disaster alerts and event information"
+institution_name = "Global Disaster Alert and Coordination System (UN OCHA / Comisión Europea)"
+dataset_name = "GDACS event list (GeoJSON)"
 official_landing_url = "https://www.gdacs.org/"
 access_method = "api"
-known_limitations = ["Distinguir alertas, observaciones y estimaciones."]
+status = "under_review"
+access_url = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
+format = "geojson"
+raw_retention = "allowed"
+known_limitations = [
+    "Solo eventos de gran escala; muchas inundaciones y deslizamientos locales de Ecuador no aparecen.",
+    "Nivel de alerta y severidad son estimaciones de impacto potencial de GDACS, no daños medidos.",
+    "Paginación de la API no implementada: revisar si un rango largo trunca resultados.",
+]
 
 [[sources]]
 source_id = "si-gvp-volcanoes"
@@ -53,11 +61,20 @@ official_landing_url = "https://volcano.si.edu/"
 access_method = "bulk_file"
 
 [[sources]]
-source_id = "noaa-cpc-indices"
+source_id = "noaa-cpc-oni"
 institution_name = "NOAA Climate Prediction Center"
-dataset_name = "Climate indices"
-official_landing_url = "https://www.cpc.ncep.noaa.gov/"
+dataset_name = "Oceanic Niño Index (ONI), trimestres móviles"
+official_landing_url = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php"
 access_method = "bulk_file"
+status = "under_review"
+access_url = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
+format = "text-table"
+raw_retention = "allowed"
+known_limitations = [
+    "Términos, atribución y redistribución pendientes de confirmar.",
+    "NOAA puede revisar valores históricos del ONI; `changes` registra esas revisiones.",
+    "Los últimos trimestres pueden actualizarse cuando NOAA publica nuevos datos.",
+]
 
 [[sources]]
 source_id = "copernicus-cds"
@@ -68,12 +85,35 @@ access_method = "api"
 known_limitations = ["Requiere cuenta/API; licencia por dataset."]
 
 [[sources]]
-source_id = "open-meteo"
+source_id = "open-meteo-precipitation"
 institution_name = "Open-Meteo"
-dataset_name = "Weather and climate access layer"
-official_landing_url = "https://open-meteo.com/"
+dataset_name = "Historical Weather API: precipitación diaria (reanálisis/modelo)"
+official_landing_url = "https://open-meteo.com/en/docs/historical-weather-api"
 access_method = "api"
-known_limitations = ["Es proveedor de acceso: documentar por separado el dataset subyacente."]
+status = "under_review"
+access_url = "https://archive-api.open-meteo.com/v1/archive"
+format = "json"
+raw_retention = "allowed"
+known_limitations = [
+    "Es un proveedor de acceso: documentar por separado el modelo/reanálisis subyacente y sus términos.",
+    "Valores de modelo en celda de grilla, no lluvia medida en estación (value_status = estimated_by_source).",
+    "Los días más recientes pueden no estar disponibles todavía: quedan unknown.",
+]
+
+[[sources]]
+source_id = "open-meteo-river-discharge"
+institution_name = "Open-Meteo"
+dataset_name = "Flood API: caudal diario de ríos (GloFAS)"
+official_landing_url = "https://open-meteo.com/en/docs/flood-api"
+access_method = "api"
+status = "under_review"
+access_url = "https://flood-api.open-meteo.com/v1/flood"
+format = "json"
+raw_retention = "allowed"
+known_limitations = [
+    "Caudal modelado por GloFAS en la celda más cercana; puede no ser el cauce principal del lugar.",
+    "No es una medición de estación hidrológica ni un umbral oficial de inundación.",
+]
 
 [[sources]]
 source_id = "emdat"

@@ -1,0 +1,12 @@
+{"type": "FeatureCollection", "features": [
+ {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-79.9, -2.2]},
+  "properties": {"eventtype": "FL", "eventid": 900001, "episodeid": 1, "name": "Synthetic flood", "country": "Ecuador",
+                 "iso3": "ECU", "fromdate": "2026-01-01T00:00:00", "todate": "2026-01-10T00:00:00", "alertlevel": "Orange",
+                 "alertscore": 2, "datemodified": "2026-01-11T00:00:00",
+                 "severitydata": {"severity": 0, "severitytext": "Synthetic severity", "severityunit": ""},
+                 "url": {"report": "https://example.test/report/900001"}}},
+ {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-78.5, -0.2]},
+  "properties": {"eventtype": "EQ", "eventid": 900002, "episodeid": 1, "name": "Synthetic quake", "country": "Ecuador",
+                 "iso3": "ECU", "fromdate": "2026-01-01T00:00:00", "todate": "2026-01-01T00:00:00", "alertlevel": "Green",
+                 "alertscore": 1, "severitydata": {"severity": 4.6, "severitytext": "Magnitude 4.6M", "severityunit": "M"}}}
+]}

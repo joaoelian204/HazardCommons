@@ -12,9 +12,11 @@ from pandera.errors import SchemaErrors
 from hazardcommons_core.domain import MatchDecision, ValueStatus
 from hazardcommons_core.domain.contracts import (
     DATASET_CONTRACTS,
+    ENSO_PHASES,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    SERIES_OBSERVATIONS,
     SOURCE_RECORD_CHANGES,
     TRANSFORMATIONS,
 )
@@ -29,6 +31,8 @@ DOMAIN_CHECKS: dict[str, list[pa.Check]] = {
     "distance_km": [pa.Check.ge(0)],
     "time_delta_seconds": [pa.Check.ge(0)],
     "attributed_to": [pa.Check.isin(["source"])],
+    "value_status": [pa.Check.isin([status.value for status in ValueStatus])],
+    "phase": [pa.Check.isin(["el_nino", "la_nina", "neutral"])],
 }
 UNIQUE_COLUMNS_BY_DATASET: dict[str, frozenset[str]] = {
     PHYSICAL_EVENTS: frozenset({"event_id"}),
@@ -36,6 +40,8 @@ UNIQUE_COLUMNS_BY_DATASET: dict[str, frozenset[str]] = {
     TRANSFORMATIONS: frozenset({"transformation_id"}),
     SOURCE_RECORD_CHANGES: frozenset({"change_id"}),
     MATCH_REVIEWS: frozenset({"review_id"}),
+    SERIES_OBSERVATIONS: frozenset({"observation_id"}),
+    ENSO_PHASES: frozenset({"season_id"}),
 }
 
 

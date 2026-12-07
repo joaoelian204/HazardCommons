@@ -7,6 +7,9 @@ members = [
     "hazardcommons",
     "hazardcommons-cli",
     "hazardcommons-connector-fdsn",
+    "hazardcommons-connector-gdacs",
+    "hazardcommons-connector-noaa-cpc",
+    "hazardcommons-connector-open-meteo",
     "hazardcommons-connector-usgs",
     "hazardcommons-core",
     "hazardcommons-http-httpx",
@@ -356,6 +359,9 @@ source = { virtual = "." }
 dependencies = [
     { name = "hazardcommons-cli" },
     { name = "hazardcommons-connector-fdsn" },
+    { name = "hazardcommons-connector-gdacs" },
+    { name = "hazardcommons-connector-noaa-cpc" },
+    { name = "hazardcommons-connector-open-meteo" },
     { name = "hazardcommons-connector-usgs" },
     { name = "hazardcommons-core" },
     { name = "hazardcommons-http-httpx" },
@@ -380,6 +386,9 @@ docs = [
 requires-dist = [
     { name = "hazardcommons-cli", editable = "packages/cli" },
     { name = "hazardcommons-connector-fdsn", editable = "plugins/connector-fdsn" },
+    { name = "hazardcommons-connector-gdacs", editable = "plugins/connector-gdacs" },
+    { name = "hazardcommons-connector-noaa-cpc", editable = "plugins/connector-noaa-cpc" },
+    { name = "hazardcommons-connector-open-meteo", editable = "plugins/connector-open-meteo" },
     { name = "hazardcommons-connector-usgs", editable = "plugins/connector-usgs" },
     { name = "hazardcommons-core", editable = "packages/core" },
     { name = "hazardcommons-http-httpx", editable = "plugins/http-httpx" },
@@ -417,6 +426,39 @@ requires-dist = [
 name = "hazardcommons-connector-fdsn"
 version = "0.1.0.dev0"
 source = { editable = "plugins/connector-fdsn" }
+dependencies = [
+    { name = "hazardcommons-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "hazardcommons-core", editable = "packages/core" }]
+
+[[package]]
+name = "hazardcommons-connector-gdacs"
+version = "0.1.0.dev0"
+source = { editable = "plugins/connector-gdacs" }
+dependencies = [
+    { name = "hazardcommons-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "hazardcommons-core", editable = "packages/core" }]
+
+[[package]]
+name = "hazardcommons-connector-noaa-cpc"
+version = "0.1.0.dev0"
+source = { editable = "plugins/connector-noaa-cpc" }
+dependencies = [
+    { name = "hazardcommons-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "hazardcommons-core", editable = "packages/core" }]
+
+[[package]]
+name = "hazardcommons-connector-open-meteo"
+version = "0.1.0.dev0"
+source = { editable = "plugins/connector-open-meteo" }
 dependencies = [
     { name = "hazardcommons-core" },
 ]

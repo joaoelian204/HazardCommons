@@ -97,7 +97,8 @@ def process(source_id: str, config: ConfigPath = DEFAULT_CONFIG) -> None:
     except EXPECTED_ERRORS as error:
         raise fail(str(error)) from error
     typer.echo(
-        f"{result.table.row_count} eventos escritos en {result.table.location} ({result.artifacts_read} artefactos leídos)."
+        f"{result.rows_written} filas de {result.artifacts_read} artefactos: "
+        + ", ".join(f"{dataset_id}={table.row_count}" for dataset_id, table in result.tables.items())
     )
 
 

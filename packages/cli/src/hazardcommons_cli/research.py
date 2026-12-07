@@ -1,4 +1,4 @@
-"""Comandos de investigación (fase 3): historial de correcciones de la fuente, comparación de releases, citas y revisión humana."""
+"""Comandos de análisis: correcciones de la fuente, comparación de releases, citas, revisión humana y fases ENSO."""
 
 from __future__ import annotations
 
@@ -8,8 +8,14 @@ from typing import Annotated
 
 import typer
 
-from hazardcommons_cli.session import DEFAULT_CONFIG, EXPECTED_ERRORS, ConfigPath, boot, fail
-from hazardcommons_core.application import CiteRelease, CompareReleases, ReviewMatch, TrackSourceChanges
+from hazardcommons_cli.session import DEFAULT_CONFIG, EXPECTED_ERRORS, ConfigPath, boot, fail, pipeline_section
+from hazardcommons_core.application import (
+    CiteRelease,
+    ClassifyEnsoPhases,
+    CompareReleases,
+    ReviewMatch,
+    TrackSourceChanges,
+)
 from hazardcommons_core.application.compare import KEY_BY_DATASET
 from hazardcommons_core.domain import MatchDecision
 from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS
@@ -97,6 +103,22 @@ def review(
     typer.echo(f"Revisión {result.review_id}: {result.candidate_id} → {result.decision}")
 
 
+def enso(config: ConfigPath = DEFAULT_CONFIG) -> None:
+    """Clasifica cada trimestre del ONI en El Niño, La Niña o neutral (valor derivado, regla en pipeline.toml)."""
+    kernel, run = boot(config)
+    try:
+        result = ClassifyEnsoPhases(kernel.registry, run, pipeline_section(config, "enso")).run()
+    except EXPECTED_ERRORS as error:
+        raise fail(str(error)) from error
+    latest = result.latest
+    provisional = " (provisional)" if latest["is_provisional"] == "true" else ""
+    typer.echo(
+        f"{result.seasons} trimestres clasificados · último: {latest['season_id']} ONI {latest['oni_anomaly']:+.2f} °C → "
+        f"{latest['phase']}{provisional}, intensidad {latest['strength'] or '—'}, "
+        f"{latest['consecutive_seasons']} trimestres seguidos"
+    )
+
+
 def register_research_commands(app: typer.Typer) -> None:
-    for command in (changes, diff, cite, review):
+    for command in (changes, diff, cite, review, enso):
         app.command()(command)

@@ -18,6 +18,9 @@ dependencies = [
     "hazardcommons-validation-pandera",
     "hazardcommons-connector-fdsn",
     "hazardcommons-matching-spatiotemporal",
+    "hazardcommons-connector-noaa-cpc",
+    "hazardcommons-connector-open-meteo",
+    "hazardcommons-connector-gdacs",
 ]
 
 [dependency-groups]
@@ -41,6 +44,9 @@ hazardcommons-query-duckdb = { workspace = true }
 hazardcommons-validation-pandera = { workspace = true }
 hazardcommons-connector-fdsn = { workspace = true }
 hazardcommons-matching-spatiotemporal = { workspace = true }
+hazardcommons-connector-noaa-cpc = { workspace = true }
+hazardcommons-connector-open-meteo = { workspace = true }
+hazardcommons-connector-gdacs = { workspace = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -75,6 +81,9 @@ root_packages = [
     "hazardcommons_validation_pandera",
     "hazardcommons_connector_fdsn",
     "hazardcommons_matching_spatiotemporal",
+    "hazardcommons_connector_noaa_cpc",
+    "hazardcommons_connector_open_meteo",
+    "hazardcommons_connector_gdacs",
 ]
 include_external_packages = true
 
@@ -92,6 +101,9 @@ forbidden_modules = [
     "hazardcommons_validation_pandera",
     "hazardcommons_connector_fdsn",
     "hazardcommons_matching_spatiotemporal",
+    "hazardcommons_connector_noaa_cpc",
+    "hazardcommons_connector_open_meteo",
+    "hazardcommons_connector_gdacs",
     "httpx",
     "polars",
     "pyarrow",
@@ -112,6 +124,9 @@ modules = [
     "hazardcommons_validation_pandera",
     "hazardcommons_connector_fdsn",
     "hazardcommons_matching_spatiotemporal",
+    "hazardcommons_connector_noaa_cpc",
+    "hazardcommons_connector_open_meteo",
+    "hazardcommons_connector_gdacs",
 ]
 
 [[tool.importlinter.contracts]]

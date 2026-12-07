@@ -33,6 +33,92 @@ sources = ["emsc-earthquakes"]
 window_days = 7
 max_results = 20000
 
+[plugins.settings.connector-gdacs]
+country = "Ecuador"
+
+[plugins.settings.connector-open-meteo.variables]
+open-meteo-precipitation = "precipitation_sum"
+open-meteo-river-discharge = "river_discharge"
+
+# Lugares del piloto de Ecuador. El caudal es el de la celda GloFAS más cercana a la coordenada, no una estación de río.
+[[plugins.settings.connector-open-meteo.locations]]
+id = "quito"
+name = "Quito"
+latitude = -0.2299
+longitude = -78.5249
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "guayaquil"
+name = "Guayaquil (río Guayas)"
+latitude = -2.1894
+longitude = -79.8891
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "babahoyo"
+name = "Babahoyo (río Babahoyo)"
+latitude = -1.8022
+longitude = -79.5344
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "portoviejo"
+name = "Portoviejo"
+latitude = -1.0546
+longitude = -80.4545
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "esmeraldas"
+name = "Esmeraldas (río Esmeraldas)"
+latitude = 0.9592
+longitude = -79.6539
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "machala"
+name = "Machala"
+latitude = -3.2581
+longitude = -79.9554
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "cuenca"
+name = "Cuenca"
+latitude = -2.9001
+longitude = -79.0059
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "puyo"
+name = "Puyo (Amazonía)"
+latitude = -1.4924
+longitude = -78.0024
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "pedernales"
+name = "Pedernales (norte de Manabí)"
+latitude = 0.0717
+longitude = -80.0526
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "chone"
+name = "Chone (río Chone)"
+latitude = -0.6984
+longitude = -80.0936
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "bahia"
+name = "Bahía de Caráquez"
+latitude = -0.5983
+longitude = -80.4247
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "manta"
+name = "Manta"
+latitude = -0.9677
+longitude = -80.7089
+
+[[plugins.settings.connector-open-meteo.locations]]
+id = "san_vicente"
+name = "San Vicente (Manabí)"
+latitude = -0.6044
+longitude = -80.4097
+
 [plugins.settings.query-duckdb]
 database = ":memory:"
 read_only = true
@@ -40,10 +126,13 @@ read_only = true
 [plugins.settings.query-duckdb.views]
 physical_events = "data/gold/latest/physical-events/*.parquet"
 silver_physical_events = "data/silver/physical-events/**/*.parquet"
+silver_series_observations = "data/silver/series-observations/**/*.parquet"
 match_candidates = "data/gold/latest/event-match-candidates/*.parquet"
 transformations = "data/gold/latest/transformations/*.parquet"
 match_reviews = "data/gold/latest/match-reviews/*.parquet"
 source_record_changes = "data/gold/latest/source-record-changes/*.parquet"
+series_observations = "data/gold/latest/series-observations/*.parquet"
+enso_phases = "data/gold/latest/enso-phases/*.parquet"
 
 [plugins.settings.validation-pandera]
 strict = true
