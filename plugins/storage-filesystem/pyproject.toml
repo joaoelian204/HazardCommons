@@ -1,0 +1,18 @@
+[project]
+name = "hazardcommons-storage-filesystem"
+version = "0.1.0.dev0"
+description = "Plugin HazardCommons: ArtifactStore inmutable sobre el sistema de archivos local (bronze)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["hazardcommons-core"]
+
+[project.entry-points."hazardcommons.plugins"]
+storage-filesystem = "hazardcommons_storage_filesystem:plugin"
+
+[tool.uv.sources]
+hazardcommons-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"
