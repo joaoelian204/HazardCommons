@@ -9,7 +9,10 @@ from hazardcommons_core.domain.contracts import (
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    SERIES_OBSERVATIONS,
+    SITUATION_REPORTS,
     SOURCE_RECORD_CHANGES,
+    TERRITORIAL_UNITS,
     TRANSFORMATIONS,
 )
 from hazardcommons_core.kernel.registry import Registry
@@ -22,6 +25,9 @@ KEY_BY_DATASET = {
     TRANSFORMATIONS: "transformation_id",
     SOURCE_RECORD_CHANGES: "change_id",
     MATCH_REVIEWS: "review_id",
+    SERIES_OBSERVATIONS: "observation_id",
+    SITUATION_REPORTS: "document_id",
+    TERRITORIAL_UNITS: "unit_id",
 }
 PROCESSING_METADATA_FIELDS = frozenset({"retrieved_at", "source_file_sha256", "pipeline_version", "transformation_id"})
 

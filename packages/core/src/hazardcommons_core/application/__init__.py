@@ -14,6 +14,7 @@ from hazardcommons_core.application.process import (
     ValidationFailedError,
 )
 from hazardcommons_core.application.review import InvalidReviewError, ReviewMatch, ReviewResult
+from hazardcommons_core.application.territory import ExportReferencePoints, ReferencePoint
 
 __all__ = [
     "BuildRelease",
@@ -24,6 +25,7 @@ __all__ = [
     "CompareReleases",
     "EnsoResult",
     "EnsoRule",
+    "ExportReferencePoints",
     "IngestResult",
     "IngestSource",
     "InvalidReviewError",
@@ -32,6 +34,7 @@ __all__ = [
     "NothingToProcessError",
     "ProcessResult",
     "ProcessSource",
+    "ReferencePoint",
     "ReleaseDiff",
     "ReviewMatch",
     "ReviewResult",

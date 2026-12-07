@@ -1,5 +1,6 @@
 """Modelo de dominio canónico. Python puro, sin E/S."""
 
+from hazardcommons_core.domain.documents import DocumentQualityFlag, SituationReport
 from hazardcommons_core.domain.events import IdentityStatus, PhysicalEvent
 from hazardcommons_core.domain.impacts import ImpactRecord
 from hazardcommons_core.domain.provenance import Provenance
@@ -20,6 +21,7 @@ from hazardcommons_core.domain.sources import (
     Source,
     SourceStatus,
 )
+from hazardcommons_core.domain.territory import TerritorialUnit
 from hazardcommons_core.domain.values import Measured, ValueStatus, sha256_hex
 
 __all__ = [
@@ -28,6 +30,7 @@ __all__ = [
     "ArtifactRef",
     "CausalClaimStatus",
     "DatasetEntry",
+    "DocumentQualityFlag",
     "EventRelationship",
     "EventSourceLink",
     "IdentityStatus",
@@ -41,10 +44,12 @@ __all__ = [
     "ReleaseManifest",
     "ReviewStatus",
     "SeriesObservation",
+    "SituationReport",
     "Source",
     "SourceArtifact",
     "SourceRecord",
     "SourceStatus",
+    "TerritorialUnit",
     "Transformation",
     "ValueStatus",
     "sha256_hex",

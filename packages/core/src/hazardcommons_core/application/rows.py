@@ -8,10 +8,12 @@ from decimal import Decimal
 from typing import Any
 
 from hazardcommons_core.domain.contracts import SCHEMA_VERSION
+from hazardcommons_core.domain.documents import SituationReport
 from hazardcommons_core.domain.events import IdentityStatus, PhysicalEvent
 from hazardcommons_core.domain.provenance import Provenance
 from hazardcommons_core.domain.releases import Transformation
 from hazardcommons_core.domain.series import SeriesObservation
+from hazardcommons_core.domain.territory import TerritorialUnit
 from hazardcommons_core.domain.values import Measured, ValueStatus, sha256_hex
 from hazardcommons_core.ports.matching import MatchCandidate
 
@@ -73,6 +75,54 @@ def series_observation_row(observation: SeriesObservation, provenance: Provenanc
         "source_id": provenance.source_id,
         "source_record_id": provenance.source_record_id,
         "source_record_url": provenance.source_record_url,
+        "retrieved_at": provenance.retrieved_at,
+        "source_file_sha256": provenance.source_file_sha256,
+        "pipeline_version": provenance.pipeline_version,
+        "schema_version": SCHEMA_VERSION,
+    }
+
+
+def situation_report_row(report: SituationReport, provenance: Provenance) -> dict[str, Any]:
+    return {
+        "document_id": report.document_id,
+        "title": report.title,
+        "territory": report.territory,
+        "province": report.province,
+        "territorial_scope": report.territorial_scope,
+        "report_number": report.report_number,
+        "period_start": report.period_start,
+        "period_end": report.period_end,
+        "document_url": report.document_url,
+        "document_format": report.document_format,
+        "published_at": report.published_at,
+        "modified_at": report.modified_at,
+        "collection_title": report.collection_title,
+        "collection_url": report.collection_url,
+        "quality_flags": to_json([str(flag) for flag in report.quality_flags]),
+        "source_id": provenance.source_id,
+        "source_record_id": provenance.source_record_id,
+        "retrieved_at": provenance.retrieved_at,
+        "source_file_sha256": provenance.source_file_sha256,
+        "pipeline_version": provenance.pipeline_version,
+        "schema_version": SCHEMA_VERSION,
+    }
+
+
+def territorial_unit_row(unit: TerritorialUnit, provenance: Provenance) -> dict[str, Any]:
+    return {
+        "unit_id": unit.unit_id,
+        "code": unit.code,
+        "name": unit.name,
+        "level": unit.level,
+        "parent_code": unit.parent_code,
+        "parent_name": unit.parent_name,
+        "reference_latitude": _as_float(unit.reference_latitude),
+        "reference_longitude": _as_float(unit.reference_longitude),
+        "reference_point_method": unit.reference_point_method,
+        "boundary_version": unit.boundary_version,
+        "area_km2": unit.area_km2,
+        "source_id": provenance.source_id,
+        "source_record_id": provenance.source_record_id,
         "retrieved_at": provenance.retrieved_at,
         "source_file_sha256": provenance.source_file_sha256,
         "pipeline_version": provenance.pipeline_version,

@@ -5,15 +5,32 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Any
 
-from hazardcommons_core.application.rows import physical_event_row, series_observation_row
-from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS, SERIES_OBSERVATIONS
+from hazardcommons_core.application.rows import (
+    physical_event_row,
+    series_observation_row,
+    situation_report_row,
+    territorial_unit_row,
+)
+from hazardcommons_core.domain.contracts import (
+    PHYSICAL_EVENTS,
+    SERIES_OBSERVATIONS,
+    SITUATION_REPORTS,
+    TERRITORIAL_UNITS,
+)
+from hazardcommons_core.domain.documents import SituationReport
 from hazardcommons_core.domain.events import PhysicalEvent
 from hazardcommons_core.domain.records import ArtifactRef, SourceArtifact
 from hazardcommons_core.domain.series import SeriesObservation
+from hazardcommons_core.domain.territory import TerritorialUnit
 from hazardcommons_core.ports.connector import RunContext, SourceConnector
 from hazardcommons_core.ports.storage import ArtifactStore
 
-ROW_KEY_BY_DATASET = {PHYSICAL_EVENTS: "source_record_id", SERIES_OBSERVATIONS: "observation_id"}
+ROW_KEY_BY_DATASET = {
+    PHYSICAL_EVENTS: "source_record_id",
+    SERIES_OBSERVATIONS: "observation_id",
+    SITUATION_REPORTS: "document_id",
+    TERRITORIAL_UNITS: "unit_id",
+}
 
 
 def readable_artifacts(store: ArtifactStore, source_id: str) -> list[ArtifactRef]:
@@ -41,6 +58,10 @@ def dataset_rows(
                     yield PHYSICAL_EVENTS, physical_event_row(entity, record.provenance)
                 case SeriesObservation():
                     yield SERIES_OBSERVATIONS, series_observation_row(entity, record.provenance)
+                case SituationReport():
+                    yield SITUATION_REPORTS, situation_report_row(entity, record.provenance)
+                case TerritorialUnit():
+                    yield TERRITORIAL_UNITS, territorial_unit_row(entity, record.provenance)
 
 
 def event_rows(connector: SourceConnector, artifact: SourceArtifact, run: RunContext) -> Iterator[dict[str, Any]]:

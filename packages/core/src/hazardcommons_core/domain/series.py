@@ -8,8 +8,10 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
+from hazardcommons_core.domain.documents import SituationReport
 from hazardcommons_core.domain.events import PhysicalEvent
 from hazardcommons_core.domain.impacts import ImpactRecord
+from hazardcommons_core.domain.territory import TerritorialUnit
 from hazardcommons_core.domain.values import Measured
 
 
@@ -34,4 +36,4 @@ class SeriesObservation:
         return f"{self.series_id}|{self.period_start.isoformat()}"
 
 
-type NormalizedEntity = PhysicalEvent | ImpactRecord | SeriesObservation
+type NormalizedEntity = PhysicalEvent | ImpactRecord | SeriesObservation | SituationReport | TerritorialUnit

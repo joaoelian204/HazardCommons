@@ -13,6 +13,8 @@ SOURCE_RECORD_CHANGES = "source-record-changes"
 MATCH_REVIEWS = "match-reviews"
 SERIES_OBSERVATIONS = "series-observations"
 ENSO_PHASES = "enso-phases"
+SITUATION_REPORTS = "situation-reports"
+TERRITORIAL_UNITS = "territorial-units"
 SCHEMA_VERSION = "0.1.0"
 
 
@@ -147,6 +149,50 @@ ENSO_PHASE_COLUMNS: tuple[ColumnSpec, ...] = (
     ColumnSpec("transformation_id", LogicalType.STRING, False, "Ejecución que lo calculó"),
 )
 
+SITUATION_REPORT_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("document_id", LogicalType.STRING, False, "Identificador del enlace (publicación + título + URL)"),
+    ColumnSpec("title", LogicalType.STRING, False, "Título del enlace tal como lo publica la fuente"),
+    ColumnSpec("territory", LogicalType.STRING, True, "Territorio extraído del título (texto original)"),
+    ColumnSpec("province", LogicalType.STRING, True, "Provincia de Ecuador normalizada a partir del territorio"),
+    ColumnSpec("territorial_scope", LogicalType.STRING, True, "nacional, provincial, local o desconocido"),
+    ColumnSpec("report_number", LogicalType.INTEGER, True, "Número de informe extraído del título"),
+    ColumnSpec("period_start", LogicalType.DATE, True, "Inicio del periodo que declara el título"),
+    ColumnSpec("period_end", LogicalType.DATE, True, "Fin del periodo o fecha de corte que declara el título"),
+    ColumnSpec("document_url", LogicalType.STRING, False, "URL oficial del documento"),
+    ColumnSpec("document_format", LogicalType.STRING, False, "Formato del documento (pdf, xlsx...)"),
+    ColumnSpec("published_at", LogicalType.TIMESTAMP_UTC, False, "Publicación de la página que lo enlaza"),
+    ColumnSpec("modified_at", LogicalType.TIMESTAMP_UTC, True, "Última modificación de esa página"),
+    ColumnSpec("collection_title", LogicalType.STRING, True, "Título de la página que agrupa los informes"),
+    ColumnSpec("collection_url", LogicalType.STRING, True, "URL de esa página"),
+    ColumnSpec("quality_flags", LogicalType.JSON, False, "Inconsistencias detectadas en la propia fuente"),
+    ColumnSpec("source_id", LogicalType.STRING, False, "Fuente registrada"),
+    ColumnSpec("source_record_id", LogicalType.STRING, False, "Identificador del registro en la fuente"),
+    ColumnSpec("retrieved_at", LogicalType.TIMESTAMP_UTC, False, "Momento de recuperación"),
+    ColumnSpec("source_file_sha256", LogicalType.STRING, True, "Checksum del artefacto de origen"),
+    ColumnSpec("pipeline_version", LogicalType.STRING, False, "Versión del pipeline"),
+    ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de este contrato"),
+)
+
+TERRITORIAL_UNIT_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("unit_id", LogicalType.STRING, False, "Identificador (país + nivel + código oficial)"),
+    ColumnSpec("code", LogicalType.STRING, False, "Código oficial (DPA en Ecuador)"),
+    ColumnSpec("name", LogicalType.STRING, False, "Nombre oficial"),
+    ColumnSpec("level", LogicalType.STRING, False, "Nivel administrativo (canton, provincia...)"),
+    ColumnSpec("parent_code", LogicalType.STRING, True, "Código de la unidad superior"),
+    ColumnSpec("parent_name", LogicalType.STRING, True, "Nombre de la unidad superior"),
+    ColumnSpec("reference_latitude", LogicalType.FLOAT, False, "Punto representativo dentro del polígono", "degrees"),
+    ColumnSpec("reference_longitude", LogicalType.FLOAT, False, "Punto representativo dentro del polígono", "degrees"),
+    ColumnSpec("reference_point_method", LogicalType.STRING, False, "Cómo se calculó el punto (derivado)"),
+    ColumnSpec("boundary_version", LogicalType.STRING, True, "Versión/año de los límites oficiales"),
+    ColumnSpec("area_km2", LogicalType.FLOAT, True, "Área calculada del polígono (derivada)", "km2"),
+    ColumnSpec("source_id", LogicalType.STRING, False, "Fuente registrada"),
+    ColumnSpec("source_record_id", LogicalType.STRING, False, "Identificador del registro en la fuente"),
+    ColumnSpec("retrieved_at", LogicalType.TIMESTAMP_UTC, False, "Momento de recuperación"),
+    ColumnSpec("source_file_sha256", LogicalType.STRING, True, "Checksum del artefacto de origen"),
+    ColumnSpec("pipeline_version", LogicalType.STRING, False, "Versión del pipeline"),
+    ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de este contrato"),
+)
+
 DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     PHYSICAL_EVENTS: PHYSICAL_EVENT_COLUMNS,
     MATCH_CANDIDATES: MATCH_CANDIDATE_COLUMNS,
@@ -155,6 +201,8 @@ DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     MATCH_REVIEWS: MATCH_REVIEW_COLUMNS,
     SERIES_OBSERVATIONS: SERIES_OBSERVATION_COLUMNS,
     ENSO_PHASES: ENSO_PHASE_COLUMNS,
+    SITUATION_REPORTS: SITUATION_REPORT_COLUMNS,
+    TERRITORIAL_UNITS: TERRITORIAL_UNIT_COLUMNS,
 }
 
 
