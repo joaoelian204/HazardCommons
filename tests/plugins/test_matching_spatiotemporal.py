@@ -6,9 +6,16 @@ import pytest
 from hazardcommons_core.domain import MatchDecision, Measured, PhysicalEvent, ValueStatus
 from hazardcommons_core.ports import EventMatcher
 from hazardcommons_matching_spatiotemporal import SpatiotemporalMatcher, haversine_km
+from tests.contracts.event_matcher import EventMatcherContract
 
 ORIGIN = datetime(2026, 1, 1, tzinfo=UTC)
 THRESHOLDS = {"max_time_delta_seconds": 60, "max_distance_km": 100, "probable_min_score": 0.7}
+
+
+class TestSpatiotemporalMatcherContract(EventMatcherContract):
+    @pytest.fixture
+    def matcher(self) -> SpatiotemporalMatcher:
+        return SpatiotemporalMatcher()
 
 
 def _event(

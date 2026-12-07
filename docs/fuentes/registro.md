@@ -2,8 +2,9 @@
 
 Archivo: `config/sources.toml`. Validación: `uv run hazardcommons sources validate`.
 
-Las fuentes listadas son **candidatas a evaluar**. Aparecer aquí no significa que tengan conector,
-que estén disponibles ni que esté aprobada su redistribución.
+El estado y los permisos se mantienen por fuente en `config/sources.toml`; aparecer aquí no significa
+que una fuente tenga conector, esté disponible o permita redistribuir sus datos. `open-meteo-precipitation`
+está activa para uso no comercial con atribución CC BY 4.0; `open-meteo-river-discharge` sigue bajo revisión.
 
 | Dominio | Fuente candidata | `source_id` | Uso potencial | Requisito de onboarding |
 |---|---|---|---|---|

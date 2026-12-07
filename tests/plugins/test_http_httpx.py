@@ -4,6 +4,7 @@ import pytest
 from hazardcommons_core.ports import HttpClient, HttpStatusError
 from hazardcommons_http_httpx import HttpxClient
 from hazardcommons_http_httpx.adapter import ResponseTooLargeError
+from tests.contracts.http_client import HttpClientContract
 
 
 def _client(handler, *, max_retries: int = 2, max_bytes: int = 1_000) -> HttpxClient:  # type: ignore[no-untyped-def]
@@ -15,6 +16,26 @@ def _client(handler, *, max_retries: int = 2, max_bytes: int = 1_000) -> HttpxCl
         transport=httpx.MockTransport(handler),
         sleep=lambda _seconds: None,
     )
+
+
+class TestHttpxClientContract(HttpClientContract):
+    @pytest.fixture
+    def client(self) -> HttpxClient:
+        transient_attempts = 0
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            nonlocal transient_attempts
+            if request.url.path == "/echo":
+                body = f"{request.url.params['q']}|{request.headers['X-Contract']}"
+                return httpx.Response(200, content=body, headers={"content-type": "text/plain"})
+            if request.url.path == "/not-found":
+                return httpx.Response(404)
+            if request.url.path == "/transient":
+                transient_attempts += 1
+                return httpx.Response(503 if transient_attempts == 1 else 200, content=b"recovered")
+            return httpx.Response(500)
+
+        return _client(handler)
 
 
 def test_implements_port_and_sends_user_agent() -> None:

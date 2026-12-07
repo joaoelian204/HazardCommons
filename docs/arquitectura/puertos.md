@@ -6,17 +6,17 @@ enlazando una fábrica con `ctx.bind(Puerto, fabrica)`.
 | Puerto | Responsabilidad | Plugin por defecto | Contrato de test |
 |---|---|---|---|
 | `SourceConnector` | `fetch` → `parse` → `normalize` de una fuente | `connector-usgs` | pendiente |
-| `HttpClient` | GET con timeouts, reintentos acotados y límites | `http-httpx` | pendiente |
+| `HttpClient` | GET con timeouts, reintentos acotados y límites | `http-httpx` | `tests/contracts/http_client.py` |
 | `ArtifactStore` | Bronze inmutable, solo metadatos si no hay permiso | `storage-filesystem` | `tests/contracts/artifact_store.py` |
-| `TableStore` | Tablas silver/gold (Parquet) con escritura atómica | `tables-polars` | pendiente |
-| `Validator` | Reglas tabulares → `ValidationReport` | `validation-pandera` | pendiente |
-| `EventMatcher` | Propone candidatos de emparejamiento, nunca fusiona | `matching-spatiotemporal` | pendiente |
-| `Publisher` | `stage` → `commit` / `abort` de releases inmutables, y lectura de releases publicadas | `storage-filesystem` | pendiente |
+| `TableStore` | Tablas silver/gold (Parquet) con escritura atómica | `tables-polars` | `tests/contracts/table_store.py` |
+| `Validator` | Reglas tabulares → `ValidationReport` | `validation-pandera` | `tests/contracts/validator.py` |
+| `EventMatcher` | Propone candidatos de emparejamiento, nunca fusiona | `matching-spatiotemporal` | `tests/contracts/event_matcher.py` |
+| `Publisher` | `stage` → `commit` / `abort` de releases inmutables, y lectura de releases publicadas | `storage-filesystem` | `tests/contracts/publisher.py` |
 | `QueryEngine` | SQL local sobre datasets publicados (errores como `QueryError`) | `query-duckdb` | pendiente |
 | `SourceCatalog` | Acceso al registro de fuentes | core (`sources.toml`) | — |
 | `Clock` | Instante UTC inyectable | core (`SystemClock`) | — |
 | `DocumentTextExtractor` | Texto de documentos por página | `extraction-pypdf` | `tests/integration/test_report_figures_workflow.py` |
-| `ReportFigureParser` | Cifras documentales con vocabulario de cada fuente | `connector-sngr` | `tests/plugins/test_sngr_figures.py` |
+| `ReportFigureParser` | Cifras documentales con vocabulario y alcance territorial por fila cuando la fuente lo identifica | `connector-sngr` | `tests/plugins/test_sngr_figures.py` |
 
 ## Conectores: un puerto, muchas instancias
 
@@ -37,7 +37,8 @@ Un conector **no importa ninguna librería HTTP**: recibe `HttpClient` por pará
 ## Tests de contrato
 
 Cada puerto con más de una implementación posible debe tener una clase de contrato reutilizable
-en `tests/contracts/`. Un plugin nuevo hereda esa clase y define el fixture:
+en `tests/contracts/`. La suite aplica esos contratos a los adaptadores actuales; un plugin nuevo puede
+heredar la clase correspondiente y definir el fixture:
 
 ```python
 class TestMiStore(ArtifactStoreContract):

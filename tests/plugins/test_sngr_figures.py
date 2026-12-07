@@ -21,6 +21,27 @@ NATIONAL_PAGE = """Afectación a Personas
 CANTON_PAGE = """se registraron un total de 248 eventos adversos afectando a 22 cantones
 Fallecidos: 3*   Personas afectadas (estimaciones): 9.302*
 -172 personas afectadas directamente"""
+CANTON_TABLE_PAGE = """5. Detalle de afectaciones por cantón
+Nro. Cantón
+Nro. de Eventos
+P ersonas Impactadas
+Personas Afectadas
+Personas Damnificadas
+Familias Afectadas
+Familias Damnificadas
+Viviendas Afectadas
+Viviendas Destruidas
+Bienes Públicos Afectados
+Bienes Públicos Destruidos
+UE Afectadas con daño estructural
+UE Afectación Funcional
+Ha. Cultivos Afectados
+Km Vías Afectadas
+1 TOSAGUA 1 905 402 503 182 205 228 10 0 0 0 0 0 0
+3 PICHINCHA 5 3 3
+2 24 DE MAYO 4 5 0 5 0 2 0 2 0 0 0 0 2 0,11
+Total general 5 910 402 508 182 207 228 12 0 0 0 0 2 0,11
+Personas impactadas incluye personas afectadas y damnificadas."""
 
 
 def _by_indicator(*pages: str) -> dict:
@@ -59,6 +80,33 @@ def test_estimate_label_and_sentences_are_recognised_but_narrative_is_not() -> N
 
 def test_unknown_labels_are_not_guessed() -> None:
     assert _by_indicator("Personas evacuadas: 12\nAlbergues activos: 3") == {}
+
+
+def test_canton_table_rows_preserve_each_measurement_and_skip_total() -> None:
+    figures = SngrFigureParser().parse([CANTON_TABLE_PAGE])
+    by_territory_and_indicator = {(figure.territory, figure.indicator): figure for figure in figures}
+
+    assert len(figures) == 28
+    impact = by_territory_and_indicator[("TOSAGUA", "personas_impactadas")]
+    assert (impact.value, impact.unit, impact.page_number, impact.territorial_scope) == (
+        Decimal(905),
+        "personas",
+        1,
+        "local",
+    )
+    assert "1 TOSAGUA 1 905 402 503" in impact.evidence
+    assert impact.source_note == "Personas impactadas incluye personas afectadas y damnificadas."
+    roads = by_territory_and_indicator[("24 DE MAYO", "vias_afectadas_km")]
+    assert roads.value == Decimal("0.11")
+    assert by_territory_and_indicator[("24 DE MAYO", "personas_afectadas")].value == Decimal(0)
+    assert "P ersonas Impactadas" in impact.evidence
+    assert ("TOTAL GENERAL", "personas_impactadas") not in by_territory_and_indicator
+
+
+def test_canton_rows_without_the_expected_section_and_header_are_ignored() -> None:
+    row = "1 TOSAGUA 1 905 402 503 182 205 228 10 0 0 0 0 0 0"
+    assert SngrFigureParser().parse([row]) == []
+    assert SngrFigureParser().parse([CANTON_TABLE_PAGE.replace("UE Afectación Funcional", "Otra columna")]) == []
 
 
 def test_pypdf_rejects_non_pdf_and_pdf_without_text_layer() -> None:

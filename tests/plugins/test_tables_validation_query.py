@@ -2,14 +2,30 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from hazardcommons_core.application.rows import physical_event_row
 from hazardcommons_core.domain import Measured, PhysicalEvent, Provenance, ValueStatus
 from hazardcommons_query_duckdb import DuckDBQueryEngine
 from hazardcommons_tables_polars import PolarsParquetTableStore
 from hazardcommons_tables_polars.adapter import contract_schema
 from hazardcommons_validation_pandera import PanderaValidator
+from tests.contracts.table_store import TableStoreContract
+from tests.contracts.validator import ValidatorContract
 
 EVENT_TIME = datetime(2026, 1, 1, tzinfo=UTC)
+
+
+class TestPolarsParquetTableStore(TableStoreContract):
+    @pytest.fixture
+    def store(self, tmp_path: Path) -> PolarsParquetTableStore:
+        return PolarsParquetTableStore(root=tmp_path, compression="zstd")
+
+
+class TestPanderaValidator(ValidatorContract):
+    @pytest.fixture
+    def validator(self) -> PanderaValidator:
+        return PanderaValidator(strict=True)
 
 
 def _row(event_id: str = "e1", **overrides: Any) -> dict[str, Any]:

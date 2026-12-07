@@ -143,7 +143,11 @@ class ExtractReportFigures:
         return [
             reported_figure_row(
                 ReportedFigure(
-                    figure_id=sha256_hex(f"{report['document_id']}|{figure.indicator}".encode())[:16],
+                    figure_id=sha256_hex(
+                        f"{report['document_id']}|{figure.territory}|{figure.indicator}".encode()
+                        if figure.territory
+                        else f"{report['document_id']}|{figure.indicator}".encode()
+                    )[:16],
                     document_id=report["document_id"],
                     indicator=figure.indicator,
                     indicator_label=figure.indicator_label,
@@ -154,9 +158,9 @@ class ExtractReportFigures:
                     ),
                     page_number=figure.page_number,
                     evidence=figure.evidence,
-                    territory=report["territory"],
+                    territory=figure.territory or report["territory"],
                     province=report["province"],
-                    territorial_scope=report["territorial_scope"],
+                    territorial_scope=figure.territorial_scope or report["territorial_scope"],
                     period_start=report["period_start"],
                     period_end=report["period_end"],
                     source_note=figure.source_note,

@@ -4,9 +4,11 @@
 
 | Verificación | Resultado |
 |---|---|
-| `uv run pytest` | 196 tests pasan, sin red |
+| `uv run pytest` | 228 tests pasan, sin red |
 | `uv run lint-imports` | 3/3 contratos (core agnóstico, plugins independientes, capas del core) |
 | `uv run ruff check .` / `ruff format` | Limpio |
+| `uv run --locked --group docs mkdocs build --strict` | Correcto; quedan avisos de enlaces en la referencia archivada |
+| `uv run hazardcommons sources validate` | 0 bloqueos para `open-meteo-precipitation` |
 | `docker compose run --rm demo` | Fase 1: USGS → bronze → silver → gold → DuckDB |
 | `docker compose run --rm ecuador` | Fase 2: USGS + EMSC en Ecuador (30 días) → 4 pares `probable` (entre 5 y 16 km, menos de 2 s) |
 | `docker compose run --rm research` | Fase 3: 5 consultas versionadas + citas; la de correcciones se omite con aviso si la fuente no corrigió nada |
@@ -135,8 +137,10 @@ un enlace "Santo Domingo No. 14" abre un PDF de Manabí.
 > Rendimiento: una consulta por lugar en Open-Meteo (235 por variable); se puede agrupar en lotes, porque la API acepta varias coordenadas.
 
 
-1. **Tablas por cantón y por evento de la SNGR**: hoy se lee el resumen; falta interpretar las tablas (texto partido
-   como "P ersonas") para tener cifras por cantón dentro de los informes provinciales.
+1. **Tablas por cantón y por evento de la SNGR**: se extraen filas por cantón cuando coinciden la sección y el
+   encabezado conocido de 14 columnas; se preservan los ceros, decimales, cantón, página y evidencia. Falta ampliar
+   la cobertura a otros formatos y extraer tablas detalladas por evento; filas o encabezados incompletos se omiten.
+   Validado sobre el SitRep No. 14 de Manabí: 22 cantones y 308 cifras por fila.
 2. **Revisar cifras**: confirmar contra el PDF las cifras clave (`figures review`) antes de usarlas en investigación.
 3. **Lluvia observada**: INAMHI no tiene API pública; pedir acceso o evaluar otras redes de estaciones.
 4. **Anomalía de lluvia derivada**: comparar cada mes con su climatología 1991–2020 (hoy se compara a mano con 2016–2025).
@@ -145,12 +149,33 @@ un enlace "Santo Domingo No. 14" abre un PDF de Manabí.
 7. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
 8. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
 9. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
-10. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
-11. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
+10. **Tests de contrato reutilizables** para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`:
+    implementados en `tests/contracts/` y ejecutados contra sus plugins actuales.
+11. Streaming de artefactos grandes y test en vivo opt-in siguen pendientes. Las acciones de CI (`checkout` y
+    `setup-uv`) ya están fijadas a SHA completos verificados en sus repositorios oficiales.
 12. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
-13. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
 
 ## Decisiones a revisar
 - `raw_retention = "allowed"` en USGS y EMSC cubre solo la copia local de trabajo.
 - El formato FDSN `text` no trae el tipo de evento: se asume sismo y queda marcado `event_type_assumed`.
 - La taxonomía `geo.earthquake` es provisional.
+
+## Tablero climático de Ecuador (2026)
+
+- Implementado en `scripts/climate_dashboard.py`: obtiene precipitación diaria ERA5 para los 222 puntos
+  representativos cantonales y RONI del NOAA CPC; el README publica los 10 acumulados YTD mayores con cobertura
+  visible y diferencia frente a ventanas de igual cantidad de días en 2021–2025.
+- El tablero distingue índice oceánico de lluvia local, publica fecha efectiva, umbral de cobertura y atribución
+  Open-Meteo/CC BY 4.0 y Copernicus. No publica cifras SNGR, no presenta lluvia modelada como observación y no emite
+  alertas ni pronósticos propios.
+- `tests/test_climate_dashboard.py` cubre lectura del índice, comparación, faltantes, años bisiestos y reemplazo de
+  README. El flujo `climate-dashboard.yml` corre semanalmente o manualmente, espera los checks de `tests.yml` y abre
+  o actualiza un PR borrador; no escribe en `main`.
+- La primera actualización en vivo y la ejecución del workflow quedan pendientes de validar en Actions. El repositorio
+  debe permitir a GitHub Actions crear PRs para que la publicación automatizada pueda abrir la rama de revisión.
+- Se eligió ERA5 (≈25 km), no ERA5-Land: en la prueba de la API histórica de Open-Meteo, ERA5-Land devuelve `null`
+  para `precipitation_sum`; ERA5 devuelve datos numéricos. Se muestran las coordenadas del centro de grilla y se advierte
+  que varios cantones pueden compartir celda. La actualización en vivo aún está pendiente porque la conexión local
+  recibió HTTP 429; el script falla sin sobrescribir el README.
+- El tablero vuelve a configurar el conector existente solo con los 222 cantones, excluyendo ciudades del piloto. Los
+  registros desconocidos sin unidad siguen siendo `unknown`; los valores presentes sí requieren unidad `mm`.
