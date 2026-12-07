@@ -1,0 +1,18 @@
+[project]
+name = "hazardcommons-matching-spatiotemporal"
+version = "0.1.0.dev0"
+description = "Plugin HazardCommons: candidatos de emparejamiento entre fuentes por tiempo de origen y distancia epicentral."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["hazardcommons-core"]
+
+[project.entry-points."hazardcommons.plugins"]
+matching-spatiotemporal = "hazardcommons_matching_spatiotemporal:plugin"
+
+[tool.uv.sources]
+hazardcommons-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"

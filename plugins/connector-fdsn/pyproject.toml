@@ -1,0 +1,18 @@
+[project]
+name = "hazardcommons-connector-fdsn"
+version = "0.1.0.dev0"
+description = "Plugin HazardCommons: conector genérico para servicios FDSN event (formato texto), uno por fuente configurada."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["hazardcommons-core"]
+
+[project.entry-points."hazardcommons.plugins"]
+connector-fdsn = "hazardcommons_connector_fdsn:plugin"
+
+[tool.uv.sources]
+hazardcommons-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"

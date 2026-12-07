@@ -1,0 +1,4 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName
+synth_e1|2026-01-01T00:00:03.5Z|-0.2500|-78.4500|12.0|QUI|SYNTH|QUI|1|mb|4.5|QUI|SYNTHETIC ECUADOR
+synth_e2|2026-01-01T01:00:20Z|-2.0000|-80.0000|30.0|SYN|SYNTH|SYN|2|ml|3.9|SYN|SYNTHETIC COAST
+synth_e3|2026-01-01T05:00:00Z|10.0000|-60.0000|5.0|SYN|SYNTH|SYN|3|ml||SYN|SYNTHETIC FAR AWAY
