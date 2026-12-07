@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Lint, arquitectura y tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Instalar dependencias bloqueadas
+        run: uv sync --locked
+      - name: Estilo (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Contratos de arquitectura (el core no depende de ninguna tecnología)
+        run: uv run lint-imports
+      - name: Tests (sin red)
+        run: uv run pytest
+
+  docs:
+    name: Documentación (MkDocs estricto)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked --group docs mkdocs build --strict
+
+  docker:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t hazardcommons:ci .
+      - run: docker run --rm hazardcommons:ci plugins list

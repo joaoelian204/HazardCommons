@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/joaoelian204/HazardCommons/security/advisories/new
+    about: Las vulnerabilidades se reportan de forma privada, nunca en issues públicos.
