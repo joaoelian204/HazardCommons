@@ -1,0 +1,107 @@
+"""Contratos tabulares versionados: columnas, tipos lógicos, unidades y nulabilidad de cada dataset."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+from enum import StrEnum
+
+PHYSICAL_EVENTS = "physical-events"
+MATCH_CANDIDATES = "event-match-candidates"
+TRANSFORMATIONS = "transformations"
+SCHEMA_VERSION = "0.1.0"
+
+
+class LogicalType(StrEnum):
+    STRING = "string"
+    FLOAT = "float"
+    INTEGER = "integer"
+    TIMESTAMP_UTC = "timestamp_utc"
+    JSON = "json"
+
+
+@dataclass(frozen=True, slots=True)
+class ColumnSpec:
+    name: str
+    logical_type: LogicalType
+    nullable: bool
+    description: str
+    unit: str | None = None
+
+
+PHYSICAL_EVENT_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("event_id", LogicalType.STRING, False, "Identificador interno del evento"),
+    ColumnSpec("hazard_taxonomy_code", LogicalType.STRING, False, "Código de taxonomía HazardCommons (provisional)"),
+    ColumnSpec("hazard_type", LogicalType.STRING, False, "Tipo de evento tal como lo clasifica la fuente"),
+    ColumnSpec("identity_status", LogicalType.STRING, False, "Estado de identidad del evento canónico"),
+    ColumnSpec("event_start_utc", LogicalType.TIMESTAMP_UTC, False, "Inicio del evento en UTC"),
+    ColumnSpec("event_end_utc", LogicalType.TIMESTAMP_UTC, True, "Fin del evento en UTC"),
+    ColumnSpec("latitude", LogicalType.FLOAT, True, "Latitud WGS84", "degrees"),
+    ColumnSpec("longitude", LogicalType.FLOAT, True, "Longitud WGS84", "degrees"),
+    ColumnSpec("country_iso3", LogicalType.STRING, True, "País ISO 3166-1 alfa-3"),
+    ColumnSpec("primary_metric_value", LogicalType.FLOAT, True, "Valor de la métrica principal de la amenaza"),
+    ColumnSpec("primary_metric_status", LogicalType.STRING, False, "ValueStatus de la métrica principal"),
+    ColumnSpec("primary_metric_unit", LogicalType.STRING, True, "Unidad o tipo de la métrica principal"),
+    ColumnSpec("source_specific_attributes", LogicalType.JSON, False, "Campos propios de la fuente, sin descartar"),
+    ColumnSpec("source_id", LogicalType.STRING, False, "Fuente registrada"),
+    ColumnSpec("source_record_id", LogicalType.STRING, False, "Identificador original del proveedor"),
+    ColumnSpec("source_record_url", LogicalType.STRING, True, "Enlace al registro original"),
+    ColumnSpec("source_published_at", LogicalType.TIMESTAMP_UTC, True, "Publicación/actualización según la fuente"),
+    ColumnSpec("retrieved_at", LogicalType.TIMESTAMP_UTC, False, "Momento de recuperación por HazardCommons"),
+    ColumnSpec("source_file_sha256", LogicalType.STRING, True, "Checksum del artefacto de origen"),
+    ColumnSpec("pipeline_version", LogicalType.STRING, False, "Versión del pipeline que lo procesó"),
+    ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de este contrato"),
+)
+
+MATCH_CANDIDATE_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("candidate_id", LogicalType.STRING, False, "Identificador determinista del par propuesto"),
+    ColumnSpec("event_a_id", LogicalType.STRING, False, "Evento de la primera fuente"),
+    ColumnSpec("event_a_source_id", LogicalType.STRING, False, "Fuente del evento A"),
+    ColumnSpec("event_b_id", LogicalType.STRING, False, "Evento de la segunda fuente"),
+    ColumnSpec("event_b_source_id", LogicalType.STRING, False, "Fuente del evento B"),
+    ColumnSpec("method", LogicalType.STRING, False, "Método de generación de candidatos"),
+    ColumnSpec("algorithm_version", LogicalType.STRING, False, "Versión del algoritmo"),
+    ColumnSpec("score", LogicalType.FLOAT, True, "Puntuación de similitud 0-1 (no es probabilidad)"),
+    ColumnSpec("decision", LogicalType.STRING, False, "MatchDecision; nunca 'confirmed' automáticamente"),
+    ColumnSpec("time_delta_seconds", LogicalType.FLOAT, False, "Diferencia absoluta de hora de origen", "s"),
+    ColumnSpec("distance_km", LogicalType.FLOAT, False, "Distancia epicentral entre ambos registros", "km"),
+    ColumnSpec("magnitude_delta", LogicalType.FLOAT, True, "Diferencia absoluta de magnitud (tipos pueden diferir)"),
+    ColumnSpec("thresholds", LogicalType.JSON, False, "Umbrales usados, visibles para el usuario"),
+    ColumnSpec("transformation_id", LogicalType.STRING, False, "Transformación que generó el candidato"),
+)
+
+TRANSFORMATION_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("transformation_id", LogicalType.STRING, False, "Identificador de la ejecución"),
+    ColumnSpec("operation_name", LogicalType.STRING, False, "Caso de uso ejecutado"),
+    ColumnSpec("pipeline_version", LogicalType.STRING, False, "Versión del pipeline"),
+    ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de los contratos"),
+    ColumnSpec("executed_at", LogicalType.TIMESTAMP_UTC, False, "Momento de ejecución"),
+    ColumnSpec("operation_parameters", LogicalType.JSON, False, "Parámetros de la operación"),
+    ColumnSpec("input_fingerprints", LogicalType.JSON, False, "SHA-256 de las entradas"),
+    ColumnSpec("output_fingerprints", LogicalType.JSON, False, "SHA-256 de las salidas"),
+    ColumnSpec("validation_summary", LogicalType.STRING, True, "Resumen de validación"),
+)
+
+DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
+    PHYSICAL_EVENTS: PHYSICAL_EVENT_COLUMNS,
+    MATCH_CANDIDATES: MATCH_CANDIDATE_COLUMNS,
+    TRANSFORMATIONS: TRANSFORMATION_COLUMNS,
+}
+
+
+def render_data_dictionary(dataset_ids: Iterable[str]) -> str:
+    lines = [f"# Diccionario de datos (esquema {SCHEMA_VERSION})"]
+    for dataset_id in dataset_ids:
+        lines += [
+            "",
+            f"## `{dataset_id}`",
+            "",
+            "| Columna | Tipo | Unidad | Nulo | Descripción |",
+            "|---|---|---|---|---|",
+        ]
+        for column in DATASET_CONTRACTS[dataset_id]:
+            nullable = "sí" if column.nullable else "no"
+            lines.append(
+                f"| `{column.name}` | {column.logical_type} | {column.unit or '—'} | {nullable} | {column.description} |"
+            )
+    return "\n".join(lines) + "\n"
