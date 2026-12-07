@@ -13,9 +13,11 @@ from hazardcommons_core.domain import MatchDecision, ValueStatus
 from hazardcommons_core.domain.contracts import (
     DATASET_CONTRACTS,
     ENSO_PHASES,
+    FIGURE_REVIEWS,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    REPORTED_FIGURES,
     SERIES_OBSERVATIONS,
     SITUATION_REPORTS,
     SOURCE_RECORD_CHANGES,
@@ -30,6 +32,7 @@ DOMAIN_CHECKS: dict[str, list[pa.Check]] = {
     "reference_latitude": [pa.Check.in_range(-90, 90)],
     "reference_longitude": [pa.Check.in_range(-180, 180)],
     "area_km2": [pa.Check.gt(0)],
+    "page_number": [pa.Check.ge(1)],
     "primary_metric_status": [pa.Check.isin([status.value for status in ValueStatus])],
     "score": [pa.Check.in_range(0, 1)],
     "decision": [pa.Check.isin([decision.value for decision in MatchDecision])],
@@ -49,6 +52,8 @@ UNIQUE_COLUMNS_BY_DATASET: dict[str, frozenset[str]] = {
     ENSO_PHASES: frozenset({"season_id"}),
     SITUATION_REPORTS: frozenset({"document_id"}),
     TERRITORIAL_UNITS: frozenset({"unit_id"}),
+    REPORTED_FIGURES: frozenset({"figure_id"}),
+    FIGURE_REVIEWS: frozenset({"review_id"}),
 }
 
 

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
 from hazardcommons_core.domain.contracts import SCHEMA_VERSION
 from hazardcommons_core.domain.documents import SituationReport
 from hazardcommons_core.domain.events import IdentityStatus, PhysicalEvent
+from hazardcommons_core.domain.figures import ReportedFigure
 from hazardcommons_core.domain.provenance import Provenance
 from hazardcommons_core.domain.releases import Transformation
 from hazardcommons_core.domain.series import SeriesObservation
@@ -127,6 +129,37 @@ def territorial_unit_row(unit: TerritorialUnit, provenance: Provenance) -> dict[
         "source_file_sha256": provenance.source_file_sha256,
         "pipeline_version": provenance.pipeline_version,
         "schema_version": SCHEMA_VERSION,
+    }
+
+
+def reported_figure_row(
+    figure: ReportedFigure,
+    *,
+    document_url: str,
+    document_sha256: str,
+    extracted_at: datetime,
+    transformation_id: str,
+) -> dict[str, Any]:
+    return {
+        "figure_id": figure.figure_id,
+        "document_id": figure.document_id,
+        "indicator": figure.indicator,
+        "indicator_label": figure.indicator_label,
+        "value": _as_float(figure.measurement.value),
+        "unit": figure.measurement.unit,
+        "value_status": str(figure.measurement.status),
+        "source_note": figure.source_note,
+        "territory": figure.territory,
+        "province": figure.province,
+        "territorial_scope": figure.territorial_scope,
+        "period_start": figure.period_start,
+        "period_end": figure.period_end,
+        "page_number": figure.page_number,
+        "evidence": figure.evidence,
+        "document_url": document_url,
+        "document_sha256": document_sha256,
+        "extracted_at": extracted_at,
+        "transformation_id": transformation_id,
     }
 
 

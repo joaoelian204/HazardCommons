@@ -30,6 +30,7 @@ done
 for source_id in sngr-situation-reports usgs-earthquakes emsc-earthquakes gdacs-events noaa-cpc-oni open-meteo-precipitation open-meteo-river-discharge; do
     hazardcommons process "$source_id"
 done
+hazardcommons figures extract --since "$(days_ago "${FIGURES_DAYS:-30}")" --limit "${FIGURES_LIMIT:-40}"
 hazardcommons enso
 hazardcommons match
 hazardcommons build "$release"

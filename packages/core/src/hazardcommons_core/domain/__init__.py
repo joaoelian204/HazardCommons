@@ -2,6 +2,7 @@
 
 from hazardcommons_core.domain.documents import DocumentQualityFlag, SituationReport
 from hazardcommons_core.domain.events import IdentityStatus, PhysicalEvent
+from hazardcommons_core.domain.figures import ReportedFigure
 from hazardcommons_core.domain.impacts import ImpactRecord
 from hazardcommons_core.domain.provenance import Provenance
 from hazardcommons_core.domain.records import ArtifactRef, SourceArtifact, SourceRecord
@@ -42,6 +43,7 @@ __all__ = [
     "PhysicalEvent",
     "Provenance",
     "ReleaseManifest",
+    "ReportedFigure",
     "ReviewStatus",
     "SeriesObservation",
     "SituationReport",

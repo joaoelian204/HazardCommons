@@ -8,6 +8,12 @@ Catálogo completo: docs/arquitectura/puertos.md.
 from hazardcommons_core.ports.catalog import SourceCatalog
 from hazardcommons_core.ports.clock import Clock, SystemClock
 from hazardcommons_core.ports.connector import FetchRequest, RunContext, SourceConnector, SourceSchemaError
+from hazardcommons_core.ports.documents import (
+    DocumentExtractionError,
+    DocumentTextExtractor,
+    ParsedFigure,
+    ReportFigureParser,
+)
 from hazardcommons_core.ports.http import HttpClient, HttpResponse, HttpStatusError
 from hazardcommons_core.ports.matching import EventMatcher, MatchCandidate
 from hazardcommons_core.ports.publishing import Publisher, ReleaseExistsError, ReleaseNotFoundError, StagedRelease
@@ -18,17 +24,21 @@ from hazardcommons_core.ports.validation import ValidationIssue, ValidationRepor
 __all__ = [
     "ArtifactStore",
     "Clock",
+    "DocumentExtractionError",
+    "DocumentTextExtractor",
     "EventMatcher",
     "FetchRequest",
     "HttpClient",
     "HttpResponse",
     "HttpStatusError",
     "MatchCandidate",
+    "ParsedFigure",
     "Publisher",
     "QueryEngine",
     "QueryError",
     "ReleaseExistsError",
     "ReleaseNotFoundError",
+    "ReportFigureParser",
     "RunContext",
     "SourceCatalog",
     "SourceConnector",

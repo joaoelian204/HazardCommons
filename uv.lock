@@ -14,6 +14,7 @@ members = [
     "hazardcommons-connector-sngr",
     "hazardcommons-connector-usgs",
     "hazardcommons-core",
+    "hazardcommons-extraction-pypdf",
     "hazardcommons-http-httpx",
     "hazardcommons-matching-spatiotemporal",
     "hazardcommons-query-duckdb",
@@ -368,6 +369,7 @@ dependencies = [
     { name = "hazardcommons-connector-sngr" },
     { name = "hazardcommons-connector-usgs" },
     { name = "hazardcommons-core" },
+    { name = "hazardcommons-extraction-pypdf" },
     { name = "hazardcommons-http-httpx" },
     { name = "hazardcommons-matching-spatiotemporal" },
     { name = "hazardcommons-query-duckdb" },
@@ -397,6 +399,7 @@ requires-dist = [
     { name = "hazardcommons-connector-sngr", editable = "plugins/connector-sngr" },
     { name = "hazardcommons-connector-usgs", editable = "plugins/connector-usgs" },
     { name = "hazardcommons-core", editable = "packages/core" },
+    { name = "hazardcommons-extraction-pypdf", editable = "plugins/extraction-pypdf" },
     { name = "hazardcommons-http-httpx", editable = "plugins/http-httpx" },
     { name = "hazardcommons-matching-spatiotemporal", editable = "plugins/matching-spatiotemporal" },
     { name = "hazardcommons-query-duckdb", editable = "plugins/query-duckdb" },
@@ -509,6 +512,21 @@ requires-dist = [{ name = "hazardcommons-core", editable = "packages/core" }]
 name = "hazardcommons-core"
 version = "0.1.0.dev0"
 source = { editable = "packages/core" }
+
+[[package]]
+name = "hazardcommons-extraction-pypdf"
+version = "0.1.0.dev0"
+source = { editable = "plugins/extraction-pypdf" }
+dependencies = [
+    { name = "hazardcommons-core" },
+    { name = "pypdf" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "hazardcommons-core", editable = "packages/core" },
+    { name = "pypdf", specifier = ">=7" },
+]
 
 [[package]]
 name = "hazardcommons-http-httpx"
@@ -1186,6 +1204,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/fc/68/6da10ec6620ea74b621437f2d20df2e96f1c44dc3976c7136de4ebd0cc68/pymdown_extensions-13.1.2.tar.gz", hash = "sha256:724701395585d027fb18a6ad3377636570bac4f2917ed809f06cbc811d7e60bb", size = 902399, upload-time = "2026-11-20T18:44:39.775Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d4/4d/bef5fe206736149372215c13663d95eb13a377dca8bf95d4043afe088322/pymdown_extensions-13.1.2-py3-none-any.whl", hash = "sha256:20eec6babdadcdb47b5a91b3e69ff9f846d506e887125dcb027518c47d412693", size = 286286, upload-time = "2026-11-20T18:44:38.081Z" },
+]
+
+[[package]]
+name = "pypdf"
+version = "7.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/70/6318f3d9d1319228403230a14fc7ffca5b111f33cd1d3257bbc35154b1c2/pypdf-7.3.0.tar.gz", hash = "sha256:770c1297fdaf07e9a9070f835a7342cc3baf0addca7507c2dbc7bb06fa4efd3d", size = 7287270, upload-time = "2026-12-06T14:43:20.234Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/62/0194fc291a32e91697edb7634ea359dbd2bddc4dbc791e5d0259400f2518/pypdf-7.3.0-py3-none-any.whl", hash = "sha256:bbd889459bc177355eac656becfcfc17ea80f8e6f89d988326c9da360c1cd6eb", size = 436212, upload-time = "2026-12-06T14:43:18.492Z" },
 ]
 
 [[package]]

@@ -9,6 +9,7 @@ from typing import Annotated
 
 import typer
 
+from hazardcommons_cli.figures import figures_app
 from hazardcommons_cli.research import register_research_commands
 from hazardcommons_cli.session import DEFAULT_CONFIG, EXPECTED_ERRORS, ConfigPath, boot, fail, pipeline_section
 from hazardcommons_cli.territory import locations_app
@@ -25,6 +26,7 @@ app.add_typer(plugins_app, name="plugins")
 app.add_typer(sources_app, name="sources")
 app.add_typer(catalog_app, name="catalog")
 app.add_typer(locations_app, name="locations")
+app.add_typer(figures_app, name="figures")
 
 
 def _parse_params(raw_params: list[str]) -> dict[str, str]:

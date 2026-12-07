@@ -4,7 +4,7 @@
 
 | Verificación | Resultado |
 |---|---|
-| `uv run pytest` | 178 tests pasan, sin red |
+| `uv run pytest` | 196 tests pasan, sin red |
 | `uv run lint-imports` | 3/3 contratos (core agnóstico, plugins independientes, capas del core) |
 | `uv run ruff check .` / `ruff format` | Limpio |
 | `docker compose run --rm demo` | Fase 1: USGS → bronze → silver → gold → DuckDB |
@@ -102,6 +102,21 @@ Corrección: `tables-polars` escribe con los tipos del contrato (las columnas va
   **INAMHI** (sin API; en datos abiertos solo hay series mensuales hasta 2021), y el portal **datosabiertos.gob.ec**
   (CKAN funciona, pero sus datasets de riesgo son estáticos).
 
+## Cifras oficiales de impacto de la SNGR (esta sesión)
+
+- Puerto `DocumentTextExtractor` (plugin `extraction-pypdf`, reemplazable por OCR) y puerto `ReportFigureParser`
+  (`SngrFigureParser` en `connector-sngr`): 22 indicadores controlados + eventos y cantones, formato numérico español,
+  estimaciones marcadas según la propia fuente, página y evidencia por cifra.
+- `hazardcommons figures extract` (por provincia, alcance y fecha; idempotente; un PDF compartido se lee una vez; los
+  fallos no detienen el lote) y `hazardcommons figures review` (revisión humana de solo agregado, generalizada con la de
+  emparejamientos). Datasets `reported-figures` y `figure-reviews`; consulta `13_cifras_oficiales_por_informe.sql`.
+- En vivo: **565 cifras de 52 informes** (Manabí y nacionales). San Vicente: **3 fallecidos, 9.302 personas y 6.785
+  viviendas afectadas** (estimaciones preliminares). Nacional: de 82.672 afectados (1-dic) a **105.089** (5-dic) y de
+  36 a **46 fallecidos**.
+- DuckDB crea vistas vacías tipadas para datasets sin archivos (las consultas no fallan antes de la primera revisión).
+- Hallazgos de calidad: el SitRep No. 26 de Manabí solo trae tablas por evento (cifras vacías, no inventadas); el No. 27
+  declara en su título "al 01/11/2026" cuando su archivo dice 01/12/2026 (error de la fuente, visible en el corte).
+
 ### Fuente oficial encontrada: API REST de la SNGR
 
 `https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/posts?search=...` responde JSON. El SITREP del 05-12-2026
@@ -120,19 +135,20 @@ un enlace "Santo Domingo No. 14" abre un PDF de Manabí.
 > Rendimiento: una consulta por lugar en Open-Meteo (235 por variable); se puede agrupar en lotes, porque la API acepta varias coordenadas.
 
 
-1. **Cifras de impacto de la SNGR**: extraer afectados, viviendas y eventos por cantón de los PDF indexados como
-   `ImpactRecord` (`reported`, con revisión humana). El índice ya existe (`connector-sngr`).
-2. **Lluvia observada**: INAMHI no tiene API pública; pedir acceso o evaluar otras redes de estaciones.
-3. **Anomalía de lluvia derivada**: comparar cada mes con su climatología 1991–2020 (hoy se compara a mano con 2016–2025).
-4. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
-5. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.
-6. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
-7. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
-8. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
-9. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
-10. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
-11. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
-12. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
+1. **Tablas por cantón y por evento de la SNGR**: hoy se lee el resumen; falta interpretar las tablas (texto partido
+   como "P ersonas") para tener cifras por cantón dentro de los informes provinciales.
+2. **Revisar cifras**: confirmar contra el PDF las cifras clave (`figures review`) antes de usarlas en investigación.
+3. **Lluvia observada**: INAMHI no tiene API pública; pedir acceso o evaluar otras redes de estaciones.
+4. **Anomalía de lluvia derivada**: comparar cada mes con su climatología 1991–2020 (hoy se compara a mano con 2016–2025).
+5. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
+6. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.
+7. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
+8. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
+9. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
+10. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
+11. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
+12. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
+13. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
 
 ## Decisiones a revisar
 - `raw_retention = "allowed"` en USGS y EMSC cubre solo la copia local de trabajo.

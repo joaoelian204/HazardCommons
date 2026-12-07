@@ -6,9 +6,11 @@ from dataclasses import dataclass
 
 from hazardcommons_core.application.diffing import RowSetDiff, diff_row_sets
 from hazardcommons_core.domain.contracts import (
+    FIGURE_REVIEWS,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    REPORTED_FIGURES,
     SERIES_OBSERVATIONS,
     SITUATION_REPORTS,
     SOURCE_RECORD_CHANGES,
@@ -28,6 +30,8 @@ KEY_BY_DATASET = {
     SERIES_OBSERVATIONS: "observation_id",
     SITUATION_REPORTS: "document_id",
     TERRITORIAL_UNITS: "unit_id",
+    REPORTED_FIGURES: "figure_id",
+    FIGURE_REVIEWS: "review_id",
 }
 PROCESSING_METADATA_FIELDS = frozenset({"retrieved_at", "source_file_sha256", "pipeline_version", "transformation_id"})
 

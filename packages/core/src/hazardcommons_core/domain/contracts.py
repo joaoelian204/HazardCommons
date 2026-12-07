@@ -15,6 +15,8 @@ SERIES_OBSERVATIONS = "series-observations"
 ENSO_PHASES = "enso-phases"
 SITUATION_REPORTS = "situation-reports"
 TERRITORIAL_UNITS = "territorial-units"
+REPORTED_FIGURES = "reported-figures"
+FIGURE_REVIEWS = "figure-reviews"
 SCHEMA_VERSION = "0.1.0"
 
 
@@ -193,6 +195,37 @@ TERRITORIAL_UNIT_COLUMNS: tuple[ColumnSpec, ...] = (
     ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de este contrato"),
 )
 
+REPORTED_FIGURE_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("figure_id", LogicalType.STRING, False, "Documento + indicador"),
+    ColumnSpec("document_id", LogicalType.STRING, False, "Informe del que se extrajo (situation-reports)"),
+    ColumnSpec("indicator", LogicalType.STRING, False, "Indicador del vocabulario controlado de la fuente"),
+    ColumnSpec("indicator_label", LogicalType.STRING, False, "Etiqueta tal como aparece en el documento"),
+    ColumnSpec("value", LogicalType.FLOAT, False, "Cifra publicada"),
+    ColumnSpec("unit", LogicalType.STRING, False, "Unidad (personas, viviendas, km...)"),
+    ColumnSpec("value_status", LogicalType.STRING, False, "reported o estimated_by_source (según la propia fuente)"),
+    ColumnSpec("source_note", LogicalType.STRING, True, "Aclaración de la fuente sobre la cifra (p. ej. asterisco)"),
+    ColumnSpec("territory", LogicalType.STRING, True, "Territorio del informe"),
+    ColumnSpec("province", LogicalType.STRING, True, "Provincia normalizada del informe"),
+    ColumnSpec("territorial_scope", LogicalType.STRING, True, "nacional, provincial, local"),
+    ColumnSpec("period_start", LogicalType.DATE, True, "Inicio del periodo del informe"),
+    ColumnSpec("period_end", LogicalType.DATE, True, "Fin del periodo o fecha de corte del informe"),
+    ColumnSpec("page_number", LogicalType.INTEGER, False, "Página del documento"),
+    ColumnSpec("evidence", LogicalType.STRING, False, "Fragmento de texto del que sale la cifra"),
+    ColumnSpec("document_url", LogicalType.STRING, False, "URL oficial del documento"),
+    ColumnSpec("document_sha256", LogicalType.STRING, False, "Checksum del documento leído"),
+    ColumnSpec("extracted_at", LogicalType.TIMESTAMP_UTC, False, "Momento de la extracción"),
+    ColumnSpec("transformation_id", LogicalType.STRING, False, "Ejecución que la extrajo"),
+)
+
+FIGURE_REVIEW_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("review_id", LogicalType.STRING, False, "Identificador de la revisión"),
+    ColumnSpec("figure_id", LogicalType.STRING, False, "Cifra revisada"),
+    ColumnSpec("decision", LogicalType.STRING, False, "confirmed o rejected"),
+    ColumnSpec("reviewer", LogicalType.STRING, False, "Persona que revisó contra el PDF"),
+    ColumnSpec("reason", LogicalType.STRING, False, "Evidencia o motivo"),
+    ColumnSpec("reviewed_at", LogicalType.TIMESTAMP_UTC, False, "Momento de la revisión"),
+)
+
 DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     PHYSICAL_EVENTS: PHYSICAL_EVENT_COLUMNS,
     MATCH_CANDIDATES: MATCH_CANDIDATE_COLUMNS,
@@ -203,6 +236,8 @@ DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     ENSO_PHASES: ENSO_PHASE_COLUMNS,
     SITUATION_REPORTS: SITUATION_REPORT_COLUMNS,
     TERRITORIAL_UNITS: TERRITORIAL_UNIT_COLUMNS,
+    REPORTED_FIGURES: REPORTED_FIGURE_COLUMNS,
+    FIGURE_REVIEWS: FIGURE_REVIEW_COLUMNS,
 }
 
 

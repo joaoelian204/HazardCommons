@@ -5,6 +5,7 @@ from hazardcommons_core.application.changes import ChangesResult, TrackSourceCha
 from hazardcommons_core.application.citations import Citation, CiteRelease
 from hazardcommons_core.application.compare import CompareReleases, ReleaseDiff
 from hazardcommons_core.application.enso import ClassifyEnsoPhases, EnsoResult, EnsoRule, classify_enso
+from hazardcommons_core.application.figures import DocumentSelection, ExtractionResult, ExtractReportFigures
 from hazardcommons_core.application.ingest import IngestResult, IngestSource, SourceNotIngestibleError
 from hazardcommons_core.application.matching import MatchEvents, MatchResult
 from hazardcommons_core.application.process import (
@@ -13,7 +14,7 @@ from hazardcommons_core.application.process import (
     ProcessSource,
     ValidationFailedError,
 )
-from hazardcommons_core.application.review import InvalidReviewError, ReviewMatch, ReviewResult
+from hazardcommons_core.application.review import InvalidReviewError, ReviewFigure, ReviewMatch, ReviewResult
 from hazardcommons_core.application.territory import ExportReferencePoints, ReferencePoint
 
 __all__ = [
@@ -23,9 +24,12 @@ __all__ = [
     "CiteRelease",
     "ClassifyEnsoPhases",
     "CompareReleases",
+    "DocumentSelection",
     "EnsoResult",
     "EnsoRule",
     "ExportReferencePoints",
+    "ExtractReportFigures",
+    "ExtractionResult",
     "IngestResult",
     "IngestSource",
     "InvalidReviewError",
@@ -36,6 +40,7 @@ __all__ = [
     "ProcessSource",
     "ReferencePoint",
     "ReleaseDiff",
+    "ReviewFigure",
     "ReviewMatch",
     "ReviewResult",
     "SourceNotIngestibleError",

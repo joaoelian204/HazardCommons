@@ -12,9 +12,11 @@ from hazardcommons_core.application.lineage import LineageRecorder, silver_path
 from hazardcommons_core.application.process import NothingToProcessError, ValidationFailedError
 from hazardcommons_core.domain.contracts import (
     ENSO_PHASES,
+    FIGURE_REVIEWS,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
+    REPORTED_FIGURES,
     SCHEMA_VERSION,
     SERIES_OBSERVATIONS,
     SITUATION_REPORTS,
@@ -37,6 +39,8 @@ PUBLISHABLE_DATASETS = (
     ENSO_PHASES,
     SITUATION_REPORTS,
     TERRITORIAL_UNITS,
+    REPORTED_FIGURES,
+    FIGURE_REVIEWS,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     SOURCE_RECORD_CHANGES,

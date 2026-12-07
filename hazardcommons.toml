@@ -143,6 +143,8 @@ enso_phases = "data/gold/latest/enso-phases/*.parquet"
 situation_reports = "data/gold/latest/situation-reports/*.parquet"
 silver_situation_reports = "data/silver/situation-reports/**/*.parquet"
 territorial_units = "data/silver/territorial-units/**/*.parquet"
+reported_figures = "data/silver/reported-figures/**/*.parquet"
+figure_reviews = "data/silver/figure-reviews/**/*.parquet"
 
 [plugins.settings.validation-pandera]
 strict = true
