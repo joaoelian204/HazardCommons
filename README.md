@@ -49,6 +49,7 @@ docker compose build
 docker compose run --rm demo      # fase 1
 docker compose run --rm ecuador   # fase 2: piloto Ecuador + emparejamiento
 docker compose run --rm research  # fase 3: consultas reproducibles y citas
+docker compose run --rm multiamenaza  # El Niño, lluvia, caudal, GDACS y sismos de Ecuador
 ```
 
 Estado actual y pendientes: [PROGRESO/README.md](PROGRESO/README.md).

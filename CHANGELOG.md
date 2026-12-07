@@ -17,6 +17,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
   BibTeX solo con metadatos verificados (`cite`), revisión humana de candidatos (`review`), `query --file` y
   consultas SQL versionadas en `research/`.
 
+- Multiamenaza: series temporales en el core, índice ONI de NOAA, lluvia y caudal de Open-Meteo para 12 lugares de
+  Ecuador (incluidos San Vicente, Manta, Chone y Pedernales), eventos GDACS, fases ENSO derivadas (`enso`) y el piloto
+  `ecuador-multihazard.sh`, con consultas 06–10.
+
+### Corregido
+- `tables-polars` escribe con los tipos del contrato: las columnas vacías ya no impiden consultar particiones juntas.
+
 ### Cambiado
 - DuckDB trabaja siempre en UTC, para que los resultados no dependan de la zona horaria de la máquina.
 - La CLI se separó en módulos (`session`, `research`).

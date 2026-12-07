@@ -1,10 +1,10 @@
-# Hasta dónde llegué (2026-12-07, fases 1, 2 y 3)
+# Hasta dónde llegué (2026-12-07, fases 1-3 + multiamenaza)
 
 ## Estado verificado
 
 | Verificación | Resultado |
 |---|---|
-| `uv run pytest` | 132 tests pasan, sin red |
+| `uv run pytest` | 154 tests pasan, sin red |
 | `uv run lint-imports` | 3/3 contratos (core agnóstico, plugins independientes, capas del core) |
 | `uv run ruff check .` / `ruff format` | Limpio |
 | `docker compose run --rm demo` | Fase 1: USGS → bronze → silver → gold → DuckDB |
@@ -63,17 +63,54 @@ Además: módulo compartido `application/artifacts.py`, comparación genérica e
 `Publisher` lee cualquier release, DuckDB en UTC, CLI separada en `session.py` y `research.py`,
 consultas en `research/consultas/` y servicio `research` en Docker. Guía: `docs/investigacion/flujo.md`.
 
+## Multiamenaza: El Niño, lluvia, caudal y desastres (esta sesión)
+
+| Fuente | Qué aporta | Estado |
+|---|---|---|
+| NOAA CPC (ONI) | Índice El Niño / La Niña 1950–hoy | ✅ `connector-noaa-cpc` |
+| Open-Meteo Historical | Lluvia diaria **modelada** (reanálisis) por lugar | ✅ `connector-open-meteo` |
+| Open-Meteo Flood (GloFAS) | Caudal diario **modelado** | ✅, inútil para ríos pequeños (Manta, Burro) |
+| GDACS | Desastres de gran escala por país | ✅ `connector-gdacs`; sin inundaciones de Ecuador |
+| NASA Global Landslide Catalog | Deslizamientos | ❌ API responde 404 |
+
+Nuevo en el core: entidad `SeriesObservation`, enrutamiento de entidades a su dataset (`series-observations`),
+fases ENSO derivadas (`hazardcommons enso`, regla NOAA ±0.5 °C × 5 trimestres, intensidad por convención no oficial).
+Corrección: `tables-polars` escribe con los tipos del contrato (las columnas vacías ya no rompen las consultas).
+
+### Verificación con un caso real: San Vicente y Manta, diciembre 2026
+
+- **ONI SON-2026 = +2.73 °C**: El Niño muy fuerte, 6 trimestres seguidos.
+- Lluvia oct+nov (modelo): **Manta 548 mm** frente a 5–35 mm en 2016–2025; **San Vicente 573 mm** frente a 7–80 mm.
+- Ni las fuentes globales ni GDACS registran **inundaciones locales**: el impacto solo lo publica la SNGR.
+
+### Fuente oficial encontrada: API REST de la SNGR (siguiente fase)
+
+`https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/posts?search=...` responde JSON. El SITREP del 05-12-2026
+("Eventos por Lluvias con incidencia del Evento El Niño desde el 29 de agosto") enlaza **577 PDF**, entre ellos
+29 informes de Manabí y **2 de San Vicente (05-12 y 05/06-12-2026)**. Contexto oficial: el CN-ERFEN declaró El Niño el
+28-08-2026 y la SNGR, **Alerta Roja nacional** el 29-08-2026.
+
+Inconsistencias de la propia fuente que el sistema debe **preservar y señalar**, no corregir:
+"No. 01" y "No. 02" de San Vicente apuntan al mismo PDF; "No. 20 Manabí" abre el archivo "No-19";
+un enlace "Santo Domingo No. 14" abre un PDF de Manabí.
+
+⚠️ Seguridad: la portada de `inamhi.gob.ec` contenía un enlace a `sontogelapi.com` (posible spam inyectado). No se siguió.
+
 ## Pendiente (en orden recomendado)
 
-1. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
-2. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.
-3. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
-4. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
-5. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
-6. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
-7. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
-8. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
-9. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
+1. **`connector-sngr`**: indexar los SITREP vía la API REST (título, territorio, periodo, URL del PDF, inconsistencias),
+   luego extraer cifras de impacto de los PDF como `ImpactRecord` (`reported`, con revisión humana).
+2. **INAMHI**: evaluar lluvia medida en estaciones (dato observado, no de modelo).
+3. **Anomalía de lluvia derivada**: comparar cada mes con su climatología 1991–2020 (hoy se compara a mano con 2016–2025).
+4. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
+5. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.
+6. **Vínculos canónicos**: generar `event_source_links` a partir de las revisiones confirmadas (la revisión humana ya existe).
+7. **Asignación administrativa** (INEC: provincias y cantones con versión de límites) en lugar del rectángulo.
+8. **IG-EPN directo**: evaluar su acceso oficial. Si expone FDSN, basta con configurarlo en `connector-fdsn`.
+9. Tests de contrato reutilizables para `TableStore`, `Validator`, `Publisher`, `HttpClient` y `EventMatcher`.
+10. Streaming de artefactos grandes, test en vivo opt-in y acciones de CI fijadas a un SHA.
+11. Fase 4 (opcional): interfaz de catálogo y búsqueda, y servidor MCP como adaptador de entrada, igual que la CLI.
+12. **Subir el repositorio a GitHub**: los commits están listos en local; falta crear el repositorio `HazardCommons` (ver la conversación).
 
 ## Decisiones a revisar
 - `raw_retention = "allowed"` en USGS y EMSC cubre solo la copia local de trabajo.
