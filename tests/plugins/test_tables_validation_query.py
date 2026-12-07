@@ -81,3 +81,12 @@ def test_contract_types_keep_empty_columns_compatible_across_partitions(tmp_path
         {"total": 2, "with_country": 1}
     ]
     assert contract_schema("gold/.staging/r1/physical-events") is not None
+
+
+def test_missing_dataset_with_contract_becomes_an_empty_typed_view(tmp_path: Path) -> None:
+    engine = DuckDBQueryEngine(
+        database=":memory:", read_only=True, views={"reviews": f"{tmp_path}/silver/figure-reviews/**/*.parquet"}
+    )
+    assert engine.query("SELECT count(*) AS total, count(reviewed_at) AS dated FROM reviews") == [
+        {"total": 0, "dated": 0}
+    ]

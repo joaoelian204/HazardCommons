@@ -1,7 +1,7 @@
-"""Caso de uso: revisión humana de un candidato de emparejamiento.
+"""Casos de uso de revisión humana: confirmar o rechazar un candidato de emparejamiento o una cifra extraída.
 
-Solo una persona puede confirmar o rechazar un par; el algoritmo nunca lo hace. Las revisiones son de solo
-agregado: cada una queda registrada con quién, cuándo y por qué, y la más reciente de cada candidato es la vigente.
+Solo una persona confirma; los algoritmos nunca lo hacen. Las revisiones son de solo agregado: cada una registra quién,
+cuándo y por qué, y la más reciente de cada elemento es la vigente.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from hazardcommons_core.application.lineage import silver_path
 from hazardcommons_core.application.process import ValidationFailedError
-from hazardcommons_core.domain.contracts import MATCH_CANDIDATES, MATCH_REVIEWS
+from hazardcommons_core.domain.contracts import FIGURE_REVIEWS, MATCH_CANDIDATES, MATCH_REVIEWS, REPORTED_FIGURES
 from hazardcommons_core.domain.relationships import MatchDecision
 from hazardcommons_core.domain.values import sha256_hex
 from hazardcommons_core.kernel.registry import Registry
@@ -28,39 +28,64 @@ class InvalidReviewError(ValueError):
 @dataclass(frozen=True, slots=True)
 class ReviewResult:
     review_id: str
-    candidate_id: str
+    subject_id: str
     decision: MatchDecision
 
+    @property
+    def candidate_id(self) -> str:
+        return self.subject_id
 
-class ReviewMatch:
+
+@dataclass(frozen=True, slots=True)
+class _ReviewTarget:
+    subjects_dataset: str
+    subject_field: str
+    reviews_dataset: str
+    subject_name: str
+
+
+class _HumanReview:
+    target: _ReviewTarget
+
     def __init__(self, registry: Registry) -> None:
         self._registry = registry
 
-    def run(self, candidate_id: str, decision: MatchDecision, reviewer: str, reason: str) -> ReviewResult:
+    def run(self, subject_id: str, decision: MatchDecision, reviewer: str, reason: str) -> ReviewResult:
         if decision not in HUMAN_DECISIONS:
             raise InvalidReviewError("Una revisión humana solo puede ser 'confirmed' o 'rejected'.")
         if not reviewer.strip() or not reason.strip():
             raise InvalidReviewError("La revisión necesita quién la hace (reviewer) y el motivo o evidencia (reason).")
 
         tables = self._registry.resolve(TableStore)
-        known_candidates = {
-            row["candidate_id"] for part in tables.list(silver_path(MATCH_CANDIDATES)) for row in tables.read(part)
+        field_name = self.target.subject_field
+        known_subjects = {
+            row[field_name]
+            for part in tables.list(silver_path(self.target.subjects_dataset))
+            for row in tables.read(part)
         }
-        if candidate_id not in known_candidates:
-            raise InvalidReviewError(f"No existe el candidato '{candidate_id}'. Ejecuta `match` y revisa los ids.")
+        if subject_id not in known_subjects:
+            raise InvalidReviewError(f"No existe {self.target.subject_name} '{subject_id}'.")
 
         reviewed_at = self._registry.resolve(Clock).now()
-        review_id = sha256_hex(f"{candidate_id}|{reviewer}|{reviewed_at.isoformat()}".encode())[:16]
+        review_id = sha256_hex(f"{subject_id}|{reviewer}|{reviewed_at.isoformat()}".encode())[:16]
         review_row = {
             "review_id": review_id,
-            "candidate_id": candidate_id,
+            field_name: subject_id,
             "decision": str(decision),
             "reviewer": reviewer.strip(),
             "reason": reason.strip(),
             "reviewed_at": reviewed_at,
         }
-        report = self._registry.resolve(Validator).validate(MATCH_REVIEWS, [review_row])
+        report = self._registry.resolve(Validator).validate(self.target.reviews_dataset, [review_row])
         if not report.passed:
             raise ValidationFailedError(report)
-        tables.write(silver_path(MATCH_REVIEWS), [review_row], partition={"review_id": review_id})
-        return ReviewResult(review_id, candidate_id, decision)
+        tables.write(silver_path(self.target.reviews_dataset), [review_row], partition={"review_id": review_id})
+        return ReviewResult(review_id, subject_id, decision)
+
+
+class ReviewMatch(_HumanReview):
+    target = _ReviewTarget(MATCH_CANDIDATES, "candidate_id", MATCH_REVIEWS, "el candidato")
+
+
+class ReviewFigure(_HumanReview):
+    target = _ReviewTarget(REPORTED_FIGURES, "figure_id", FIGURE_REVIEWS, "la cifra")
