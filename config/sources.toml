@@ -131,6 +131,22 @@ official_landing_url = "https://www.desinventar.net/"
 access_method = "portal_download"
 
 [[sources]]
+source_id = "sngr-report-documents"
+institution_name = "Secretaría Nacional de Gestión de Riesgos (Ecuador)"
+dataset_name = "Documentos PDF de informes de situación (contenido de los enlaces indexados)"
+official_landing_url = "https://www.gestionderiesgos.gob.ec/informes-de-situacion/"
+access_method = "report"
+status = "under_review"
+access_url = "https://www.gestionderiesgos.gob.ec/wp-content/uploads/"
+format = "pdf"
+raw_retention = "allowed"
+known_limitations = [
+    "raw_retention=allowed cubre solo la copia local para verificar cifras; no se redistribuyen los PDF.",
+    "Las cifras se extraen del resumen 'Etiqueta: valor'; tablas por cantón y relatos no se interpretan todavía.",
+    "Los PDF escaneados sin capa de texto requieren OCR (no implementado).",
+]
+
+[[sources]]
 source_id = "ec-mdg-cantons"
 institution_name = "Ministerio de Gobierno del Ecuador"
 dataset_name = "Organización Territorial Cantonal (shapefile, límites DPA 2024)"

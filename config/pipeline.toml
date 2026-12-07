@@ -14,6 +14,10 @@ series_id = "noaa-cpc-oni"
 threshold = 0.5
 minimum_consecutive_seasons = 5
 
+[figures]
+# Los PDF leídos se guardan en bronze bajo esta fuente (separada del índice JSON de la SNGR).
+documents_source_id = "sngr-report-documents"
+
 [pilots.ecuador]
 # Rectángulo que contiene Ecuador continental y Galápagos. NO es una asignación
 # administrativa: incluye zonas de Colombia, Perú y océano.

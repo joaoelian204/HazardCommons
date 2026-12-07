@@ -23,6 +23,7 @@ dependencies = [
     "hazardcommons-connector-gdacs",
     "hazardcommons-connector-sngr",
     "hazardcommons-connector-ec-dpa",
+    "hazardcommons-extraction-pypdf",
 ]
 
 [dependency-groups]
@@ -51,6 +52,7 @@ hazardcommons-connector-open-meteo = { workspace = true }
 hazardcommons-connector-gdacs = { workspace = true }
 hazardcommons-connector-sngr = { workspace = true }
 hazardcommons-connector-ec-dpa = { workspace = true }
+hazardcommons-extraction-pypdf = { workspace = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -90,6 +92,7 @@ root_packages = [
     "hazardcommons_connector_gdacs",
     "hazardcommons_connector_sngr",
     "hazardcommons_connector_ec_dpa",
+    "hazardcommons_extraction_pypdf",
 ]
 include_external_packages = true
 
@@ -112,11 +115,13 @@ forbidden_modules = [
     "hazardcommons_connector_gdacs",
     "hazardcommons_connector_sngr",
     "hazardcommons_connector_ec_dpa",
+    "hazardcommons_extraction_pypdf",
     "httpx",
     "polars",
     "pyarrow",
     "duckdb",
     "pandera",
+    "pypdf",
     "typer",
 ]
 
@@ -137,6 +142,7 @@ modules = [
     "hazardcommons_connector_gdacs",
     "hazardcommons_connector_sngr",
     "hazardcommons_connector_ec_dpa",
+    "hazardcommons_extraction_pypdf",
 ]
 
 [[tool.importlinter.contracts]]
