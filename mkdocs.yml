@@ -42,6 +42,7 @@ nav:
           - 0003 Configuración en TOML: arquitectura/decisiones/0003-configuracion-toml.md
           - 0004 Local-first por lotes: arquitectura/decisiones/0004-local-first-batch.md
           - 0005 Null no es cero: arquitectura/decisiones/0005-null-no-es-cero.md
+          - 0006 Cifras documentales con procedencia: arquitectura/decisiones/0006-cifras-documentales-con-procedencia.md
   - Datos:
       - Política de integridad: datos/politica.md
       - Procedencia: datos/procedencia.md

@@ -1,12 +1,25 @@
-# hazardcommons-cli
+# `hazardcommons-cli`
 
-Adaptador de entrada: traduce comandos de terminal a casos de uso del core.
-No contiene lógica de negocio. Se podría sustituir por una API o un servidor MCP
-sin tocar el core.
+La CLI es un adaptador de entrada: convierte comandos de terminal en llamadas a casos de uso del core y no contiene
+lógica de negocio. Puede sustituirse por otra interfaz sin acoplar tecnologías al core.
 
-| Comando | Estado |
+## Comandos
+
+| Grupo | Comandos |
 |---|---|
-| `hazardcommons plugins list` | ✅ muestra plugins acoplados y qué puerto provee cada uno |
-| `hazardcommons sources validate` | ✅ revisa el registro de fuentes contra el checklist de onboarding |
-| `hazardcommons ingest <source_id>` | 🟡 el caso de uso funciona; falta el conector real |
-| `hazardcommons process`, `build`, `catalog show` | ⏳ fase 1 |
+| Fuentes y pipeline | `sources`, `ingest`, `process`, `build` |
+| Revisión y calidad | `match`, `review`, `figures` |
+| Investigación | `query`, `changes`, `diff`, `cite`, `enso` |
+| Catálogo y territorio | `catalog`, `locations` |
+| Extensiones | `plugins` |
+
+Consulta la ayuda para ver las opciones disponibles y los argumentos de cada comando:
+
+```bash
+uv run hazardcommons --help
+uv run hazardcommons ingest --help
+uv run hazardcommons figures --help
+```
+
+Los conectores disponibles, su configuración y las restricciones conocidas están documentados en
+[`config/sources.toml`](../../config/sources.toml) y en sus guías de plugin.
