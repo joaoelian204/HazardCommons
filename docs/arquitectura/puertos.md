@@ -15,6 +15,8 @@ enlazando una fábrica con `ctx.bind(Puerto, fabrica)`.
 | `QueryEngine` | SQL local sobre datasets publicados (errores como `QueryError`) | `query-duckdb` | pendiente |
 | `SourceCatalog` | Acceso al registro de fuentes | core (`sources.toml`) | — |
 | `Clock` | Instante UTC inyectable | core (`SystemClock`) | — |
+| `DocumentTextExtractor` | Texto de documentos por página | `extraction-pypdf` | `tests/integration/test_report_figures_workflow.py` |
+| `ReportFigureParser` | Cifras documentales con vocabulario de cada fuente | `connector-sngr` | `tests/plugins/test_sngr_figures.py` |
 
 ## Conectores: un puerto, muchas instancias
 

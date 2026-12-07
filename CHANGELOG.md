@@ -25,6 +25,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
   inconsistencia), cartografía cantonal oficial (222 cantones, punto representativo derivado), `locations export` y
   lluvia y caudal diarios por cantón. Consultas 11 y 12.
 
+- Cifras oficiales de impacto: extracción de texto de PDF (`extraction-pypdf`), lector de cifras de la SNGR con
+  vocabulario controlado, `figures extract` y `figures review`, datasets `reported-figures` y `figure-reviews`.
+- DuckDB expone vistas vacías tipadas para datasets que aún no tienen archivos.
+
 ### Corregido
 - `tables-polars` escribe con los tipos del contrato: las columnas vacías ya no impiden consultar particiones juntas.
 
