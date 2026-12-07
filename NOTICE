@@ -1,0 +1,11 @@
+HazardCommons
+Copyright 2026 The HazardCommons contributors
+
+Este producto incluye software desarrollado por el proyecto HazardCommons y
+se distribuye bajo la Apache License, Version 2.0.
+
+Los datos de terceros referenciados o procesados por este software NO están
+cubiertos por esa licencia: cada fuente conserva sus propios términos y su
+atribución obligatoria (ver config/sources.toml y docs/comunidad/licencias.md).
+Los nombres y logotipos institucionales pertenecen a sus dueños y su mención
+no implica respaldo ni afiliación.

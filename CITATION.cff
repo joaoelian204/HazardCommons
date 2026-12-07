@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usas este software, cítalo así. Los datos conservan la atribución de cada fuente original."
+title: "HazardCommons"
+abstract: "Infraestructura abierta para descubrir, preservar y reutilizar datos autorizados de amenazas naturales e impactos de desastres, con procedencia verificable."
+type: software
+authors:
+  - alias: "joaoelian204"
+repository-code: "https://github.com/joaoelian204/HazardCommons"
+license: Apache-2.0
+version: 0.1.0.dev0
+keywords:
+  - natural hazards
+  - earthquakes
+  - open data
+  - provenance
+  - reproducibility
+  - Ecuador

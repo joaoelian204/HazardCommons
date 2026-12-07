@@ -1,0 +1,17 @@
+# Entornos y caché
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.import_linter_cache/
+site/
+
+# Datos: nunca en el historial de Git (ver docs/arquitectura/almacenamiento.md)
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Secretos
+.env
+*.secret
+.ruff_cache/
