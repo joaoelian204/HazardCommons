@@ -11,6 +11,8 @@ MATCH_CANDIDATES = "event-match-candidates"
 TRANSFORMATIONS = "transformations"
 SOURCE_RECORD_CHANGES = "source-record-changes"
 MATCH_REVIEWS = "match-reviews"
+SERIES_OBSERVATIONS = "series-observations"
+ENSO_PHASES = "enso-phases"
 SCHEMA_VERSION = "0.1.0"
 
 
@@ -19,6 +21,7 @@ class LogicalType(StrEnum):
     FLOAT = "float"
     INTEGER = "integer"
     TIMESTAMP_UTC = "timestamp_utc"
+    DATE = "date"
     JSON = "json"
 
 
@@ -106,12 +109,52 @@ MATCH_REVIEW_COLUMNS: tuple[ColumnSpec, ...] = (
     ColumnSpec("reviewed_at", LogicalType.TIMESTAMP_UTC, False, "Momento de la revisión"),
 )
 
+SERIES_OBSERVATION_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("observation_id", LogicalType.STRING, False, "Serie + inicio del periodo"),
+    ColumnSpec("series_id", LogicalType.STRING, False, "Serie temporal (fuente, variable y lugar)"),
+    ColumnSpec("variable", LogicalType.STRING, False, "Variable medida o modelada"),
+    ColumnSpec("period_start", LogicalType.DATE, False, "Inicio del periodo (UTC)"),
+    ColumnSpec("period_end", LogicalType.DATE, False, "Fin del periodo (UTC, inclusivo)"),
+    ColumnSpec("value", LogicalType.FLOAT, True, "Valor; nulo si la fuente no lo publica (nunca 0)"),
+    ColumnSpec(
+        "value_status", LogicalType.STRING, False, "ValueStatus: reported, estimated_by_source (modelos), unknown..."
+    ),
+    ColumnSpec("unit", LogicalType.STRING, True, "Unidad del valor"),
+    ColumnSpec("location_id", LogicalType.STRING, True, "Lugar configurado; nulo para índices globales"),
+    ColumnSpec("latitude", LogicalType.FLOAT, True, "Latitud solicitada", "degrees"),
+    ColumnSpec("longitude", LogicalType.FLOAT, True, "Longitud solicitada", "degrees"),
+    ColumnSpec("attributes", LogicalType.JSON, False, "Campos propios de la fuente (modelo, celda, etc.)"),
+    ColumnSpec("source_id", LogicalType.STRING, False, "Fuente registrada"),
+    ColumnSpec("source_record_id", LogicalType.STRING, False, "Identificador del registro en la fuente"),
+    ColumnSpec("source_record_url", LogicalType.STRING, True, "Consulta exacta que produjo el valor"),
+    ColumnSpec("retrieved_at", LogicalType.TIMESTAMP_UTC, False, "Momento de recuperación"),
+    ColumnSpec("source_file_sha256", LogicalType.STRING, True, "Checksum del artefacto de origen"),
+    ColumnSpec("pipeline_version", LogicalType.STRING, False, "Versión del pipeline"),
+    ColumnSpec("schema_version", LogicalType.STRING, False, "Versión de este contrato"),
+)
+
+ENSO_PHASE_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("season_id", LogicalType.STRING, False, "Trimestre móvil ONI (p. ej. SON 2026)"),
+    ColumnSpec("period_start", LogicalType.DATE, False, "Primer día del trimestre"),
+    ColumnSpec("period_end", LogicalType.DATE, False, "Último día del trimestre"),
+    ColumnSpec("oni_anomaly", LogicalType.FLOAT, False, "Anomalía ONI publicada por NOAA", "°C"),
+    ColumnSpec("phase", LogicalType.STRING, False, "el_nino, la_nina o neutral (derivado)"),
+    ColumnSpec("is_provisional", LogicalType.STRING, False, "true si la racha aún no suma las temporadas exigidas"),
+    ColumnSpec("strength", LogicalType.STRING, True, "Intensidad por convención de uso común (no oficial de NOAA)"),
+    ColumnSpec("consecutive_seasons", LogicalType.INTEGER, False, "Temporadas seguidas sobre el umbral en la racha"),
+    ColumnSpec("method", LogicalType.STRING, False, "Regla aplicada, con umbral y número de temporadas"),
+    ColumnSpec("value_status", LogicalType.STRING, False, "Siempre derived: lo calcula HazardCommons"),
+    ColumnSpec("transformation_id", LogicalType.STRING, False, "Ejecución que lo calculó"),
+)
+
 DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     PHYSICAL_EVENTS: PHYSICAL_EVENT_COLUMNS,
     MATCH_CANDIDATES: MATCH_CANDIDATE_COLUMNS,
     TRANSFORMATIONS: TRANSFORMATION_COLUMNS,
     SOURCE_RECORD_CHANGES: SOURCE_RECORD_CHANGE_COLUMNS,
     MATCH_REVIEWS: MATCH_REVIEW_COLUMNS,
+    SERIES_OBSERVATIONS: SERIES_OBSERVATION_COLUMNS,
+    ENSO_PHASES: ENSO_PHASE_COLUMNS,
 }
 
 

@@ -4,6 +4,7 @@ from hazardcommons_core.application.build import BuildRelease
 from hazardcommons_core.application.changes import ChangesResult, TrackSourceChanges
 from hazardcommons_core.application.citations import Citation, CiteRelease
 from hazardcommons_core.application.compare import CompareReleases, ReleaseDiff
+from hazardcommons_core.application.enso import ClassifyEnsoPhases, EnsoResult, EnsoRule, classify_enso
 from hazardcommons_core.application.ingest import IngestResult, IngestSource, SourceNotIngestibleError
 from hazardcommons_core.application.matching import MatchEvents, MatchResult
 from hazardcommons_core.application.process import (
@@ -19,7 +20,10 @@ __all__ = [
     "ChangesResult",
     "Citation",
     "CiteRelease",
+    "ClassifyEnsoPhases",
     "CompareReleases",
+    "EnsoResult",
+    "EnsoRule",
     "IngestResult",
     "IngestSource",
     "InvalidReviewError",
@@ -34,4 +38,5 @@ __all__ = [
     "SourceNotIngestibleError",
     "TrackSourceChanges",
     "ValidationFailedError",
+    "classify_enso",
 ]

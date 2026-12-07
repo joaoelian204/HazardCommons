@@ -10,9 +10,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Protocol, runtime_checkable
 
-from hazardcommons_core.domain.events import PhysicalEvent
-from hazardcommons_core.domain.impacts import ImpactRecord
 from hazardcommons_core.domain.records import SourceArtifact, SourceRecord
+from hazardcommons_core.domain.series import NormalizedEntity
 from hazardcommons_core.domain.sources import Source
 from hazardcommons_core.ports.clock import Clock
 from hazardcommons_core.ports.http import HttpClient
@@ -54,4 +53,4 @@ class SourceConnector(Protocol):
 
     def parse(self, artifact: SourceArtifact, run: RunContext) -> Iterator[SourceRecord]: ...
 
-    def normalize(self, record: SourceRecord) -> Iterator[PhysicalEvent | ImpactRecord]: ...
+    def normalize(self, record: SourceRecord) -> Iterator[NormalizedEntity]: ...

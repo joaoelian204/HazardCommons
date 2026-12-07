@@ -1,6 +1,6 @@
 """Caso de uso silver -> gold: release inmutable con cada dataset disponible, manifiesto y diccionario generados de la salida real.
 
-`physical-events` es obligatorio; candidatos, revisiones, cambios de la fuente y transformaciones se publican si existen.
+Se publica cada dataset que exista en silver (eventos, series, fases ENSO, candidatos, revisiones, cambios, transformaciones).
 """
 
 from __future__ import annotations
@@ -11,10 +11,12 @@ from typing import Any
 from hazardcommons_core.application.lineage import LineageRecorder, silver_path
 from hazardcommons_core.application.process import NothingToProcessError, ValidationFailedError
 from hazardcommons_core.domain.contracts import (
+    ENSO_PHASES,
     MATCH_CANDIDATES,
     MATCH_REVIEWS,
     PHYSICAL_EVENTS,
     SCHEMA_VERSION,
+    SERIES_OBSERVATIONS,
     SOURCE_RECORD_CHANGES,
     TRANSFORMATIONS,
     render_data_dictionary,
@@ -27,7 +29,15 @@ from hazardcommons_core.ports.publishing import Publisher, StagedRelease
 from hazardcommons_core.ports.storage import TableRef, TableStore
 from hazardcommons_core.ports.validation import Validator
 
-PUBLISHABLE_DATASETS = (PHYSICAL_EVENTS, MATCH_CANDIDATES, MATCH_REVIEWS, SOURCE_RECORD_CHANGES, TRANSFORMATIONS)
+PUBLISHABLE_DATASETS = (
+    PHYSICAL_EVENTS,
+    SERIES_OBSERVATIONS,
+    ENSO_PHASES,
+    MATCH_CANDIDATES,
+    MATCH_REVIEWS,
+    SOURCE_RECORD_CHANGES,
+    TRANSFORMATIONS,
+)
 SOURCE_COLUMNS = ("source_id", "event_a_source_id", "event_b_source_id")
 LICENSE_NOTES = "Cada fuente conserva sus propios términos y atribución; ver sources.toml."
 
@@ -42,8 +52,8 @@ class BuildRelease:
         silver_parts_by_dataset = {
             dataset_id: parts for dataset_id in PUBLISHABLE_DATASETS if (parts := tables.list(silver_path(dataset_id)))
         }
-        if PHYSICAL_EVENTS not in silver_parts_by_dataset:
-            raise NothingToProcessError("No hay eventos en silver. Ejecuta `process` primero.")
+        if not silver_parts_by_dataset.keys() - {TRANSFORMATIONS}:
+            raise NothingToProcessError("No hay datos en silver. Ejecuta `process` primero.")
 
         input_fingerprints = [part.sha256 for parts in silver_parts_by_dataset.values() for part in parts]
         lineage = LineageRecorder(self._registry, self._run)

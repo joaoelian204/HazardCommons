@@ -45,7 +45,7 @@ def test_full_pipeline_publishes_traceable_release(kernel: Kernel, tmp_path: Pat
     processed = ProcessSource(kernel.registry, TEST_RUN).run("usgs-earthquakes")
     manifest = BuildRelease(kernel.registry, TEST_RUN).run("v0.1.0-test")
 
-    assert processed.table.row_count == 3
+    assert processed.tables["physical-events"].row_count == 3
     datasets = {entry.dataset_id: entry for entry in manifest.datasets}
     assert set(datasets) == {"physical-events", "transformations"}
     dataset = datasets["physical-events"]
@@ -66,7 +66,7 @@ def test_reingesting_keeps_one_row_per_source_record(kernel: Kernel) -> None:
     ingest.run("usgs-earthquakes", FetchRequest())
     kernel.registry.bind(Clock, lambda: FixedClock(FixedClock().now().replace(hour=1)), provider="test", replace=True)
     ingest.run("usgs-earthquakes", FetchRequest())
-    assert ProcessSource(kernel.registry, TEST_RUN).run("usgs-earthquakes").table.row_count == 3
+    assert ProcessSource(kernel.registry, TEST_RUN).run("usgs-earthquakes").rows_written == 3
 
 
 def test_releases_are_immutable(kernel: Kernel) -> None:

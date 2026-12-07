@@ -1,15 +1,19 @@
-"""Lectura de bronze compartida por los casos de uso: reconstruye artefactos y los convierte en filas de eventos con procedencia."""
+"""Lectura de bronze compartida por los casos de uso: reconstruye artefactos y enruta cada entidad normalizada a su dataset."""
 
 from __future__ import annotations
 
 from collections.abc import Iterator
 from typing import Any
 
-from hazardcommons_core.application.rows import physical_event_row
+from hazardcommons_core.application.rows import physical_event_row, series_observation_row
+from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS, SERIES_OBSERVATIONS
 from hazardcommons_core.domain.events import PhysicalEvent
 from hazardcommons_core.domain.records import ArtifactRef, SourceArtifact
+from hazardcommons_core.domain.series import SeriesObservation
 from hazardcommons_core.ports.connector import RunContext, SourceConnector
 from hazardcommons_core.ports.storage import ArtifactStore
+
+ROW_KEY_BY_DATASET = {PHYSICAL_EVENTS: "source_record_id", SERIES_OBSERVATIONS: "observation_id"}
 
 
 def readable_artifacts(store: ArtifactStore, source_id: str) -> list[ArtifactRef]:
@@ -27,8 +31,17 @@ def load_artifact(store: ArtifactStore, ref: ArtifactRef) -> SourceArtifact:
     )
 
 
-def event_rows(connector: SourceConnector, artifact: SourceArtifact, run: RunContext) -> Iterator[dict[str, Any]]:
+def dataset_rows(
+    connector: SourceConnector, artifact: SourceArtifact, run: RunContext
+) -> Iterator[tuple[str, dict[str, Any]]]:
     for record in connector.parse(artifact, run):
         for entity in connector.normalize(record):
-            if isinstance(entity, PhysicalEvent):
-                yield physical_event_row(entity, record.provenance)
+            match entity:
+                case PhysicalEvent():
+                    yield PHYSICAL_EVENTS, physical_event_row(entity, record.provenance)
+                case SeriesObservation():
+                    yield SERIES_OBSERVATIONS, series_observation_row(entity, record.provenance)
+
+
+def event_rows(connector: SourceConnector, artifact: SourceArtifact, run: RunContext) -> Iterator[dict[str, Any]]:
+    yield from (row for dataset_id, row in dataset_rows(connector, artifact, run) if dataset_id == PHYSICAL_EVENTS)

@@ -12,6 +12,7 @@ from hazardcommons_core.domain.relationships import (
     ReviewStatus,
 )
 from hazardcommons_core.domain.releases import DatasetEntry, ReleaseManifest, Transformation
+from hazardcommons_core.domain.series import NormalizedEntity, SeriesObservation
 from hazardcommons_core.domain.sources import (
     INGESTIBLE_STATUSES,
     AccessMethod,
@@ -33,11 +34,13 @@ __all__ = [
     "ImpactRecord",
     "MatchDecision",
     "Measured",
+    "NormalizedEntity",
     "Permission",
     "PhysicalEvent",
     "Provenance",
     "ReleaseManifest",
     "ReviewStatus",
+    "SeriesObservation",
     "Source",
     "SourceArtifact",
     "SourceRecord",

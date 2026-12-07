@@ -11,6 +11,7 @@ from hazardcommons_core.domain.contracts import SCHEMA_VERSION
 from hazardcommons_core.domain.events import IdentityStatus, PhysicalEvent
 from hazardcommons_core.domain.provenance import Provenance
 from hazardcommons_core.domain.releases import Transformation
+from hazardcommons_core.domain.series import SeriesObservation
 from hazardcommons_core.domain.values import Measured, ValueStatus, sha256_hex
 from hazardcommons_core.ports.matching import MatchCandidate
 
@@ -47,6 +48,31 @@ def physical_event_row(event: PhysicalEvent, provenance: Provenance) -> dict[str
         "source_record_id": provenance.source_record_id,
         "source_record_url": provenance.source_record_url,
         "source_published_at": provenance.source_published_at,
+        "retrieved_at": provenance.retrieved_at,
+        "source_file_sha256": provenance.source_file_sha256,
+        "pipeline_version": provenance.pipeline_version,
+        "schema_version": SCHEMA_VERSION,
+    }
+
+
+def series_observation_row(observation: SeriesObservation, provenance: Provenance) -> dict[str, Any]:
+    measurement = observation.measurement
+    return {
+        "observation_id": observation.observation_id,
+        "series_id": observation.series_id,
+        "variable": observation.variable,
+        "period_start": observation.period_start,
+        "period_end": observation.period_end,
+        "value": _as_float(measurement.value),
+        "value_status": str(measurement.status),
+        "unit": measurement.unit,
+        "location_id": observation.location_id,
+        "latitude": _as_float(observation.latitude),
+        "longitude": _as_float(observation.longitude),
+        "attributes": to_json(observation.attributes),
+        "source_id": provenance.source_id,
+        "source_record_id": provenance.source_record_id,
+        "source_record_url": provenance.source_record_url,
         "retrieved_at": provenance.retrieved_at,
         "source_file_sha256": provenance.source_file_sha256,
         "pipeline_version": provenance.pipeline_version,

@@ -1,7 +1,7 @@
 """Caso de uso: citas de una release y de cada fuente usada, en texto y BibTeX.
 
 Solo se usan metadatos verificados del registro de fuentes. Lo que falta se declara como pendiente,
-nunca se completa con suposiciones. La fecha de consulta es la última recuperación real de cada fuente en la release.
+nunca se completa con suposiciones. La fecha de consulta es la última recuperación real de cada fuente en la release (eventos y series).
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS
+from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS, SERIES_OBSERVATIONS
 from hazardcommons_core.domain.releases import ReleaseManifest
 from hazardcommons_core.domain.sources import Source
 from hazardcommons_core.kernel.registry import Registry
@@ -104,8 +104,15 @@ class CiteRelease:
         if manifest is None:
             raise ReleaseNotFoundError("Aún no hay releases publicadas. Ejecuta `build`.")
 
-        events_table = publisher.release_tables(manifest.release)[PHYSICAL_EVENTS]
-        last_retrieval = _last_retrieval_by_source(self._registry.resolve(TableStore).read(events_table))
+        release_tables = publisher.release_tables(manifest.release)
+        table_store = self._registry.resolve(TableStore)
+        sourced_rows = (
+            row
+            for dataset_id in (PHYSICAL_EVENTS, SERIES_OBSERVATIONS)
+            if dataset_id in release_tables
+            for row in table_store.read(release_tables[dataset_id])
+        )
+        last_retrieval = _last_retrieval_by_source(sourced_rows)
         catalog = self._registry.resolve(SourceCatalog)
         return [
             release_citation(manifest),

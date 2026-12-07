@@ -1,11 +1,15 @@
-"""Caso de uso bronze -> silver: parsea, normaliza y valida; conserva la última versión de cada registro y registra la transformación."""
+"""Caso de uso bronze -> silver: parsea, normaliza, enruta cada entidad a su dataset y valida antes de escribir.
+
+Conserva la última versión de cada registro (eventos) o de cada periodo (series) y registra la transformación.
+"""
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
 
-from hazardcommons_core.application.artifacts import event_rows, load_artifact, readable_artifacts
+from hazardcommons_core.application.artifacts import ROW_KEY_BY_DATASET, dataset_rows, load_artifact, readable_artifacts
 from hazardcommons_core.application.lineage import LineageRecorder, silver_path, summarize
 from hazardcommons_core.domain.contracts import PHYSICAL_EVENTS
 from hazardcommons_core.kernel.registry import Registry
@@ -31,9 +35,12 @@ class ValidationFailedError(ValueError):
 class ProcessResult:
     source_id: str
     artifacts_read: int
-    table: TableRef
-    report: ValidationReport
+    tables: dict[str, TableRef]
     transformation_id: str
+
+    @property
+    def rows_written(self) -> int:
+        return sum(table.row_count for table in self.tables.values())
 
 
 class ProcessSource:
@@ -53,18 +60,29 @@ class ProcessSource:
         lineage = LineageRecorder(self._registry, self._run)
         pending = lineage.start("process_source", {"source_id": source_id}, [ref.sha256 for ref in artifacts])
 
-        latest_row_by_record_id: dict[str, dict[str, Any]] = {}
+        latest_rows: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
         for ref in artifacts:
-            for row in event_rows(connector, load_artifact(store, ref), self._run):
-                latest_row_by_record_id[row["source_record_id"]] = row
+            for dataset_id, row in dataset_rows(connector, load_artifact(store, ref), self._run):
+                latest_rows[dataset_id][row[ROW_KEY_BY_DATASET[dataset_id]]] = row
 
-        rows = list(latest_row_by_record_id.values())
-        report = self._registry.resolve(Validator).validate(PHYSICAL_EVENTS, rows)
-        if not report.passed:
-            raise ValidationFailedError(report)
+        validator = self._registry.resolve(Validator)
+        reports = {
+            dataset_id: validator.validate(dataset_id, list(rows.values())) for dataset_id, rows in latest_rows.items()
+        }
+        for report in reports.values():
+            if not report.passed:
+                raise ValidationFailedError(report)
 
-        table = self._registry.resolve(TableStore).write(
-            SILVER_PHYSICAL_EVENTS, rows, partition={"source_id": source_id}
+        table_store = self._registry.resolve(TableStore)
+        tables = {
+            dataset_id: table_store.write(
+                silver_path(dataset_id), list(rows.values()), partition={"source_id": source_id}
+            )
+            for dataset_id, rows in latest_rows.items()
+        }
+        lineage.finish(
+            pending,
+            [table.sha256 for table in tables.values()],
+            "; ".join(f"{dataset_id}: {summarize(report)}" for dataset_id, report in reports.items()) or "sin filas",
         )
-        lineage.finish(pending, [table.sha256], summarize(report))
-        return ProcessResult(source_id, len(artifacts), table, report, pending.transformation_id)
+        return ProcessResult(source_id, len(artifacts), tables, pending.transformation_id)
