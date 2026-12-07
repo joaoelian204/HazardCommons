@@ -36,7 +36,25 @@ from tests.conftest import FIXED_NOW, FIXTURES, TEST_RUN, FixedClock, make_sourc
 
 TEXT_BY_DOCUMENT = {
     "Informe-No-01-Canton-San-Vicente.pdf": [
-        "Fallecidos: 3*   Personas afectadas (estimaciones): 9.302*\n* Cifras preliminares."
+        """Fallecidos: 3*   Personas afectadas (estimaciones): 9.302*
+* Cifras preliminares.
+Detalle de afectaciones por cantón
+Nro. Cantón
+Nro. de Eventos
+Personas Impactadas
+Personas Afectadas
+Personas Damnificadas
+Familias Afectadas
+Familias Damnificadas
+Viviendas Afectadas
+Viviendas Destruidas
+Bienes Públicos Afectados
+Bienes Públicos Destruidos
+UE Afectadas con daño estructural
+UE Afectación Funcional
+Ha. Cultivos Afectados
+Km Vías Afectadas
+1 SAN VICENTE 1 10 4 6 2 1 3 0 0 0 0 0 0 0"""
     ],
     "Sitrep-Nacional-No-129.pdf": ["Personas Fallecidas: 46\nViviendas Afectadas: 51.064"],
 }
@@ -104,6 +122,9 @@ def test_figures_are_extracted_once_per_document_with_report_context(kernel: Ker
     result = _extract(kernel)
     figures = _figures(kernel)
 
+    tables = kernel.registry.resolve(TableStore)
+    rows = [row for part in tables.list("silver/reported-figures") for row in tables.read(part)]
+    assert len({row["figure_id"] for row in rows}) == len(rows)
     san_vicente = figures[("San Vicente-Manabi", "personas_afectadas")]
     assert (san_vicente["value"], san_vicente["value_status"], san_vicente["province"]) == (
         9302.0,
@@ -111,8 +132,14 @@ def test_figures_are_extracted_once_per_document_with_report_context(kernel: Ker
         "Manabí",
     )
     assert san_vicente["source_note"] == "Cifras preliminares."
+    canton_impact = figures[("SAN VICENTE", "personas_impactadas")]
+    assert (canton_impact["value"], canton_impact["territorial_scope"], canton_impact["province"]) == (
+        10.0,
+        "local",
+        "Manabí",
+    )
     assert figures[("Nacional", "viviendas_afectadas")]["value"] == 51064.0
-    assert result.figures_written == 4
+    assert result.figures_written == 18
     assert len(result.failures) == 3, "los PDF sin texto se informan y no detienen la extracción"
 
     an_hour_later = FixedClock(FIXED_NOW + timedelta(hours=1))
@@ -123,7 +150,7 @@ def test_figures_are_extracted_once_per_document_with_report_context(kernel: Ker
 
 def test_selection_filters_by_province(kernel: Kernel) -> None:
     _extract(kernel, province="manabi")
-    assert {territory for territory, _ in _figures(kernel)} == {"San Vicente-Manabi"}
+    assert {territory for territory, _ in _figures(kernel)} == {"San Vicente-Manabi", "SAN VICENTE"}
 
 
 def test_human_review_of_figures_is_recorded_and_published(kernel: Kernel) -> None:
@@ -137,5 +164,5 @@ def test_human_review_of_figures_is_recorded_and_published(kernel: Kernel) -> No
 
     manifest = BuildRelease(kernel.registry, TEST_RUN).run("cifras")
     published = {entry.dataset_id: entry.row_count for entry in manifest.datasets}
-    assert (published["reported-figures"], published["figure-reviews"]) == (4, 1)
+    assert (published["reported-figures"], published["figure-reviews"]) == (18, 1)
     assert json.loads(json.dumps(published))["situation-reports"] == 6

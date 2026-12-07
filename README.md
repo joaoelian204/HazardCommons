@@ -28,7 +28,7 @@ datos generados.
 |---|---|
 | Sismos | USGS y EMSC; emparejamiento espacio-temporal con candidatos sujetos a revisión humana |
 | Informes e impactos | Índice de informes de situación de la SNGR y extracción trazable de cifras desde PDF |
-| Clima e hidrología | Índice ONI de NOAA CPC; precipitación y caudal modelados de Open-Meteo/GloFAS |
+| Clima e hidrología | ONI del pipeline y RONI del tablero (NOAA CPC); precipitación y caudal modelados de Open-Meteo/GloFAS |
 | Territorio | Unidades cantonales del Ministerio de Gobierno del Ecuador |
 | Desastres | Eventos de gran escala de GDACS |
 | Investigación | Tablas Parquet, consultas SQL locales con DuckDB, comparación de releases y citas reproducibles |
@@ -37,6 +37,16 @@ Las observaciones modeladas se identifican como tales. Las cifras extraídas de 
 pendientes de revisión humana; no se convierten automáticamente en observaciones canónicas. Revisa
 [limitaciones conocidas](docs/limitaciones.md) y el [registro de fuentes](docs/fuentes/registro.md) antes de interpretar
 los resultados.
+
+## Tablero climático de Ecuador — 2026
+
+<!-- climate-dashboard:start -->
+**Primera actualización pendiente.** El flujo semanal/manual consulta las fuentes y propone los resultados mediante un
+PR borrador; no modifica `main` automáticamente. No se muestran cifras hasta completar la consulta nacional y validar
+su cobertura.
+<!-- climate-dashboard:end -->
+
+Método, fuentes y límites: [informe de investigación](reports/Datos del Niño Ecuador 2026.md).
 
 ## Inicio rápido
 

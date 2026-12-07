@@ -21,6 +21,8 @@ class ParsedFigure:
     page_number: int
     evidence: str
     source_note: str | None = None
+    territory: str | None = None
+    territorial_scope: str | None = None
 
 
 @runtime_checkable
@@ -33,5 +35,5 @@ class DocumentTextExtractor(Protocol):
 @runtime_checkable
 class ReportFigureParser(Protocol):
     def parse(self, pages: list[str]) -> list[ParsedFigure]:
-        """Cifras del resumen del documento; lo que no reconoce no se devuelve, nunca se adivina."""
+        """Cifras explícitamente reconocidas en el documento; lo ambiguo no se devuelve ni se adivina."""
         ...

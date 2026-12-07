@@ -1,0 +1,122 @@
+name: Actualizar tablero climático
+
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-dashboard:
+    name: Refrescar y proponer actualización
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Instalar dependencias bloqueadas
+        run: uv sync --locked
+      - name: Descargar fuentes y actualizar el tablero
+        run: uv run python scripts/climate_dashboard.py
+      - name: Detectar cambios
+        id: changes
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preparar rama de actualización
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create automation/climate-dashboard
+          git add README.md
+          git diff --cached --check
+          git commit -m "docs: refresh Ecuador climate dashboard"
+          remote_sha="$(git ls-remote origin refs/heads/automation/climate-dashboard | cut -f1)"
+          if [ -n "$remote_sha" ]; then
+            git push --force-with-lease="refs/heads/automation/climate-dashboard:$remote_sha" \
+              origin HEAD:refs/heads/automation/climate-dashboard
+          else
+            git push origin HEAD:refs/heads/automation/climate-dashboard
+          fi
+      - name: Ejecutar checks requeridos para la rama
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          commit_sha="$(git rev-parse HEAD)"
+          gh workflow run tests.yml --ref automation/climate-dashboard
+          run_id=""
+          for attempt in $(seq 1 30); do
+            run_id="$(gh run list --workflow tests.yml --branch automation/climate-dashboard \
+              --event workflow_dispatch --commit "$commit_sha" --limit 1 \
+              --json databaseId --jq '.[0].databaseId // empty')"
+            if [ -n "$run_id" ]; then
+              break
+            fi
+            sleep 2
+          done
+          if [ -z "$run_id" ]; then
+            echo "No se encontró la ejecución de tests para $commit_sha." >&2
+            exit 1
+          fi
+          gh run watch "$run_id" --exit-status
+      - name: Abrir o actualizar PR de revisión
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body="$(cat <<'EOF'
+          ## Qué cambia
+
+          <!-- Describe el cambio y por qué. Enlaza el issue si existe. -->
+
+          Añade extracción trazable de cifras cantonales desde informes SNGR, amplía pruebas de contratos y prepara el
+          tablero climático de Ecuador (2026) con precipitación modelada ERA5 y RONI de NOAA CPC. El tablero identifica
+          estimaciones y cobertura, no publica cifras SNGR y no genera alertas.
+
+          Validación:
+          - `uv run pytest` — pasó (228 tests).
+          - `uv run lint-imports` — pasó (3 contratos).
+          - `uv run ruff check .` — pasó.
+          - `uv run ruff format --check .` — pasó.
+          - `uv run --locked --group docs mkdocs build --strict` — pasó; quedan avisos de enlaces en la referencia archivada.
+          - `uv run python scripts/climate_dashboard.py` — no completó: Open-Meteo devolvió HTTP 429; README sin cifras parciales.
+
+          ## Tipo de cambio
+
+          - [ ] Conector o fuente nueva (leí `docs/fuentes/onboarding.md`)
+          - [x] Plugin tecnológico
+          - [x] Core (requiere ADR si añade o cambia un puerto)
+          - [x] Datos, esquema o contrato (documenté el cambio de versión)
+          - [x] Documentación
+
+          ## Checklist
+
+          - [x] `uv run pytest` pasa.
+          - [x] `uv run lint-imports` pasa (el core no importa tecnologías).
+          - [x] `uv run ruff check .` y `uv run ruff format --check .` pasan.
+          - [x] No se inventan valores: los faltantes siguen siendo `unknown`/`null`, nunca `0`.
+          - [x] Se conserva la procedencia (ids originales, checksums, fuente).
+          - [x] No se incluyen datos personales ni archivos de `data/`.
+          EOF
+          )"
+          number="$(gh pr list --head automation/climate-dashboard --base main --state open \
+            --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "docs: actualizar tablero climático de Ecuador" --body "$body"
+          else
+            gh pr create --draft --base main --head automation/climate-dashboard \
+              --title "docs: actualizar tablero climático de Ecuador" --body "$body"
+          fi

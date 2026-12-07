@@ -87,15 +87,20 @@ known_limitations = ["Requiere cuenta/API; licencia por dataset."]
 [[sources]]
 source_id = "open-meteo-precipitation"
 institution_name = "Open-Meteo"
-dataset_name = "Historical Weather API: precipitación diaria (reanálisis/modelo)"
+dataset_name = "Historical Weather API: precipitación diaria ERA5 (reanálisis/modelo)"
 official_landing_url = "https://open-meteo.com/en/docs/historical-weather-api"
 access_method = "api"
-status = "under_review"
+status = "active"
 access_url = "https://archive-api.open-meteo.com/v1/archive"
 format = "json"
+license_id = "CC-BY-4.0"
+terms_url = "https://open-meteo.com/en/terms"
+attribution_text = "Weather data by Open-Meteo.com; ERA5 data by Copernicus Climate Change Service."
 raw_retention = "allowed"
+redistribution = "allowed"
 known_limitations = [
-    "Es un proveedor de acceso: documentar por separado el modelo/reanálisis subyacente y sus términos.",
+    "Uso de la API gratuita solo no comercial y sujeto a sus límites de solicitudes.",
+    "El tablero fija ERA5; precipitation_sum no está disponible en el producto ERA5-Land de esta API.",
     "Valores de modelo en celda de grilla, no lluvia medida en estación (value_status = estimated_by_source).",
     "Los días más recientes pueden no estar disponibles todavía: quedan unknown.",
 ]

@@ -1,7 +1,9 @@
 """Conectores de clima e hidrología (NOAA ONI, Open-Meteo, GDACS) con fixtures sintéticos, sin red."""
 
-from datetime import UTC, date, datetime, timedelta
+import json
+from datetime import UTC, date, datetime
 from decimal import Decimal
+from urllib.parse import urlencode
 
 import pytest
 
@@ -9,8 +11,8 @@ from hazardcommons_connector_gdacs import GdacsEventsConnector
 from hazardcommons_connector_noaa_cpc import NoaaOniConnector, season_period
 from hazardcommons_connector_open_meteo import Location, OpenMeteoDailyConnector
 from hazardcommons_core.domain import PhysicalEvent, SeriesObservation, SourceArtifact, ValueStatus
-from hazardcommons_core.ports import FetchRequest, SourceSchemaError
-from tests.conftest import FIXTURES, TEST_RUN, FakeHttp, FixedClock, make_source
+from hazardcommons_core.ports import FetchRequest, HttpResponse, SourceSchemaError
+from tests.conftest import FIXTURES, TEST_RUN, FixedClock, make_source
 
 GUAYAQUIL = Location("guayaquil", "Guayaquil", "-2.1894", "-79.8891")
 GUAYAQUIL_URL = "https://archive.test/v1/archive?latitude=-2.1894&longitude=-79.8891&daily=precipitation_sum"
@@ -22,6 +24,30 @@ def _artifact(source_id: str, content: bytes, url: str = "https://example.test")
 
 def _entities(connector, artifact: SourceArtifact) -> list:  # type: ignore[no-untyped-def]
     return [entity for record in connector.parse(artifact, TEST_RUN) for entity in connector.normalize(record)]
+
+
+class OpenMeteoBatchHttp:
+    def __init__(self) -> None:
+        self.calls: list[dict[str, str]] = []
+
+    def get(self, url: str, *, params: dict[str, str], headers: object = None) -> HttpResponse:
+        self.calls.append(params)
+        coordinates = zip(params["latitude"].split(","), params["longitude"].split(","), strict=True)
+        document = [
+            {
+                "latitude": float(latitude),
+                "longitude": float(longitude),
+                "daily_units": {"precipitation_sum": "mm"},
+                "daily": {"time": [params["start_date"]], "precipitation_sum": [0]},
+            }
+            for latitude, longitude in coordinates
+        ]
+        return HttpResponse(
+            url=f"{url}?{urlencode(params)}",
+            status=200,
+            content=json.dumps(document).encode(),
+            media_type="application/json",
+        )
 
 
 @pytest.mark.parametrize(
@@ -67,15 +93,28 @@ def test_open_meteo_values_are_model_estimates_and_missing_days_stay_unknown() -
     assert missing.measurement.status is ValueStatus.UNKNOWN
 
 
-def test_open_meteo_requests_one_query_per_location() -> None:
-    quito = Location("quito", "Quito", "-0.2299", "-78.5249")
-    connector = OpenMeteoDailyConnector(
-        make_source(source_id="open-meteo-precipitation"), "precipitation_sum", [GUAYAQUIL, quito]
+def test_open_meteo_batches_locations_and_parses_returned_grid_cells() -> None:
+    locations = tuple(
+        Location(f"canton-{index:04}", f"Cantón {index}", str(index / 10), str(index / 100)) for index in range(51)
     )
-    end = FixedClock().now()
-    artifacts = list(connector.fetch(FetchRequest(start=end - timedelta(days=2), end=end), FakeHttp(), FixedClock()))
-    assert [artifact.request_params["latitude"] for artifact in artifacts] == ["-2.1894", "-0.2299"]
-    assert artifacts[0].request_params["start_date"] == "2025-12-30"
+    connector = OpenMeteoDailyConnector(
+        make_source(source_id="open-meteo-precipitation"), "precipitation_sum", locations
+    )
+    start = datetime(2026, 1, 1, tzinfo=UTC)
+    http = OpenMeteoBatchHttp()
+    artifacts = list(
+        connector.fetch(FetchRequest(start=start, end=start, params={"models": "era5"}), http, FixedClock())
+    )
+    records = [record for artifact in artifacts for record in connector.parse(artifact, TEST_RUN)]
+
+    assert len(http.calls) == 2
+    assert len(artifacts) == 2
+    assert len(records) == 51
+    assert http.calls[0]["latitude"].count(",") == 49
+    assert http.calls[0]["start_date"] == "2026-01-01"
+    assert records[0].payload["location_id"] == "canton-0000"
+    assert records[0].payload["grid_latitude"] == 0
+    assert records[-1].payload["location_id"] == "canton-0050"
 
 
 def test_open_meteo_rejects_unknown_location() -> None:
