@@ -1,17 +1,37 @@
-"""Tablas Parquet con Polars: escritura atómica (temporal + rename), particiones Hive `clave=valor` y checksum del archivo final."""
+"""Tablas Parquet con Polars: escritura atómica (temporal + rename), particiones Hive `clave=valor` y checksum del archivo final.
+
+Si el dataset tiene contrato en el core, se escribe con sus tipos exactos: una columna vacía conserva su tipo y todas
+las particiones son compatibles entre sí.
+"""
 
 from __future__ import annotations
 
 import hashlib
 from collections.abc import Iterable, Iterator, Mapping
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import polars as pl
 
+from hazardcommons_core.domain.contracts import DATASET_CONTRACTS, LogicalType
 from hazardcommons_core.ports import TableRef
 
 PART_FILE_NAME = "part-000.parquet"
+POLARS_TYPE_BY_LOGICAL_TYPE: dict[LogicalType, pl.DataType] = {
+    LogicalType.STRING: pl.String(),
+    LogicalType.JSON: pl.String(),
+    LogicalType.FLOAT: pl.Float64(),
+    LogicalType.INTEGER: pl.Int64(),
+    LogicalType.DATE: pl.Date(),
+    LogicalType.TIMESTAMP_UTC: pl.Datetime("us", "UTC"),
+}
+
+
+def contract_schema(dataset_id: str) -> dict[str, pl.DataType] | None:
+    contract = DATASET_CONTRACTS.get(PurePosixPath(dataset_id).name)
+    if contract is None:
+        return None
+    return {column.name: POLARS_TYPE_BY_LOGICAL_TYPE[column.logical_type] for column in contract}
 
 
 def _file_sha256(path: Path) -> str:
@@ -44,7 +64,7 @@ class PolarsParquetTableStore:
         target = self._root / location
         target.parent.mkdir(parents=True, exist_ok=True)
 
-        frame = pl.DataFrame(list(rows), infer_schema_length=None)
+        frame = pl.DataFrame(list(rows), schema=contract_schema(dataset_id), infer_schema_length=None)
         temporary = target.with_name(f".{target.name}.tmp")
         frame.write_parquet(temporary, compression=self._compression)
         temporary.replace(target)

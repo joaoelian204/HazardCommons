@@ -6,6 +6,7 @@ from hazardcommons_core.application.rows import physical_event_row
 from hazardcommons_core.domain import Measured, PhysicalEvent, Provenance, ValueStatus
 from hazardcommons_query_duckdb import DuckDBQueryEngine
 from hazardcommons_tables_polars import PolarsParquetTableStore
+from hazardcommons_tables_polars.adapter import contract_schema
 from hazardcommons_validation_pandera import PanderaValidator
 
 EVENT_TIME = datetime(2026, 1, 1, tzinfo=UTC)
@@ -65,3 +66,18 @@ def test_duckdb_reports_timestamps_in_utc_regardless_of_machine(tmp_path: Path) 
     )
     (row,) = engine.query("SELECT event_start_utc FROM events")
     assert row["event_start_utc"].utcoffset().total_seconds() == 0
+
+
+def test_contract_types_keep_empty_columns_compatible_across_partitions(tmp_path: Path) -> None:
+    store = PolarsParquetTableStore(root=tmp_path, compression="zstd")
+    without_country = _row("a")
+    with_country = {**_row("b"), "country_iso3": "ECU"}
+    store.write("silver/physical-events", [without_country], partition={"source_id": "s1"})
+    store.write("silver/physical-events", [with_country], partition={"source_id": "s2"})
+    engine = DuckDBQueryEngine(
+        database=":memory:", read_only=True, views={"events": f"{tmp_path}/silver/physical-events/**/*.parquet"}
+    )
+    assert engine.query("SELECT count(*) AS total, count(country_iso3) AS with_country FROM events") == [
+        {"total": 2, "with_country": 1}
+    ]
+    assert contract_schema("gold/.staging/r1/physical-events") is not None
