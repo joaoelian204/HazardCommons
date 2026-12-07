@@ -1,10 +1,10 @@
-# Hasta dónde llegué (2026-12-07, fases 1-3 + multiamenaza)
+# Hasta dónde llegué (2026-12-07, fases 1-3 + multiamenaza + cobertura nacional de Ecuador)
 
 ## Estado verificado
 
 | Verificación | Resultado |
 |---|---|
-| `uv run pytest` | 154 tests pasan, sin red |
+| `uv run pytest` | 178 tests pasan, sin red |
 | `uv run lint-imports` | 3/3 contratos (core agnóstico, plugins independientes, capas del core) |
 | `uv run ruff check .` / `ruff format` | Limpio |
 | `docker compose run --rm demo` | Fase 1: USGS → bronze → silver → gold → DuckDB |
@@ -83,7 +83,26 @@ Corrección: `tables-polars` escribe con los tipos del contrato (las columnas va
 - Lluvia oct+nov (modelo): **Manta 548 mm** frente a 5–35 mm en 2016–2025; **San Vicente 573 mm** frente a 7–80 mm.
 - Ni las fuentes globales ni GDACS registran **inundaciones locales**: el impacto solo lo publica la SNGR.
 
-### Fuente oficial encontrada: API REST de la SNGR (siguiente fase)
+## Cobertura nacional de Ecuador con fuentes dinámicas (esta sesión)
+
+| Fuente | Cobertura | Actualización | Plugin |
+|---|---|---|---|
+| **SNGR**: informes de situación (API REST oficial) | 24/24 provincias, informes cantonales | Varias veces al día | `connector-sngr` |
+| **Open-Meteo**: lluvia y caudal | **222/222 cantones** + 12 ciudades | Diaria | `connector-open-meteo` + `locations_file` |
+| **Ministerio de Gobierno**: cartografía cantonal (CC-BY, DPA 2024) | 222 cantones + 2 unidades especiales | Referencia (cambia rara vez) | `connector-ec-dpa` |
+
+- `connector-sngr`: indexa 1,550 documentos oficiales desde agosto. Normaliza el territorio a las 24 provincias y su alcance
+  (nacional/provincial/local) y **marca** las inconsistencias de la fuente (66 PDF compartidos, 22 números y 36 territorios
+  que no coinciden). Encuentra los dos informes de **San Vicente** del 5 y 6 de diciembre.
+- `connector-ec-dpa`: shapefile oficial leído con la stdlib, UTM 17S → WGS84 (Snyder) y punto garantizado dentro del
+  polígono. El área total calculada (257,216 km²) coincide con la de Ecuador en menos del 1 %.
+- `hazardcommons locations export` genera `config/locations/ec-cantones.json`.
+- Consultas nuevas: `11_lluvia_por_canton.sql` y `12_provincias_lluvia_e_informes.sql`.
+- Evaluadas y descartadas por ahora: **IG-EPN** (responde 403 a peticiones automatizadas; sus soluciones llegan vía EMSC),
+  **INAMHI** (sin API; en datos abiertos solo hay series mensuales hasta 2021), y el portal **datosabiertos.gob.ec**
+  (CKAN funciona, pero sus datasets de riesgo son estáticos).
+
+### Fuente oficial encontrada: API REST de la SNGR
 
 `https://www.gestionderiesgos.gob.ec/wp-json/wp/v2/posts?search=...` responde JSON. El SITREP del 05-12-2026
 ("Eventos por Lluvias con incidencia del Evento El Niño desde el 29 de agosto") enlaza **577 PDF**, entre ellos
@@ -98,9 +117,12 @@ un enlace "Santo Domingo No. 14" abre un PDF de Manabí.
 
 ## Pendiente (en orden recomendado)
 
-1. **`connector-sngr`**: indexar los SITREP vía la API REST (título, territorio, periodo, URL del PDF, inconsistencias),
-   luego extraer cifras de impacto de los PDF como `ImpactRecord` (`reported`, con revisión humana).
-2. **INAMHI**: evaluar lluvia medida en estaciones (dato observado, no de modelo).
+> Rendimiento: una consulta por lugar en Open-Meteo (235 por variable); se puede agrupar en lotes, porque la API acepta varias coordenadas.
+
+
+1. **Cifras de impacto de la SNGR**: extraer afectados, viviendas y eventos por cantón de los PDF indexados como
+   `ImpactRecord` (`reported`, con revisión humana). El índice ya existe (`connector-sngr`).
+2. **Lluvia observada**: INAMHI no tiene API pública; pedir acceso o evaluar otras redes de estaciones.
 3. **Anomalía de lluvia derivada**: comparar cada mes con su climatología 1991–2020 (hoy se compara a mano con 2016–2025).
 4. **Legal**: confirmar términos, atribución y redistribución de USGS y EMSC y pasarlas a `active`. Hasta entonces no se publican releases fuera de tu máquina.
 5. **Calibrar umbrales** (`60 s / 100 km / 0.7`) con un sismólogo; hoy son exploratorios.

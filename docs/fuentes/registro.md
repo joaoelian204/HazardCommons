@@ -20,6 +20,17 @@ que estén disponibles ni que esté aprobada su redistribución.
 | Riesgos Ecuador | [SNGR](https://www.gestionderiesgos.gob.ec/) | `ec-sngr` | Informes de situación e impactos | Cada informe, estructura y reutilización |
 | Meteorología Ecuador | [INAMHI](https://www.inamhi.gob.ec/) | `ec-inamhi` | Datos meteorológicos e hidrológicos | Productos, acceso, metadatos |
 
+## Fuentes con conector (Ecuador piloto)
+
+| `source_id` | Institución | Qué aporta | Frecuencia |
+|---|---|---|---|
+| `sngr-situation-reports` | SNGR | Informes de situación por provincia y cantón | Varias veces al día |
+| `ec-mdg-cantons` | Ministerio de Gobierno | 222 cantones con código DPA | Referencia |
+| `open-meteo-precipitation` / `open-meteo-river-discharge` | Open-Meteo (modelos) | Lluvia y caudal por cantón | Diaria |
+| `noaa-cpc-oni` | NOAA CPC | Índice El Niño / La Niña | Mensual |
+| `gdacs-events` | GDACS | Desastres de gran escala | Continua |
+| `usgs-earthquakes` / `emsc-earthquakes` | USGS / EMSC (incluye IG-EPN) | Sismos | Continua |
+
 ## Vocabulario de estado (`SourceStatus`)
 
 | Estado | Significado |

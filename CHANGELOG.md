@@ -21,6 +21,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
   Ecuador (incluidos San Vicente, Manta, Chone y Pedernales), eventos GDACS, fases ENSO derivadas (`enso`) y el piloto
   `ecuador-multihazard.sh`, con consultas 06–10.
 
+- Cobertura nacional de Ecuador: índice de informes de situación de la SNGR (API REST oficial, 24 provincias, marcas de
+  inconsistencia), cartografía cantonal oficial (222 cantones, punto representativo derivado), `locations export` y
+  lluvia y caudal diarios por cantón. Consultas 11 y 12.
+
 ### Corregido
 - `tables-polars` escribe con los tipos del contrato: las columnas vacías ya no impiden consultar particiones juntas.
 
