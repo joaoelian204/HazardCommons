@@ -1,0 +1,58 @@
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from hazardcommons_core.application.rows import physical_event_row
+from hazardcommons_core.domain import Measured, PhysicalEvent, Provenance, ValueStatus
+from hazardcommons_query_duckdb import DuckDBQueryEngine
+from hazardcommons_tables_polars import PolarsParquetTableStore
+from hazardcommons_validation_pandera import PanderaValidator
+
+EVENT_TIME = datetime(2026, 1, 1, tzinfo=UTC)
+
+
+def _row(event_id: str = "e1", **overrides: Any) -> dict[str, Any]:
+    event = PhysicalEvent(
+        event_id=event_id,
+        hazard_taxonomy_code="geo.earthquake",
+        hazard_type="earthquake",
+        event_start_utc=EVENT_TIME,
+        primary_metric=Measured(None, ValueStatus.UNKNOWN),
+    )
+    provenance = Provenance("src", event_id, EVENT_TIME, "test", "0.1.0")
+    return {**physical_event_row(event, provenance), **overrides}
+
+
+def test_parquet_roundtrip_preserves_nulls_and_partition(tmp_path: Path) -> None:
+    store = PolarsParquetTableStore(root=tmp_path, compression="zstd")
+    ref = store.write("silver/physical-events", [_row()], partition={"source_id": "src"})
+    assert ref.row_count == 1
+    assert store.list("silver/physical-events")[0].partition == {"source_id": "src"}
+    (row,) = store.read(ref)
+    assert row["primary_metric_value"] is None
+    assert row["primary_metric_status"] == "unknown"
+
+
+def test_valid_rows_pass() -> None:
+    assert PanderaValidator(strict=True).validate("physical-events", [_row("a"), _row("b")]).passed
+
+
+def test_out_of_range_coordinates_and_duplicates_fail() -> None:
+    report = PanderaValidator(strict=True).validate("physical-events", [_row("a", latitude=95.0), _row("a")])
+    assert not report.passed
+    assert len(report.issues) >= 2
+
+
+def test_unknown_dataset_fails_without_contract() -> None:
+    assert not PanderaValidator(strict=True).validate("nope", [_row()]).passed
+
+
+def test_duckdb_exposes_only_existing_parquet_views(tmp_path: Path) -> None:
+    PolarsParquetTableStore(root=tmp_path, compression="zstd").write("gold/physical-events", [_row("a"), _row("b")])
+    engine = DuckDBQueryEngine(
+        database=":memory:",
+        read_only=True,
+        views={"events": f"{tmp_path}/gold/physical-events/*.parquet", "missing": f"{tmp_path}/none/*.parquet"},
+    )
+    assert engine.available_views() == ["events"]
+    assert engine.query("SELECT count(*) AS total FROM events") == [{"total": 2}]

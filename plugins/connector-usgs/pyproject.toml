@@ -1,0 +1,19 @@
+[project]
+name = "hazardcommons-connector-usgs"
+version = "0.1.0.dev0"
+description = "Plugin HazardCommons: conector del catálogo de sismos de USGS."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+# El conector usa los puertos HttpClient/Clock: no depende de httpx ni de nada más.
+dependencies = ["hazardcommons-core"]
+
+[project.entry-points."hazardcommons.plugins"]
+connector-usgs = "hazardcommons_connector_usgs:plugin"
+
+[tool.uv.sources]
+hazardcommons-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"

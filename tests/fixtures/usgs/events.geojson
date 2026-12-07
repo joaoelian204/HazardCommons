@@ -1,0 +1,19 @@
+{"type": "FeatureCollection",
+ "metadata": {"generated": 1767225600000, "count": 3, "title": "SYNTHETIC TEST FIXTURE"},
+ "features": [
+  {"type": "Feature", "id": "test0001",
+   "properties": {"mag": 4.6, "magType": "mb", "place": "Synthetic place A", "time": 1767225600000,
+                  "updated": 1767229200000, "url": "https://example.test/test0001", "status": "reviewed",
+                  "type": "earthquake", "net": "us", "code": "0001", "title": "Synthetic A", "tsunami": 0, "sig": 326},
+   "geometry": {"type": "Point", "coordinates": [-78.5, -0.2, 10.0]}},
+  {"type": "Feature", "id": "test0002",
+   "properties": {"mag": null, "magType": null, "place": "Synthetic place B", "time": 1767229200000,
+                  "updated": null, "url": "https://example.test/test0002", "status": "automatic",
+                  "type": "earthquake", "net": "us", "code": "0002", "title": "Synthetic B"},
+   "geometry": {"type": "Point", "coordinates": [-80.1, -2.1, 35.5]}},
+  {"type": "Feature", "id": "test0003",
+   "properties": {"mag": 1.2, "magType": "ml", "place": "Synthetic quarry", "time": 1767232800000,
+                  "updated": 1767232800000, "url": "https://example.test/test0003", "status": "reviewed",
+                  "type": "quarry blast", "net": "us", "code": "0003", "title": "Synthetic C"},
+   "geometry": {"type": "Point", "coordinates": [-79.0, -1.0, 0.0]}}
+ ]}
