@@ -1,0 +1,69 @@
+site_name: HazardCommons
+site_description: Infraestructura abierta para datos de amenazas naturales e impactos con procedencia verificable.
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.details
+
+nav:
+  - Inicio: index.md
+  - Viabilidad: viabilidad.md
+  - Visión:
+      - Principios: vision/principios.md
+      - Alcance: vision/alcance.md
+      - Roadmap: vision/roadmap.md
+  - Arquitectura:
+      - Visión general: arquitectura/vision-general.md
+      - Core: arquitectura/core.md
+      - Puertos: arquitectura/puertos.md
+      - Plugins (acoplar/desacoplar): arquitectura/plugins.md
+      - Almacenamiento: arquitectura/almacenamiento.md
+      - Stack tecnológico: arquitectura/stack.md
+      - Decisiones (ADR):
+          - arquitectura/decisiones/index.md
+          - 0001 Microkernel + hexagonal: arquitectura/decisiones/0001-microkernel-hexagonal.md
+          - 0002 Plugins por entry points: arquitectura/decisiones/0002-plugins-entry-points.md
+          - 0003 Configuración en TOML: arquitectura/decisiones/0003-configuracion-toml.md
+          - 0004 Local-first por lotes: arquitectura/decisiones/0004-local-first-batch.md
+          - 0005 Null no es cero: arquitectura/decisiones/0005-null-no-es-cero.md
+  - Datos:
+      - Política de integridad: datos/politica.md
+      - Procedencia: datos/procedencia.md
+      - Modelo canónico: datos/modelo-canonico.md
+      - Emparejamiento y relaciones: datos/matching.md
+      - Diccionario de datos: datos/diccionario.md
+  - Fuentes:
+      - Registro: fuentes/registro.md
+      - Onboarding: fuentes/onboarding.md
+  - Pipeline:
+      - Etapas: pipeline/etapas.md
+      - Calidad y pruebas: pipeline/calidad.md
+      - Publicación: pipeline/publicacion.md
+  - Investigación:
+      - Salvaguardas analíticas: investigacion/salvaguardas.md
+  - Operación:
+      - Desarrollo local: operacion/desarrollo-local.md
+      - Seguridad y privacidad: operacion/seguridad.md
+  - Comunidad:
+      - Licencias y atribución: comunidad/licencias.md
+      - Contribuir: comunidad/contribuir.md
+      - Gobernanza: comunidad/gobernanza.md
+  - Limitaciones conocidas: limitaciones.md
+  - Referencia:
+      - README original: referencia/readme-original.md
