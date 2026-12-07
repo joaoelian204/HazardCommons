@@ -1,4 +1,4 @@
-# CLI: `docker compose run --rm hazardcommons <comando>` · Fase 1: `run --rm demo` · Fase 2: `run --rm ecuador`.
+# CLI: `docker compose run --rm hazardcommons <comando>` · Fase 1: `run --rm demo` · Fase 2: `run --rm ecuador` · Fase 3: `run --rm research`.
 services:
   hazardcommons:
     build: .
@@ -28,3 +28,13 @@ services:
       - ./data:/app/data
       - ./scripts:/app/scripts:ro
     entrypoint: ["bash", "/app/scripts/ecuador-pilot.sh"]
+
+  research:
+    image: hazardcommons:dev
+    depends_on: [hazardcommons]
+    user: "1000:1000"
+    volumes:
+      - ./data:/app/data
+      - ./scripts:/app/scripts:ro
+      - ./research:/app/research:ro
+    entrypoint: ["bash", "/app/scripts/research.sh"]
