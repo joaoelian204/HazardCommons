@@ -10,8 +10,8 @@ from hazardcommons_core.ports.clock import Clock, SystemClock
 from hazardcommons_core.ports.connector import FetchRequest, RunContext, SourceConnector, SourceSchemaError
 from hazardcommons_core.ports.http import HttpClient, HttpResponse, HttpStatusError
 from hazardcommons_core.ports.matching import EventMatcher, MatchCandidate
-from hazardcommons_core.ports.publishing import Publisher, ReleaseExistsError, StagedRelease
-from hazardcommons_core.ports.query import QueryEngine
+from hazardcommons_core.ports.publishing import Publisher, ReleaseExistsError, ReleaseNotFoundError, StagedRelease
+from hazardcommons_core.ports.query import QueryEngine, QueryError
 from hazardcommons_core.ports.storage import ArtifactStore, TableRef, TableStore
 from hazardcommons_core.ports.validation import ValidationIssue, ValidationReport, Validator
 
@@ -26,7 +26,9 @@ __all__ = [
     "MatchCandidate",
     "Publisher",
     "QueryEngine",
+    "QueryError",
     "ReleaseExistsError",
+    "ReleaseNotFoundError",
     "RunContext",
     "SourceCatalog",
     "SourceConnector",

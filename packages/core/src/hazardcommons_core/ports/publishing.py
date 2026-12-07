@@ -1,4 +1,4 @@
-"""Publicación atómica: stage -> commit/abort. Un fallo nunca toca la última release válida."""
+"""Publicación atómica (stage -> commit/abort) y lectura de releases ya publicadas. Un fallo nunca toca la última release válida."""
 
 from __future__ import annotations
 
@@ -7,9 +7,14 @@ from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
 from hazardcommons_core.domain.releases import ReleaseManifest
+from hazardcommons_core.ports.storage import TableRef
 
 
 class ReleaseExistsError(FileExistsError):
+    pass
+
+
+class ReleaseNotFoundError(LookupError):
     pass
 
 
@@ -28,3 +33,9 @@ class Publisher(Protocol):
     def abort(self, staged: StagedRelease) -> None: ...
 
     def latest_manifest(self) -> ReleaseManifest | None: ...
+
+    def releases(self) -> list[str]: ...
+
+    def manifest(self, release: str) -> ReleaseManifest: ...
+
+    def release_tables(self, release: str) -> dict[str, TableRef]: ...

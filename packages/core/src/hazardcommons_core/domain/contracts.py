@@ -9,6 +9,8 @@ from enum import StrEnum
 PHYSICAL_EVENTS = "physical-events"
 MATCH_CANDIDATES = "event-match-candidates"
 TRANSFORMATIONS = "transformations"
+SOURCE_RECORD_CHANGES = "source-record-changes"
+MATCH_REVIEWS = "match-reviews"
 SCHEMA_VERSION = "0.1.0"
 
 
@@ -82,10 +84,34 @@ TRANSFORMATION_COLUMNS: tuple[ColumnSpec, ...] = (
     ColumnSpec("validation_summary", LogicalType.STRING, True, "Resumen de validación"),
 )
 
+SOURCE_RECORD_CHANGE_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("change_id", LogicalType.STRING, False, "Identificador determinista del cambio"),
+    ColumnSpec("source_id", LogicalType.STRING, False, "Fuente que publicó el cambio"),
+    ColumnSpec("source_record_id", LogicalType.STRING, False, "Registro original afectado"),
+    ColumnSpec("field", LogicalType.STRING, False, "Campo normalizado que cambió"),
+    ColumnSpec("value_before", LogicalType.JSON, True, "Valor en la recuperación anterior"),
+    ColumnSpec("value_after", LogicalType.JSON, True, "Valor en la recuperación nueva"),
+    ColumnSpec("retrieved_before", LogicalType.TIMESTAMP_UTC, False, "Recuperación donde se vio el valor anterior"),
+    ColumnSpec("retrieved_after", LogicalType.TIMESTAMP_UTC, False, "Recuperación donde se observó el cambio"),
+    ColumnSpec("attributed_to", LogicalType.STRING, False, "Siempre la fuente: HazardCommons no corrige datos"),
+    ColumnSpec("transformation_id", LogicalType.STRING, False, "Ejecución que detectó el cambio"),
+)
+
+MATCH_REVIEW_COLUMNS: tuple[ColumnSpec, ...] = (
+    ColumnSpec("review_id", LogicalType.STRING, False, "Identificador de la revisión"),
+    ColumnSpec("candidate_id", LogicalType.STRING, False, "Candidato revisado"),
+    ColumnSpec("decision", LogicalType.STRING, False, "confirmed o rejected"),
+    ColumnSpec("reviewer", LogicalType.STRING, False, "Persona que revisó"),
+    ColumnSpec("reason", LogicalType.STRING, False, "Evidencia o motivo de la decisión"),
+    ColumnSpec("reviewed_at", LogicalType.TIMESTAMP_UTC, False, "Momento de la revisión"),
+)
+
 DATASET_CONTRACTS: dict[str, tuple[ColumnSpec, ...]] = {
     PHYSICAL_EVENTS: PHYSICAL_EVENT_COLUMNS,
     MATCH_CANDIDATES: MATCH_CANDIDATE_COLUMNS,
     TRANSFORMATIONS: TRANSFORMATION_COLUMNS,
+    SOURCE_RECORD_CHANGES: SOURCE_RECORD_CHANGE_COLUMNS,
+    MATCH_REVIEWS: MATCH_REVIEW_COLUMNS,
 }
 
 

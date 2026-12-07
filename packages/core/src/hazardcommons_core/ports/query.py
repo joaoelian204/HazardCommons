@@ -1,9 +1,13 @@
-"""Consultas analíticas locales sobre datasets publicados."""
+"""Consultas analíticas locales sobre datasets publicados. Los adaptadores traducen sus errores a `QueryError`."""
 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from typing import Any, Protocol, runtime_checkable
+
+
+class QueryError(RuntimeError):
+    pass
 
 
 @runtime_checkable

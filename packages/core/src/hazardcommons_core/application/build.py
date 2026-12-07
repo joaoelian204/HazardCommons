@@ -1,6 +1,6 @@
 """Caso de uso silver -> gold: release inmutable con cada dataset disponible, manifiesto y diccionario generados de la salida real.
 
-`physical-events` es obligatorio; candidatos de emparejamiento y transformaciones se publican si existen.
+`physical-events` es obligatorio; candidatos, revisiones, cambios de la fuente y transformaciones se publican si existen.
 """
 
 from __future__ import annotations
@@ -12,8 +12,10 @@ from hazardcommons_core.application.lineage import LineageRecorder, silver_path
 from hazardcommons_core.application.process import NothingToProcessError, ValidationFailedError
 from hazardcommons_core.domain.contracts import (
     MATCH_CANDIDATES,
+    MATCH_REVIEWS,
     PHYSICAL_EVENTS,
     SCHEMA_VERSION,
+    SOURCE_RECORD_CHANGES,
     TRANSFORMATIONS,
     render_data_dictionary,
 )
@@ -25,7 +27,7 @@ from hazardcommons_core.ports.publishing import Publisher, StagedRelease
 from hazardcommons_core.ports.storage import TableRef, TableStore
 from hazardcommons_core.ports.validation import Validator
 
-PUBLISHABLE_DATASETS = (PHYSICAL_EVENTS, MATCH_CANDIDATES, TRANSFORMATIONS)
+PUBLISHABLE_DATASETS = (PHYSICAL_EVENTS, MATCH_CANDIDATES, MATCH_REVIEWS, SOURCE_RECORD_CHANGES, TRANSFORMATIONS)
 SOURCE_COLUMNS = ("source_id", "event_a_source_id", "event_b_source_id")
 LICENSE_NOTES = "Cada fuente conserva sus propios términos y atribución; ver sources.toml."
 
