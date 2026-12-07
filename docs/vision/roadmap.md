@@ -2,16 +2,27 @@
 
 Una fase se completa cuando cumple sus **criterios de salida**, no cuando se termina de escribir su código.
 
+## Estado actual
+
+El repositorio ya contiene un pipeline ejecutable, conectores para varias fuentes, cobertura territorial de Ecuador,
+consultas reproducibles y extracción trazable de cifras documentales. Eso describe el estado técnico del código; **no**
+significa que todas las fuentes estén aprobadas para redistribución ni que sus resultados tengan validación científica.
+Los términos de uso y la atribución siguen pendientes para algunas fuentes, que permanecen marcadas en el
+[registro de fuentes](https://github.com/joaoelian204/HazardCommons/blob/main/config/sources.toml).
+
+La prioridad es cerrar la evaluación de fuentes, documentar límites y producir un piloto reproducible antes de ampliar
+la interfaz o la cobertura geográfica.
+
 ## Fase 0 — Fundación
 
 - [x] Estructura del repositorio (workspace con core + plugins).
 - [x] Core agnóstico con contratos de arquitectura verificados (`lint-imports`).
 - [x] Formato del registro de fuentes (`config/sources.toml`) y vocabulario de estados.
 - [x] Documentación de arquitectura y alcance.
-- [ ] Añadir el texto completo de la licencia Apache-2.0 en `LICENSE`.
+- [x] Añadir el texto completo de la licencia Apache-2.0 en `LICENSE`.
 - [ ] Política de datos y de atribución revisada por el mantenedor.
 - [ ] Reglas de versionado de esquema.
-- [ ] Guía de contribución y plantillas de issues completas.
+- [x] Guía de contribución y plantillas de issues disponibles.
 
 **Salida:** un contribuidor entiende qué hace el proyecto, qué no hace y cómo se tratan los datos de origen.
 
@@ -25,14 +36,14 @@ Una fase se completa cuando cumple sus **criterios de salida**, no cuando se ter
 - [x] Esquema v0.1.0 de `physical_events`.
 - [x] Implementar `validation-pandera` y `tables-polars`.
 - [x] `ProcessSource`, `BuildRelease`, manifiesto y diccionario de datos.
-- [ ] Instrucciones de reproducibilidad.
+- [x] Instrucciones de reproducibilidad y ejecución local documentadas.
 
 **Salida:** otro desarrollador reproduce el dataset de muestra localmente y rastrea cada registro hasta la fuente.
 
 ## Fase 2 — Piloto Ecuador
 
-- [ ] Evaluar una fuente ecuatoriana y sus condiciones de acceso.
-- [ ] Datos administrativos de referencia con versión.
+- [x] Evaluar fuentes ecuatorianas y documentar su estado de acceso y limitaciones.
+- [x] Incorporar datos administrativos de referencia con versión identificada.
 - [x] Preservar los identificadores geográficos originales.
 - [ ] Documentar cambios de límites y códigos.
 - [x] Segundo conector, solo cuando el primero sea estable.
