@@ -1,0 +1,121 @@
+# Raíz del workspace. No es un paquete instalable: solo compone core + CLI + plugins.
+[project]
+name = "hazardcommons"
+version = "0.1.0.dev0"
+description = "Infraestructura abierta para descubrir, preservar y reutilizar datos autorizados de amenazas naturales e impactos."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "hazardcommons-core",
+    "hazardcommons-cli",
+    # --- Plugins acoplados por defecto. Quitar una línea + `uv sync` = desacoplar. ---
+    "hazardcommons-storage-filesystem",
+    "hazardcommons-connector-usgs",
+    "hazardcommons-http-httpx",
+    "hazardcommons-tables-polars",
+    "hazardcommons-query-duckdb",
+    "hazardcommons-validation-pandera",
+    "hazardcommons-connector-fdsn",
+    "hazardcommons-matching-spatiotemporal",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "import-linter>=2", "ruff>=0.8"]
+docs = ["mkdocs-material>=9"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = ["packages/*", "plugins/*"]
+
+[tool.uv.sources]
+hazardcommons-core = { workspace = true }
+hazardcommons-cli = { workspace = true }
+hazardcommons-storage-filesystem = { workspace = true }
+hazardcommons-connector-usgs = { workspace = true }
+hazardcommons-http-httpx = { workspace = true }
+hazardcommons-tables-polars = { workspace = true }
+hazardcommons-query-duckdb = { workspace = true }
+hazardcommons-validation-pandera = { workspace = true }
+hazardcommons-connector-fdsn = { workspace = true }
+hazardcommons-matching-spatiotemporal = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["live: llama a fuentes reales; opt-in con `-m live`"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PL", "PTH", "C4", "RET"]
+ignore = ["E501", "PLR2004", "PLR0913", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/cli/**" = ["PLR0917"]
+"plugins/query-duckdb/**" = ["PTH207"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["hazardcommons_*", "tests"]
+
+# --- Contratos de arquitectura: `uv run lint-imports` ---
+[tool.importlinter]
+root_packages = [
+    "hazardcommons_core",
+    "hazardcommons_cli",
+    "hazardcommons_storage_filesystem",
+    "hazardcommons_connector_usgs",
+    "hazardcommons_http_httpx",
+    "hazardcommons_tables_polars",
+    "hazardcommons_query_duckdb",
+    "hazardcommons_validation_pandera",
+    "hazardcommons_connector_fdsn",
+    "hazardcommons_matching_spatiotemporal",
+]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "El core no conoce ninguna tecnología, plugin ni CLI"
+type = "forbidden"
+source_modules = ["hazardcommons_core"]
+forbidden_modules = [
+    "hazardcommons_cli",
+    "hazardcommons_storage_filesystem",
+    "hazardcommons_connector_usgs",
+    "hazardcommons_http_httpx",
+    "hazardcommons_tables_polars",
+    "hazardcommons_query_duckdb",
+    "hazardcommons_validation_pandera",
+    "hazardcommons_connector_fdsn",
+    "hazardcommons_matching_spatiotemporal",
+    "httpx",
+    "polars",
+    "pyarrow",
+    "duckdb",
+    "pandera",
+    "typer",
+]
+
+[[tool.importlinter.contracts]]
+name = "Los plugins son independientes entre sí"
+type = "independence"
+modules = [
+    "hazardcommons_storage_filesystem",
+    "hazardcommons_connector_usgs",
+    "hazardcommons_http_httpx",
+    "hazardcommons_tables_polars",
+    "hazardcommons_query_duckdb",
+    "hazardcommons_validation_pandera",
+    "hazardcommons_connector_fdsn",
+    "hazardcommons_matching_spatiotemporal",
+]
+
+[[tool.importlinter.contracts]]
+name = "Capas internas del core"
+type = "layers"
+containers = ["hazardcommons_core"]
+layers = ["application", "kernel", "config", "ports", "domain"]

@@ -1,0 +1,120 @@
+# Registro de fuentes. Cada entrada es una CANDIDATA a evaluar, no un conector operativo.
+# Estados: candidate | under_review | active | degraded | paused | retired
+# Permisos (raw_retention, redistribution): allowed | metadata_only | prohibited | unknown
+# Una fuente solo puede pasar a "active" cuando `hazardcommons sources validate` no reporta
+# requisitos pendientes (docs/fuentes/onboarding.md). Nada de aquí está verificado aún.
+
+[[sources]]
+source_id = "usgs-earthquakes"
+institution_name = "U.S. Geological Survey — Earthquake Hazards Program"
+dataset_name = "Earthquake catalog"
+official_landing_url = "https://earthquake.usgs.gov/"
+access_method = "api"
+status = "under_review"
+access_url = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+format = "geojson"
+raw_retention = "allowed"
+known_limitations = [
+    "Términos, atribución y redistribución pendientes de confirmar: no publicar releases todavía.",
+    "raw_retention=allowed cubre solo la copia local de trabajo para procesar.",
+    "Límite de 20000 resultados por consulta: el conector parte las ventanas al alcanzarlo.",
+]
+
+[[sources]]
+source_id = "emsc-earthquakes"
+institution_name = "European-Mediterranean Seismological Centre"
+dataset_name = "EMSC-RTS event catalogue (FDSN event, formato texto)"
+official_landing_url = "https://www.seismicportal.eu/"
+access_method = "api"
+status = "under_review"
+access_url = "https://www.seismicportal.eu/fdsnws/event/1/query"
+format = "fdsn-text"
+raw_retention = "allowed"
+known_limitations = [
+    "Términos, atribución y redistribución pendientes de confirmar: no publicar releases todavía.",
+    "raw_retention=allowed cubre solo la copia local de trabajo para procesar.",
+    "Agrega soluciones de varias agencias; en Ecuador muchas tienen Author=QUI (IG-EPN). Se preserva Author/Contributor.",
+    "El formato texto no incluye tipo de evento: se asume sismo y se marca event_type_assumed.",
+]
+
+[[sources]]
+source_id = "gdacs-events"
+institution_name = "Global Disaster Alert and Coordination System"
+dataset_name = "Global disaster alerts and event information"
+official_landing_url = "https://www.gdacs.org/"
+access_method = "api"
+known_limitations = ["Distinguir alertas, observaciones y estimaciones."]
+
+[[sources]]
+source_id = "si-gvp-volcanoes"
+institution_name = "Smithsonian Institution — Global Volcanism Program"
+dataset_name = "Volcano catalogue and eruption history"
+official_landing_url = "https://volcano.si.edu/"
+access_method = "bulk_file"
+
+[[sources]]
+source_id = "noaa-cpc-indices"
+institution_name = "NOAA Climate Prediction Center"
+dataset_name = "Climate indices"
+official_landing_url = "https://www.cpc.ncep.noaa.gov/"
+access_method = "bulk_file"
+
+[[sources]]
+source_id = "copernicus-cds"
+institution_name = "Copernicus Climate Change Service"
+dataset_name = "Climate Data Store (reanalysis, por dataset)"
+official_landing_url = "https://cds.climate.copernicus.eu/"
+access_method = "api"
+known_limitations = ["Requiere cuenta/API; licencia por dataset."]
+
+[[sources]]
+source_id = "open-meteo"
+institution_name = "Open-Meteo"
+dataset_name = "Weather and climate access layer"
+official_landing_url = "https://open-meteo.com/"
+access_method = "api"
+known_limitations = ["Es proveedor de acceso: documentar por separado el dataset subyacente."]
+
+[[sources]]
+source_id = "emdat"
+institution_name = "CRED — EM-DAT"
+dataset_name = "International disaster database"
+official_landing_url = "https://www.emdat.be/"
+access_method = "portal_download"
+known_limitations = ["Registro y restricciones de redistribución: revisar antes de integrar."]
+
+[[sources]]
+source_id = "desinventar"
+institution_name = "DesInventar Sendai"
+dataset_name = "National/subnational disaster-loss databases"
+official_landing_url = "https://www.desinventar.net/"
+access_method = "portal_download"
+
+[[sources]]
+source_id = "ec-inec"
+institution_name = "Instituto Nacional de Estadística y Censos (Ecuador)"
+dataset_name = "Divisiones administrativas y población (publicación por definir)"
+official_landing_url = "https://www.ecuadorencifras.gob.ec/"
+access_method = "bulk_file"
+
+[[sources]]
+source_id = "ec-igepn"
+institution_name = "Instituto Geofísico — Escuela Politécnica Nacional (Ecuador)"
+dataset_name = "Catálogo sísmico y boletines volcánicos"
+official_landing_url = "https://www.igepn.edu.ec/"
+access_method = "portal_download"
+
+[[sources]]
+source_id = "ec-sngr"
+institution_name = "Secretaría Nacional de Gestión de Riesgos (Ecuador)"
+dataset_name = "Informes de situación e impactos"
+official_landing_url = "https://www.gestionderiesgos.gob.ec/"
+access_method = "report"
+known_limitations = ["Mayormente informes; verificar estructura y condiciones de reutilización."]
+
+[[sources]]
+source_id = "ec-inamhi"
+institution_name = "Instituto Nacional de Meteorología e Hidrología (Ecuador)"
+dataset_name = "Información meteorológica e hidrológica"
+official_landing_url = "https://www.inamhi.gob.ec/"
+access_method = "portal_download"

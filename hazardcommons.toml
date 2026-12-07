@@ -1,0 +1,47 @@
+# Configuración del kernel. Ver docs/arquitectura/plugins.md.
+
+[core]
+sources = "config/sources.toml"
+pipeline = "config/pipeline.toml"
+schema_version = "0.1.0"
+pipeline_version = "dev"   # En CI: el SHA del commit.
+
+[plugins]
+# "*" acopla todo plugin instalado. También puedes listar nombres explícitos.
+enabled = ["*"]
+# Desacopla sin desinstalar, por ejemplo: disabled = ["query-duckdb"]
+disabled = []
+
+[plugins.settings.storage-filesystem]
+root = "data"
+
+[plugins.settings.http-httpx]
+user_agent = "HazardCommons/0.1 (+https://github.com/joaoelian204/HazardCommons)"
+timeout_seconds = 30
+max_retries = 3
+max_response_bytes = 200000000
+
+[plugins.settings.tables-polars]
+root = "data"
+compression = "zstd"
+
+[plugins.settings.connector-usgs]
+window_days = 7
+
+[plugins.settings.connector-fdsn]
+sources = ["emsc-earthquakes"]
+window_days = 7
+max_results = 20000
+
+[plugins.settings.query-duckdb]
+database = ":memory:"
+read_only = true
+
+[plugins.settings.query-duckdb.views]
+physical_events = "data/gold/latest/physical-events/*.parquet"
+silver_physical_events = "data/silver/physical-events/**/*.parquet"
+match_candidates = "data/gold/latest/event-match-candidates/*.parquet"
+transformations = "data/gold/latest/transformations/*.parquet"
+
+[plugins.settings.validation-pandera]
+strict = true

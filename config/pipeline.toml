@@ -1,0 +1,23 @@
+# Parámetros del pipeline. Todos los umbrales son exploratorios, configurables
+# y se publican junto a cada candidato. No son prueba científica (docs/datos/matching.md).
+
+[matching.earthquake]
+# Candidatos entre fuentes para el MISMO sismo. Valores iniciales sin calibrar:
+# revisarlos con un experto antes de usarlos en investigación.
+max_time_delta_seconds = 60
+max_distance_km = 100
+probable_min_score = 0.7
+
+[pilots.ecuador]
+# Rectángulo que contiene Ecuador continental y Galápagos. NO es una asignación
+# administrativa: incluye zonas de Colombia, Perú y océano.
+minlatitude = "-5.5"
+maxlatitude = "2.0"
+minlongitude = "-92.5"
+maxlongitude = "-75.0"
+
+[relationships.exploratory]
+# Asociación espacio-temporal entre eventos distintos. NUNCA implica causalidad.
+enabled = false
+max_distance_km = 50
+max_days = 90
